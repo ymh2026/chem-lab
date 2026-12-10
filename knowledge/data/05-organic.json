@@ -186,7 +186,7 @@
       ]
     },
     "related": ["organic.hydrocarbon", "organic.isomerism", "structure.hybridization"],
-    "visual": { "kind": "molecule", "ref": "c6h6", "lab": "3d/molecular-lab" },
+    "visual": { "kind": "molecule", "ref": "benzene", "lab": "3d/molecular-lab" },
     "tags": ["苯", "芳香性", "取代"]
   },
   {
@@ -224,7 +224,7 @@
       ]
     },
     "related": ["organic.alcohol", "organic.alkene", "reaction.ionic-equation"],
-    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "visual": { "kind": "molecule", "ref": "bromoethane", "lab": "3d/molecular-lab" },
     "tags": ["卤代烃", "水解", "消去"]
   },
   {
@@ -262,7 +262,7 @@
       ]
     },
     "related": ["organic.aldehyde", "organic.ester", "organic.haloalkane"],
-    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "visual": { "kind": "molecule", "ref": "ethanol", "lab": "3d/molecular-lab" },
     "tags": ["醇", "催化氧化", "消去"]
   },
   {
@@ -300,7 +300,7 @@
       ]
     },
     "related": ["organic.alcohol", "organic.carboxylic", "organic.ester"],
-    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "visual": { "kind": "molecule", "ref": "acetaldehyde", "lab": "3d/molecular-lab" },
     "tags": ["醛", "银镜反应", "氧化"]
   },
   {
@@ -338,7 +338,7 @@
       ]
     },
     "related": ["organic.ester", "reaction.ionization", "organic.aldehyde"],
-    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "visual": { "kind": "molecule", "ref": "acetic_acid", "lab": "3d/molecular-lab" },
     "tags": ["羧酸", "酸性", "酯化"]
   },
   {
@@ -376,7 +376,7 @@
       ]
     },
     "related": ["organic.carboxylic", "organic.alcohol", "lab.distillation"],
-    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "visual": { "kind": "molecule", "ref": "ethyl_acetate", "lab": "3d/molecular-lab" },
     "tags": ["酯", "酯化", "水解"]
   },
   {

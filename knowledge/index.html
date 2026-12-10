@@ -279,9 +279,24 @@
 
   function visualLine(v) {
     if (!v || v.kind === 'none') return '';
+    var ref = v.ref ? String(v.ref) : '';
+    var lab = v.lab || '';
+    // 有 ref 的尽量一步跳到具体结构 / 场景 / 方程式，而不是只到目录
+    var target = '';
+    if (lab === 'micro' && ref) target = '../micro/index.html#' + encodeURIComponent(ref);
+    else if (lab === 'equations' && ref) target = '../equations/index.html#eq-' + encodeURIComponent(ref);
+    else if (lab === '3d/molecular-lab' && ref) target = '../molecules/index.html#' + encodeURIComponent(ref);
+    else if (lab) target = '../' + lab + '/';
+
     var bits = ['类型：' + esc(v.kind)];
-    if (v.ref) bits.push('素材：<code>' + esc(v.ref) + '</code>');
-    if (v.lab) bits.push('交互：<a href="../' + esc(v.lab) + '/">' + esc(v.lab) + '</a>');
+    if (ref) {
+      bits.push('素材：' + (target
+        ? '<a href="' + esc(target) + '"><code>' + esc(ref) + '</code></a>'
+        : '<code>' + esc(ref) + '</code>'));
+    }
+    if (lab && target) {
+      bits.push((ref ? '打开：' : '交互：') + '<a href="' + esc(target) + '">' + esc(lab) + '</a>');
+    }
     return '<div class="visrow">' + bits.join(' · ') + '</div>';
   }
 

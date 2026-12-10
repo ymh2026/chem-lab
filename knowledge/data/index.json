@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:09:02.353Z",
+  "generatedAt": "2026-12-10T00:36:24.111Z",
   "total": 74,
   "sources": [
     {
@@ -1273,7 +1273,7 @@
         "2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂↑"
       ],
       "visualKind": "molecule",
-      "visualRef": "",
+      "visualRef": "ethanol",
       "visualLab": "3d/molecular-lab",
       "related": [
         "organic.aldehyde",
@@ -1304,7 +1304,7 @@
         "RCHO + 2Ag(NH₃)₂OH → RCOONH₄ + 2Ag↓ + 3NH₃ + H₂O"
       ],
       "visualKind": "molecule",
-      "visualRef": "",
+      "visualRef": "acetaldehyde",
       "visualLab": "3d/molecular-lab",
       "related": [
         "organic.alcohol",
@@ -1428,7 +1428,7 @@
         "C₆H₆ + Br₂ → C₆H₅Br + HBr (FeBr₃)"
       ],
       "visualKind": "molecule",
-      "visualRef": "c6h6",
+      "visualRef": "benzene",
       "visualLab": "3d/molecular-lab",
       "related": [
         "organic.hydrocarbon",
@@ -1459,7 +1459,7 @@
         "CH₃COOH + CH₃CH₂OH ⇌ CH₃COOCH₂CH₃ + H₂O"
       ],
       "visualKind": "molecule",
-      "visualRef": "",
+      "visualRef": "acetic_acid",
       "visualLab": "3d/molecular-lab",
       "related": [
         "organic.ester",
@@ -1490,7 +1490,7 @@
         "RCOOR' + NaOH → RCOONa + R'OH"
       ],
       "visualKind": "molecule",
-      "visualRef": "",
+      "visualRef": "ethyl_acetate",
       "visualLab": "3d/molecular-lab",
       "related": [
         "organic.carboxylic",
@@ -1521,7 +1521,7 @@
         "CH₃CH₂Br + NaOH → CH₃CH₂OH + NaBr"
       ],
       "visualKind": "molecule",
-      "visualRef": "",
+      "visualRef": "bromoethane",
       "visualLab": "3d/molecular-lab",
       "related": [
         "organic.alcohol",
@@ -1735,9 +1735,9 @@
         "可逆反应"
       ],
       "formulas": [],
-      "visualKind": "chart",
-      "visualRef": "",
-      "visualLab": "",
+      "visualKind": "animation",
+      "visualRef": "equilibrium",
+      "visualLab": "micro",
       "related": [
         "reaction.le-chatelier",
         "reaction.equilibrium-constant",
@@ -1861,9 +1861,9 @@
         "H⁺ + OH⁻ → H₂O",
         "Ag⁺ + Cl⁻ → AgCl↓"
       ],
-      "visualKind": "diagram",
-      "visualRef": "",
-      "visualLab": "",
+      "visualKind": "animation",
+      "visualRef": "ionize",
+      "visualLab": "micro",
       "related": [
         "reaction.redox",
         "elements.chlorine",
@@ -1924,9 +1924,9 @@
       "formulas": [
         "Ksp(AgCl) = [Ag⁺][Cl⁻]"
       ],
-      "visualKind": "chart",
-      "visualRef": "",
-      "visualLab": "",
+      "visualKind": "animation",
+      "visualRef": "precipitate",
+      "visualLab": "micro",
       "related": [
         "reaction.ionic-equation",
         "reaction.equilibrium-constant",
@@ -1954,9 +1954,9 @@
         "压强"
       ],
       "formulas": [],
-      "visualKind": "chart",
-      "visualRef": "",
-      "visualLab": "",
+      "visualKind": "animation",
+      "visualRef": "equilibrium",
+      "visualLab": "micro",
       "related": [
         "reaction.equilibrium",
         "reaction.equilibrium-constant",
@@ -2086,9 +2086,9 @@
         "Zn - 2e⁻ → Zn²⁺",
         "Cu²⁺ + 2e⁻ → Cu"
       ],
-      "visualKind": "diagram",
-      "visualRef": "",
-      "visualLab": "",
+      "visualKind": "formula",
+      "visualRef": "redox-mno2-hcl",
+      "visualLab": "equations",
       "related": [
         "electro.galvanic",
         "elements.iron",
@@ -2336,9 +2336,9 @@
         "沸点"
       ],
       "formulas": [],
-      "visualKind": "molecule",
-      "visualRef": "h2o",
-      "visualLab": "3d/molecular-lab",
+      "visualKind": "animation",
+      "visualRef": "states",
+      "visualLab": "micro",
       "related": [
         "structure.polarity",
         "structure.solubility-rule",
@@ -2398,7 +2398,7 @@
       ],
       "formulas": [],
       "visualKind": "crystal",
-      "visualRef": "cu",
+      "visualRef": "copper",
       "visualLab": "3d/molecular-lab",
       "related": [
         "structure.crystal-types",

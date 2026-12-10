@@ -85,21 +85,52 @@
     <h1>把化学课上<strong>看不见的部分</strong><br><span class="dim">变成可以拖动、旋转、调参数的东西。</span></h1>
     <p class="lede">这里收集 3D 分子与晶体、结构爆炸图、虚拟实验室、Blender 渲染管线、成片视频、可离线运行的交互课件，以及一套双语的结构化化学知识库。每个成品都写明它能做什么、边界在哪。</p>
     <div class="stats">
-      <div class="stat"><b>8</b><span>类可运行成品</span></div>
+      <div class="stat"><b>11</b><span>类可运行成品</span></div>
       <div class="stat"><b>30+5</b><span>分子 / 晶体结构</span></div>
-      <div class="stat"><b>60+</b><span>知识库种子知识点</span></div>
+      <div class="stat"><b>74</b><span>知识库知识点</span></div>
       <div class="stat"><b>离线</b><span>核心成品零网络依赖</span></div>
     </div>
     <nav class="chips" aria-label="能力分类">
-      <a href="#three-d">3D</a><a href="#interactive">交互式网页</a>
-      <a href="#tools">化学教学</a><a href="#render">渲染</a><a href="#video">视频</a>
+      <a href="#micro">微观视角</a><a href="#three-d">3D 与分子结构</a>
+      <a href="#interactive">交互式网页</a>
+      <a href="#tools">化学教学</a><a href="#equations">化学方程式</a><a href="#render">渲染</a><a href="#video">视频</a>
       <a href="#knowledge">化学全球知识库</a><a href="#physics-bio">理化生可视化</a>
     </nav>
   </header>
 
+  <section id="micro">
+    <div class="sec-head"><h2>微观视角可视化</h2><p>分子层面到底发生了什么——用粒子动画看，而不是靠想象</p></div><div class="rule"></div>
+    <div class="grid">
+      <article class="card big" style="--accent:var(--teal)">
+        <div class="txt">
+          <h3>micro · 粒子级反应演示</h3>
+          <p>6 个可直接操作的场景：电离（NaCl 溶于水）、沉淀（Ag⁺ + Cl⁻）、电解（CuCl₂ 溶液）、扩散、三态变化、化学平衡。每个场景都有可调参数（温度 / 浓度 / 电压）与实时计数，把「温度升高、平衡移动、离子定向迁移」这类只能背结论的过程变成可以自己推的现象。</p>
+          <div class="meta" style="margin-top:10px"><span class="tag">Canvas 粒子</span><span class="tag">6 场景</span><span class="tag">参数可调</span><span class="tag">单文件</span></div>
+          <div class="status"><span><span class="dot ok"></span>双击即开</span><a class="go" href="micro/index.html">打开 →</a></div>
+        </div>
+        <div class="side">
+          <strong>为什么值得做微观动画</strong>
+          <ul>
+            <li>「离子自由移动」看不见，但导电现象必须用它解释</li>
+            <li>平衡是动态的——静态图讲不出「正逆同时进行」</li>
+            <li>三态变化变的是分子间距，不是分子本身</li>
+            <li>改参数→看变化，比记结论更能迁移</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="three-d">
     <div class="sec-head"><h2>3D 与结构</h2><p>分子、晶体、器件——可旋转、可拆解、可调节</p></div><div class="rule"></div>
     <div class="grid">
+      <article class="card" style="--accent:var(--violet)">
+        <h3>分子结构模型库</h3>
+        <p>30 个分子 + 5 类晶体的可旋转模型，球棍 / 空间填充 / 线框 / 晶胞框一键切换，附化学式、键连关系与结构要点；支持导出 PNG 直接进课件。</p>
+        <div class="meta"><span class="tag">3Dmol.js</span><span class="tag">35 个结构</span><span class="tag">导出 PNG</span><span class="tag">离线</span></div>
+        <div class="status"><span><span class="dot ok"></span>双击即开</span><a class="go" href="molecules/index.html">打开 →</a></div>
+      </article>
+
       <article class="card" style="--accent:var(--teal)">
         <h3>分子与晶体交互实验台</h3>
         <p>30 个分子（RDKit 构象）+ 5 类晶体（NaCl / 金刚石 / 石墨 / 铜 / 干冰）。球棍、空间填充、晶胞框、2×2×2 扩展，附可打印结构卡片 PDF。</p>
@@ -170,6 +201,29 @@
         <p>7 页 A4，30 个分子的白底 3D 球棍图 + 教材式化学式 + 结构要点，附 2D 结构式速查。</p>
         <div class="meta"><span class="tag">PDF</span><span class="tag">A4 打印</span><span class="tag">卡片</span></div>
         <div class="status"><span><span class="dot ok"></span>直接打印</span><a class="go" href="3d/molecular-lab/cards/">查看 →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="equations">
+    <div class="sec-head"><h2>化学方程式</h2><p>按类型检索，mhchem 实时排版，一键复制</p></div><div class="rule"></div>
+    <div class="grid">
+      <article class="card big" style="--accent:var(--amber)">
+        <div class="txt">
+          <h3>equations · 化学方程式库</h3>
+          <p>40 条常用方程式，覆盖化合、分解、置换、复分解、氧化还原、有机、电极、电解质与热化学九类。每条都带反应条件、可观现象与教学要点；公式由 mhchem 实时排版，上下标、箭头条件、气体与沉淀符号都由渲染器算出来，不是预先画好的图片，可以直接复制 LaTeX 贴进课件源码。</p>
+          <div class="meta" style="margin-top:10px"><span class="tag">KaTeX</span><span class="tag">mhchem</span><span class="tag">40 条</span><span class="tag">可复制</span><span class="tag">离线</span></div>
+          <div class="status"><span><span class="dot ok"></span>双击即开</span><a class="go" href="equations/index.html">打开 →</a></div>
+        </div>
+        <div class="side">
+          <strong>为什么不用图片或 Word 公式</strong>
+          <ul>
+            <li>可检索：按反应类型、物质名一眼找到</li>
+            <li>可复用：复制 LaTeX 进任何支持 KaTeX 的课件</li>
+            <li>可校改：改一行数据，排版自动重算</li>
+            <li>可离线：字体与脚本都在仓库内</li>
+          </ul>
+        </div>
       </article>
     </div>
   </section>

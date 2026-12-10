@@ -338,7 +338,7 @@
       ]
     },
     "related": ["structure.polarity", "structure.solubility-rule", "lab.distillation"],
-    "visual": { "kind": "molecule", "ref": "h2o", "lab": "3d/molecular-lab" },
+    "visual": { "kind": "animation", "ref": "states", "lab": "micro" },
     "tags": ["氢键", "色散力", "沸点"]
   },
   {
@@ -416,7 +416,7 @@
       ]
     },
     "related": ["structure.crystal-types", "electro.galvanic"],
-    "visual": { "kind": "crystal", "ref": "cu", "lab": "3d/molecular-lab" },
+    "visual": { "kind": "crystal", "ref": "copper", "lab": "3d/molecular-lab" },
     "tags": ["金属键", "导电", "延展性"]
   },
   {

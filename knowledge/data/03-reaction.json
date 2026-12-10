@@ -34,7 +34,7 @@
       ]
     },
     "related": ["electro.galvanic", "elements.iron", "reaction.ionic-equation"],
-    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "visual": { "kind": "formula", "ref": "redox-mno2-hcl", "lab": "equations" },
     "tags": ["氧化还原", "电子转移", "配平"]
   },
   {
@@ -72,7 +72,7 @@
       ]
     },
     "related": ["reaction.redox", "elements.chlorine", "reaction.ksp"],
-    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "visual": { "kind": "animation", "ref": "ionize", "lab": "micro" },
     "tags": ["离子方程式", "拆写", "复分解"]
   },
   {
@@ -376,7 +376,7 @@
       ]
     },
     "related": ["reaction.le-chatelier", "reaction.equilibrium-constant", "reaction.rate"],
-    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "visual": { "kind": "animation", "ref": "equilibrium", "lab": "micro" },
     "tags": ["化学平衡", "动态平衡", "可逆反应"]
   },
   {
@@ -414,7 +414,7 @@
       ]
     },
     "related": ["reaction.equilibrium", "reaction.equilibrium-constant", "elements.nitrogen"],
-    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "visual": { "kind": "animation", "ref": "equilibrium", "lab": "micro" },
     "tags": ["勒夏特列", "平衡移动", "压强"]
   },
   {
@@ -604,7 +604,7 @@
       ]
     },
     "related": ["reaction.ionic-equation", "reaction.equilibrium-constant", "lab.titration"],
-    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "visual": { "kind": "animation", "ref": "precipitate", "lab": "micro" },
     "tags": ["Ksp", "沉淀", "同离子效应"]
   }
 ]

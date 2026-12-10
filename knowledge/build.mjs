@@ -25,7 +25,32 @@ const REQUIRED = [
   'id', 'subject', 'domain', 'subdomain', 'levels', 'title', 'summary',
   'keyPoints', 'formulas', 'misconceptions', 'related', 'visual', 'tags',
 ];
-const VISUAL_KINDS = new Set(['molecule', 'crystal', 'diagram', 'chart', 'apparatus', 'none']);
+const VISUAL_KINDS = new Set(['molecule', 'crystal', 'diagram', 'chart', 'apparatus', 'animation', 'formula', 'none']);
+
+// 各可视化目录实际能打开的 ref —— 用来发现"点开是空白"的悬空指针
+const MICRO_SCENES = new Set(['ionize', 'precipitate', 'electrolysis', 'diffusion', 'states', 'equilibrium']);
+
+async function loadVisualTargets() {
+  const out = { mol: new Set(), eq: new Set() };
+  try {
+    const manifest = JSON.parse(
+      await readFile(join(HERE, '..', '3d', 'molecular-lab', 'manifest.json'), 'utf8')
+    );
+    for (const m of manifest.molecules ?? []) if (m.ok) out.mol.add(m.slug);
+    for (const c of manifest.crystals ?? []) if (c.ok) out.mol.add(c.slug);
+  } catch {
+    /* 结构清单缺失时不校验，避免把构建卡死 */
+  }
+  try {
+    const src = await readFile(join(HERE, '..', 'equations', 'data.js'), 'utf8');
+    for (const m of src.matchAll(/^\s*id:\s*'([^']+)'/gm)) out.eq.add(m[1]);
+  } catch {
+    /* 同上 */
+  }
+  return out;
+}
+
+const VISUAL_TARGETS = await loadVisualTargets();
 
 const problems = [];
 const fail = (file, msg) => problems.push(`${file}: ${msg}`);
@@ -55,6 +80,18 @@ function checkEntry(file, entry, ids) {
   if (!VISUAL_KINDS.has(entry.visual?.kind)) fail(file, `${entry.id} visual.kind 非法: ${entry.visual?.kind}`);
   for (const key of ['ref', 'lab']) {
     if (typeof entry.visual?.[key] !== 'string') fail(file, `${entry.id} visual.${key} 必须是字符串`);
+  }
+  // 有指针就得指向真实存在的东西，否则页面上点开是空白
+  const vref = entry.visual?.ref ?? '';
+  const vlab = entry.visual?.lab ?? '';
+  if (vref) {
+    if (vlab === '3d/molecular-lab' && VISUAL_TARGETS.mol.size && !VISUAL_TARGETS.mol.has(vref)) {
+      fail(file, `${entry.id} visual.ref "${vref}" 不在 3d/molecular-lab 的结构清单里`);
+    } else if (vlab === 'micro' && !MICRO_SCENES.has(vref)) {
+      fail(file, `${entry.id} visual.ref "${vref}" 不是 micro 的场景`);
+    } else if (vlab === 'equations' && VISUAL_TARGETS.eq.size && !VISUAL_TARGETS.eq.has(vref)) {
+      fail(file, `${entry.id} visual.ref "${vref}" 不在 equations/data.js 里`);
+    }
   }
   for (const rel of entry.related ?? []) {
     if (rel === entry.id) fail(file, `${entry.id} 不能关联自己`);

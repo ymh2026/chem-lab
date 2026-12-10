@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学方程式库 · chem-lab</title>
+<meta name="description" content="按反应类型整理的化学方程式，KaTeX + mhchem 实时排版，可直接复制。">
+<link rel="stylesheet" href="../interactive/teachkit/vendor/katex/katex.min.css">
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --ink:#16202e; --muted:#5b6b80;
+    --line:#dfe6f3; --soft:#f8fbff;
+    --teal:#0f9d8f; --blue:#3b7ddd; --violet:#7b6cf6;
+    --amber:#d98f2b; --rose:#d95b78; --green:#3fa66a; --slate:#6b7a90;
+    --radius:13px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+
+  header{padding:30px 0 18px}
+  .kicker{display:inline-block; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--teal); background:#e3f5f2; border:1px solid #bfe8e1; padding:3px 9px; border-radius:999px}
+  h1{font-size:26px; margin:12px 0 6px; letter-spacing:-.01em}
+  .lede{color:var(--muted); font-size:14.5px; margin:0; max-width:70ch}
+  .topline{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .stat{font-size:12.5px; color:var(--muted); border:1px solid var(--line); border-radius:8px;
+    padding:4px 10px; background:var(--card)}
+  .stat b{color:var(--ink); font-size:14px}
+
+  .tools{position:sticky; top:0; z-index:5; background:rgba(244,247,251,.94);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--line); padding:10px 0; margin-top:8px}
+  .tools .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  input[type=search]{flex:1 1 240px; font:inherit; font-size:13.5px; padding:8px 12px;
+    border:1.5px solid var(--line); border-radius:9px; background:var(--card); outline:none}
+  input[type=search]:focus{border-color:var(--blue)}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .chip{font:inherit; font-size:12.5px; padding:4px 10px; border-radius:999px; cursor:pointer;
+    border:1.5px solid var(--line); background:var(--card); color:var(--muted)}
+  .chip[aria-pressed=true]{border-color:var(--blue); background:#eaf1ff; color:var(--blue); font-weight:600}
+  .chip .n{opacity:.6; margin-left:4px; font-size:11px}
+
+  main{padding:18px 0 50px}
+  .type-head{display:flex; align-items:baseline; gap:10px; margin:26px 0 10px}
+  .type-head h2{font-size:16px; margin:0}
+  .type-head .bar{height:3px; width:34px; border-radius:2px; background:var(--teal); margin-top:3px}
+  .type-head .c{font-size:12.5px; color:var(--muted)}
+
+  .eqcard{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent,var(--teal));
+    border-radius:var(--radius); padding:14px 16px; margin-bottom:10px; box-shadow:0 2px 0 var(--line)}
+  .eqcard .hd{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px}
+  .eqcard .nm{font-size:15px; font-weight:650}
+  .eqcard .cond{font-size:12px; color:var(--amber); background:#fff8ec; border:1px solid #f3dcb4;
+    padding:1px 8px; border-radius:999px}
+  .eqcard .copy{margin-left:auto; font-size:12px; cursor:pointer; border:1px solid var(--line);
+    background:var(--soft); color:var(--muted); border-radius:7px; padding:3px 9px; font-family:inherit}
+  .eqcard .copy:hover{border-color:var(--blue); color:var(--blue)}
+  .eqcard .copy.done{border-color:var(--green); color:var(--green)}
+
+  .eq{overflow-x:auto; padding:6px 0 4px; font-size:17px}
+  .eq .raw{font:12.5px/1.5 ui-monospace,Consolas,monospace; color:var(--rose);
+    background:#fdf2f4; border:1px solid #f6d3da; border-radius:7px; padding:6px 9px; white-space:pre-wrap}
+  .eq .err{font-size:12px; color:var(--rose); margin-top:4px}
+
+  .eqcard .foot{display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted);
+    border-top:1px dashed var(--line); margin-top:8px; padding-top:8px}
+  .eqcard .foot .k{color:var(--ink); font-weight:600; margin-right:4px}
+  .eqcard .note{flex:1 1 320px}
+  .eqcard .phen{flex:0 1 260px}
+
+  .empty{padding:34px; text-align:center; color:var(--muted); font-size:14px}
+  footer{border-top:1px solid var(--line); padding:22px 0 44px; color:var(--muted); font-size:13px}
+  code{background:#eef2f9; border:1px solid var(--line); padding:1px 6px; border-radius:5px; font-size:12.5px}
+  .legend{margin-top:10px; font-size:12.5px; color:var(--muted); line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">equations · mhchem</span>
+    <h1>化学方程式库</h1>
+    <p class="lede">按反应类型整理，全部用 mhchem 语法实时排版——上下标、箭头条件、气体与沉淀符号都由渲染器算出来，不是预先画好的图片。每条都可以一键复制 LaTeX，直接贴进备课本或课件源码。</p>
+    <div class="topline">
+      <span class="stat"><b id="sTotal">–</b> 条方程</span>
+      <span class="stat"><b id="sType">–</b> 个类型</span>
+      <span class="stat">离线可用 · 双击即开</span>
+      <a href="../index.html">← 返回门户</a>
+    </div>
+  </header>
+
+  <div class="tools">
+    <div class="row">
+      <input id="q" type="search" placeholder="搜索：燃烧、电解、酯化、AgCl…" autocomplete="off">
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <main id="out"></main>
+
+  <footer>
+    <div><strong>chem-lab</strong> · 化学方程式库 · 代码 MIT / 内容 CC BY 4.0</div>
+    <div class="legend">
+      条件写在箭头上下方 · <code>\ce{2H2 + O2 -&gt;[点燃] 2H2O}</code> ·
+      可逆 <code>&lt;=&gt;</code> · 气体 <code>^</code> · 沉淀 <code>v</code> ·
+      电荷紧跟元素 <code>Cl-</code>、<code>Cu^2+</code>
+    </div>
+  </footer>
+
+</div>
+
+<script src="../interactive/teachkit/vendor/katex/katex.min.js"></script>
+<script src="../interactive/teachkit/vendor/katex/mhchem.min.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.CHEM_EQ || [];
+  var elOut = document.getElementById('out');
+  var elChips = document.getElementById('chips');
+  var elQ = document.getElementById('q');
+
+  var ACCENT = {
+    '化合': 'var(--teal)', '分解': 'var(--blue)', '置换': 'var(--violet)',
+    '复分解': 'var(--green)', '氧化还原': 'var(--amber)', '有机': 'var(--rose)',
+    '电极': 'var(--slate)', '电解质': 'var(--blue)', '热化学': 'var(--amber)'
+  };
+  var ORDER = ['化合', '分解', '置换', '复分解', '氧化还原', '有机', '电极', '电解质', '热化学'];
+
+  // 类型排序：按 ORDER 优先，未列出的按出现顺序排在后面
+  var types = [];
+  DATA.forEach(function (d) {
+    if (types.indexOf(d.type) < 0) types.push(d.type);
+  });
+  types.sort(function (a, b) {
+    var ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+
+  document.getElementById('sTotal').textContent = DATA.length;
+  document.getElementById('sType').textContent = types.length;
+
+  var state = { q: '', type: null };
+
+  /* ---------- KaTeX 渲染 ---------- */
+  function renderEq(latex, host) {
+    if (!window.katex) {
+      host.innerHTML = '<span class="raw">' + esc(latex) + '</span>' +
+        '<div class="err">KaTeX 未加载：请确认 interactive/teachkit/vendor/katex/ 完整</div>';
+      return;
+    }
+    try {
+      katex.render(latex, host, {
+        displayMode: true,
+        throwOnError: true,
+        strict: false,
+        trust: true,
+        macros: {}
+      });
+    } catch (err) {
+      // 渲染失败不留空白：把原始 LaTeX 亮出来，方便直接修数据
+      host.innerHTML = '<span class="raw">' + esc(latex) + '</span>' +
+        '<div class="err">渲染失败：' + esc(err.message || String(err)) + '</div>';
+    }
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* ---------- 筛选 ---------- */
+  function buildChips() {
+    var mk = function (label, val, n) {
+      return '<button class="chip" type="button" data-type="' + esc(val) + '" aria-pressed="' +
+        (val === '' ? 'true' : 'false') + '">' + esc(label) +
+        '<span class="n">' + n + '</span></button>';
+    };
+    var html = mk('全部', '', DATA.length);
+    types.forEach(function (t) {
+      var n = DATA.filter(function (d) { return d.type === t; }).length;
+      html += mk(t, t, n);
+    });
+    elChips.innerHTML = html;
+    elChips.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      state.type = b.dataset.type || null;
+      Array.prototype.forEach.call(elChips.children, function (c) {
+        c.setAttribute('aria-pressed', String(c === b));
+      });
+      draw();
+    });
+  }
+
+  function hit(d) {
+    if (state.type && d.type !== state.type) return false;
+    if (!state.q) return true;
+    var hay = (d.name + ' ' + d.type + ' ' + d.eq + ' ' + (d.cond || '') + ' ' +
+      (d.phen || '') + ' ' + (d.note || '')).toLowerCase();
+    return hay.indexOf(state.q) !== -1;
+  }
+
+  /* ---------- 绘制 ---------- */
+  function card(d) {
+    var id = 'eq-' + d.id;
+    return '<article class="eqcard" id="' + esc(id) + '" style="--accent:' +
+      (ACCENT[d.type] || 'var(--teal)') + '">' +
+      '<div class="hd">' +
+        '<span class="nm">' + esc(d.name) + '</span>' +
+        (d.cond ? '<span class="cond">' + esc(d.cond) + '</span>' : '') +
+        '<button class="copy" type="button" data-copy="' + esc(d.eq) + '">复制 LaTeX</button>' +
+      '</div>' +
+      '<div class="eq" data-eq="' + esc(d.id) + '"></div>' +
+      '<div class="foot">' +
+        (d.phen ? '<div class="phen"><span class="k">现象</span>' + esc(d.phen) + '</div>' : '') +
+        (d.note ? '<div class="note"><span class="k">教学要点</span>' + esc(d.note) + '</div>' : '') +
+      '</div>' +
+      '</article>';
+  }
+
+  function draw() {
+    var hits = DATA.filter(hit);
+    if (!hits.length) {
+      elOut.innerHTML = '<div class="empty">没有匹配的方程式</div>';
+      return;
+    }
+    var html = '';
+    types.forEach(function (t) {
+      var group = hits.filter(function (d) { return d.type === t; });
+      if (!group.length) return;
+      html += '<div class="type-head"><h2>' + esc(t) + '</h2><span class="bar"></span>' +
+        '<span class="c">' + group.length + ' 条</span></div>';
+      html += group.map(card).join('');
+    });
+    elOut.innerHTML = html;
+
+    // 插入 DOM 之后再渲染公式：KaTeX 需要可测量的容器
+    Array.prototype.forEach.call(elOut.querySelectorAll('.eq[data-eq]'), function (host) {
+      var d = DATA.filter(function (x) { return x.id === host.dataset.eq; })[0];
+      if (d) renderEq(d.eq, host);
+    });
+  }
+
+  /* ---------- 复制 ---------- */
+  elOut.addEventListener('click', function (e) {
+    var b = e.target.closest('.copy');
+    if (!b) return;
+    var text = b.dataset.copy;
+    var done = function () {
+      b.textContent = '已复制';
+      b.classList.add('done');
+      setTimeout(function () { b.textContent = '复制 LaTeX'; b.classList.remove('done'); }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  });
+
+  function fallback(text, done) {
+    // file:// 或非安全上下文下 clipboard API 不可用，退回 textarea + execCommand
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (err) { /* 复制失败就保持原样 */ }
+    ta.remove();
+  }
+
+  /* ---------- 搜索（防抖） ---------- */
+  var timer = null;
+  elQ.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      state.q = elQ.value.trim().toLowerCase();
+      draw();
+    }, 130);
+  });
+
+  buildChips();
+  draw();
+
+  // hash 直达：equations/index.html#eq-org-ester
+  if (location.hash) {
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ block: 'center' });
+  }
+})();
+</script>
+</body>
+</html>

@@ -12,6 +12,9 @@
 
 | 能力 | 代表成品 | 目录 | 运行方式 |
 |---|---|---|---|
+| **微观视角可视化** | 电离 / 沉淀 / 电解 / 扩散 / 三态 / 平衡，6 个粒子场景 | [`micro`](micro/) | 浏览器直接打开 |
+| **分子结构模型库** | 30 分子 + 5 晶体，球棍 / 空间填充 / 线框 / 晶胞 | [`molecules`](molecules/) | 浏览器直接打开 |
+| **化学方程式库** | 46 条方程，9 类，mhchem 实时排版、可复制 LaTeX | [`equations`](equations/) | 浏览器直接打开 |
 | **3D 分子 / 晶体** | 30 个分子 + 5 类晶体，离线 3Dmol.js | [`3d/molecular-lab`](3d/molecular-lab/) | `start.bat` 或本地静态服务 |
 | **3D 爆炸图 / 结构拆解** | pH 电极、pH 模块、Arduino UNO 交互爆炸图 | [`3d/exploded`](3d/exploded/) | 浏览器直接打开 |
 | **3D 虚拟实验室** | 25 件器皿、滴定 SOP、WebXR 单文件应用 | [`3d/superlab`](3d/superlab/) | 浏览器直接打开 |
@@ -21,7 +24,7 @@
 | **教学工具箱** | 方程式 / 装置图 / 粒子反应 / 3D / 课件导出 | [`interactive/teachkit`](interactive/teachkit/) | `start.bat`（端口 8770） |
 | **化学可视化** | 装置 SVG、粒子碰撞示意、结构卡片 PDF | 分散于各目录 | — |
 | **理化生可视化** | 物理 / 生物模块规划与接入规范 | [`physics-bio`](physics-bio/) | — |
-| **化学全球知识库** | 双语知识点图谱 + 静态检索页 | [`knowledge`](knowledge/) | 打开 `knowledge/index.html` |
+| **化学全球知识库** | 双语知识点图谱 + 静态检索页（74 点 / 7 类） | [`knowledge`](knowledge/) | 打开 `knowledge/index.html` |
 
 ---
 
@@ -33,12 +36,16 @@ cd chem-lab
 ```
 
 - **只想看**：打开根目录 [`index.html`](index.html)——一个纯静态门户，列出全部成品。
-- **3D 分子**：进 `3d/molecular-lab/`，双击 `start.bat`（或 `python -m http.server 8765`）。
+- **微观视角**：直接打开 `micro/index.html`，6 个场景切换，拖参数看变化。
+- **分子结构**：直接打开 `molecules/index.html`，35 个结构可旋转、可切换表示、可导出 PNG。
+- **方程式**：直接打开 `equations/index.html`，按类型检索，一键复制 LaTeX。
+- **3D 分子实验台**：进 `3d/molecular-lab/`，双击 `start.bat`（或 `python -m http.server 8765`）。
 - **教学工具箱**：进 `interactive/teachkit/`，双击 `start.bat`（或 `python -m http.server 8770`）。
-- **知识库**：直接打开 `knowledge/index.html`（纯前端，数据在 `knowledge/data/points.json`）。
+- **知识库**：直接打开 `knowledge/index.html`（纯前端，数据在 `knowledge/data/*.json`）。
 - **单文件课件**：`interactive/electrochem/`、`interactive/combustion/`、`interactive/electrochem-3d/` 下的 HTML 双击即开。
 
 > 需要本地服务的原因只有一个：浏览器的 `file://` 安全策略禁止 `fetch` 读取本地 JSON/SDF。不是缺少依赖。
+> `micro` / `molecules` / `equations` 已经把数据打进 `.js`，所以能双击直接打开。
 
 ---
 
@@ -47,6 +54,9 @@ cd chem-lab
 ```
 chem-lab/
 ├─ index.html                  门户页（GitHub Pages 首页）
+├─ micro/                      微观视角可视化（6 个粒子场景）
+├─ molecules/                  分子结构模型库（35 个结构，build-data.mjs 生成 data.js）
+├─ equations/                  化学方程式库（46 条，mhchem 排版）
 ├─ 3d/
 │  ├─ molecular-lab/           分子与晶体交互实验台（离线）
 │  ├─ exploded/                Three.js 结构爆炸图
@@ -63,7 +73,8 @@ chem-lab/
 ├─ video/                      成片静帧与联系表
 ├─ knowledge/
 │  ├─ schema/                  知识点 JSON Schema
-│  ├─ data/points.json         知识点数据集
+│  ├─ data/                    知识点数据集（按主题分片）
+│  ├─ build.mjs                构建 + 校验脚本（生成 index.json 与 all.js）
 │  └─ index.html               静态检索页
 ├─ physics-bio/                物理 / 生物可视化接入规划
 └─ docs/                       发布、版权、贡献说明
@@ -97,8 +108,11 @@ chem-lab/
 # 本地预览门户
 python -m http.server 8000
 
-# 校验知识库 JSON
-python -c "import json;d=json.load(open('knowledge/data/points.json',encoding='utf-8'));print(len(d['points']),'points')"
+# 校验知识库（74 个知识点 / 7 个分类）
+node knowledge/build.mjs --check
+
+# 重新生成分子结构数据（改了 3d/molecular-lab 下的 SDF 后运行）
+node molecules/build-data.mjs
 ```
 
 发布流程见 [`docs/publishing.md`](docs/publishing.md)。
