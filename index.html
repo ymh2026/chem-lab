@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chem-lab · 化学教学可视化实验室</title>
+<meta name="description" content="3D 分子与晶体、Blender 渲染、成片视频、离线交互课件与化学全球知识库。">
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --ink:#16202e; --muted:#5b6b80;
+    --line:#dfe6f3; --shadow:0 3px 0 #dfe6f3;
+    --teal:#0f9d8f; --blue:#3b7ddd; --violet:#7b6cf6;
+    --amber:#d98f2b; --rose:#d95b78; --green:#3fa66a; --slate:#6b7a90;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:0 22px}
+  a{color:inherit; text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{padding:52px 0 30px}
+  .kicker{display:inline-block; font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--teal); background:#e3f5f2; border:1px solid #bfe8e1; padding:4px 10px; border-radius:999px}
+  h1{font-size:40px; line-height:1.18; margin:16px 0 10px; letter-spacing:-.01em}
+  h1 .dim{color:var(--muted); font-weight:500}
+  .lede{font-size:17px; color:var(--muted); max-width:62ch; margin:0}
+  .stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow);
+    padding:10px 14px; font-size:14px}
+  .stat b{font-size:19px; margin-right:6px; color:var(--ink)}
+  .stat span{color:var(--muted)}
+
+  nav.chips{display:flex; flex-wrap:wrap; gap:8px; padding:8px 0 6px; border-top:1px solid var(--line); margin-top:28px}
+  nav.chips a{font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid var(--line);
+    background:var(--card); color:var(--muted); box-shadow:0 2px 0 var(--line)}
+  nav.chips a:hover{color:var(--ink); text-decoration:none; transform:translateY(-1px)}
+
+  section{padding:34px 0 6px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin-bottom:16px; flex-wrap:wrap}
+  .sec-head h2{font-size:22px; margin:0}
+  .sec-head p{margin:0; color:var(--muted); font-size:14px}
+  .rule{height:3px; width:46px; border-radius:2px; background:var(--teal); margin:8px 0 0}
+
+  .grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:18px 18px 16px; display:flex; flex-direction:column; gap:8px;
+    border-top:4px solid var(--accent,var(--teal)); transition:transform .12s ease, box-shadow .12s ease}
+  .card:hover{transform:translateY(-2px); box-shadow:0 5px 0 var(--line)}
+  .card h3{margin:0; font-size:16.5px}
+  .card p{margin:0; font-size:13.5px; color:var(--muted)}
+  .meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+  .tag{font-size:11.5px; padding:2px 8px; border-radius:999px; background:#f1f5fb;
+    border:1px solid var(--line); color:var(--muted)}
+  .status{margin-top:auto; display:flex; align-items:center; justify-content:space-between;
+    font-size:12.5px; padding-top:8px; border-top:1px dashed var(--line); color:var(--muted)}
+  .dot{width:7px; height:7px; border-radius:50%; display:inline-block; margin-right:6px}
+  .ok{background:var(--green)} .warn{background:var(--amber)} .plan{background:var(--slate)}
+  .go{color:var(--blue); font-weight:600}
+
+  .big{grid-column:1/-1; display:grid; grid-template-columns:1.25fr .75fr; gap:0; padding:0; overflow:hidden; border-top:4px solid var(--violet)}
+  .big .txt{padding:22px}
+  .big .side{padding:22px; background:#f7f5ff; border-left:1px solid #e8e3fb; font-size:13.5px; color:#4b4468}
+  .big h3{font-size:19px}
+  .big ul{margin:8px 0 0; padding-left:18px}
+  .big li{margin:4px 0}
+  footer{margin:44px 0 0; padding:22px 0 40px; border-top:1px solid var(--line); color:var(--muted); font-size:13px}
+  footer .cols{display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between}
+  code{background:#eef2f9; border:1px solid var(--line); padding:1px 6px; border-radius:5px; font-size:12.5px}
+  @media (max-width:760px){
+    h1{font-size:30px} .big{grid-template-columns:1fr} .big .side{border-left:0; border-top:1px solid #e8e3fb}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker">chem-lab · teaching visualizations</span>
+    <h1>把化学课上<strong>看不见的部分</strong><br><span class="dim">变成可以拖动、旋转、调参数的东西。</span></h1>
+    <p class="lede">这里收集 3D 分子与晶体、结构爆炸图、虚拟实验室、Blender 渲染管线、成片视频、可离线运行的交互课件，以及一套双语的结构化化学知识库。每个成品都写明它能做什么、边界在哪。</p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>类可运行成品</span></div>
+      <div class="stat"><b>30+5</b><span>分子 / 晶体结构</span></div>
+      <div class="stat"><b>60+</b><span>知识库种子知识点</span></div>
+      <div class="stat"><b>离线</b><span>核心成品零网络依赖</span></div>
+    </div>
+    <nav class="chips" aria-label="能力分类">
+      <a href="#three-d">3D</a><a href="#interactive">交互式网页</a>
+      <a href="#tools">化学教学</a><a href="#render">渲染</a><a href="#video">视频</a>
+      <a href="#knowledge">化学全球知识库</a><a href="#physics-bio">理化生可视化</a>
+    </nav>
+  </header>
+
+  <section id="three-d">
+    <div class="sec-head"><h2>3D 与结构</h2><p>分子、晶体、器件——可旋转、可拆解、可调节</p></div><div class="rule"></div>
+    <div class="grid">
+      <article class="card" style="--accent:var(--teal)">
+        <h3>分子与晶体交互实验台</h3>
+        <p>30 个分子（RDKit 构象）+ 5 类晶体（NaCl / 金刚石 / 石墨 / 铜 / 干冰）。球棍、空间填充、晶胞框、2×2×2 扩展，附可打印结构卡片 PDF。</p>
+        <div class="meta"><span class="tag">3Dmol.js</span><span class="tag">离线</span><span class="tag">30 分子</span><span class="tag">5 晶体</span></div>
+        <div class="status"><span><span class="dot ok"></span>完全离线</span><a class="go" href="3d/molecular-lab/README.md">看说明 →</a></div>
+      </article>
+
+      <article class="card" style="--accent:var(--blue)">
+        <h3>结构爆炸图</h3>
+        <p>pH 电极、pH 模块、Arduino UNO 的逐层拆解：拖动滑杆看装配顺序，点部件看名称与作用，适合讲「传感器是怎么工作的」。</p>
+        <div class="meta"><span class="tag">Three.js</span><span class="tag">爆炸视图</span><span class="tag">器件</span></div>
+        <div class="status"><span><span class="dot warn"></span>需联网加载 three</span><a class="go" href="3d/exploded/index.html">打开 →</a></div>
+      </article>
+
+      <article class="card" style="--accent:var(--violet)">
+        <h3>3D 虚拟实验室</h3>
+        <p>25 件 GLB 器皿、滴定 SOP、天平/ pH 模型、8 组机位巡游、双手与 WebXR。单一 HTML，打开即用。</p>
+        <div class="meta"><span class="tag">Three.js</span><span class="tag">WebXR</span><span class="tag">滴定</span><span class="tag">单文件</span></div>
+        <div class="status"><span><span class="dot ok"></span>单文件成品</span><a class="go" href="3d/superlab/index.html">打开 →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="interactive">
+    <div class="sec-head"><h2>交互式课件</h2><p>双击即开，不需要服务器，不需要装软件</p></div><div class="rule"></div>
+    <div class="grid">
+      <article class="card" style="--accent:var(--rose)">
+        <h3>化学反应与电能 · 大单元</h3>
+        <p>原电池、电解池、电镀、腐蚀与防护的完整单元，含 3D 装置与可调参数。</p>
+        <div class="meta"><span class="tag">单文件</span><span class="tag">电化学</span><span class="tag">3D</span></div>
+        <div class="status"><span><span class="dot ok"></span>双击打开</span><a class="go" href="interactive/electrochem-3d/index.html">打开 →</a></div>
+      </article>
+
+      <article class="card" style="--accent:var(--amber)">
+        <h3>燃烧条件探究 · 数智探究台</h3>
+        <p>变量审计版：可燃物、氧气、着火点三条件逐项控制，实验记录表自动生成，适合探究式课堂。</p>
+        <div class="meta"><span class="tag">单文件</span><span class="tag">探究实验</span><span class="tag">变量控制</span></div>
+        <div class="status"><span><span class="dot ok"></span>双击打开</span><a class="go" href="interactive/combustion/index.html">打开 →</a></div>
+      </article>
+
+      <article class="card" style="--accent:var(--teal)">
+        <h3>电化学 · 三套课件</h3>
+        <p>墨辩分页、大单元交互、项目式高清三个版本，覆盖不同课型；附 neon-deck 源码，可改章节内容。</p>
+        <div class="meta"><span class="tag">3 套</span><span class="tag">源码可改</span><span class="tag">电化学</span></div>
+        <div class="status"><span><span class="dot ok"></span>双击打开</span><a class="go" href="interactive/electrochem/">进入 →</a></div>
+      </article>
+
+      <article class="card" style="--accent:var(--blue)">
+        <h3>化学课件工具箱</h3>
+        <p>方程式自动上下标、13 类装置图拖拽、粒子碰撞反应、3D 分子、互动课件导出（单文件 ~500KB）。</p>
+        <div class="meta"><span class="tag">5 模块</span><span class="tag">KaTeX+mhchem</span><span class="tag">导出课件</span></div>
+        <div class="status"><span><span class="dot warn"></span>需本地服务</span><a class="go" href="interactive/teachkit/README.md">看说明 →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="sec-head"><h2>化学可视化与教学工具</h2><p>课堂上一句话就要能拿出来的素材</p></div><div class="rule"></div>
+    <div class="grid">
+      <article class="card" style="--accent:var(--green)">
+        <h3>装置图 · 氯气制备</h3>
+        <p>参数化 SVG 装置图，矢量放大不虚，可直接进 PPT / Word；附 PNG 预览。</p>
+        <div class="meta"><span class="tag">SVG</span><span class="tag">装置</span><span class="tag">可印刷</span></div>
+        <div class="status"><span><span class="dot ok"></span>矢量可用</span><a class="go" href="viz/cl2/cl2-setup.svg">打开 →</a></div>
+      </article>
+      <article class="card" style="--accent:var(--slate)">
+        <h3>结构卡片 PDF</h3>
+        <p>7 页 A4，30 个分子的白底 3D 球棍图 + 教材式化学式 + 结构要点，附 2D 结构式速查。</p>
+        <div class="meta"><span class="tag">PDF</span><span class="tag">A4 打印</span><span class="tag">卡片</span></div>
+        <div class="status"><span><span class="dot ok"></span>直接打印</span><a class="go" href="3d/molecular-lab/cards/">查看 →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="render">
+    <div class="sec-head"><h2>渲染与视频</h2><p>从 bpy 脚本到成片，管线可复现</p></div><div class="rule"></div>
+    <div class="grid">
+      <article class="card" style="--accent:var(--violet)">
+        <h3>Blender 渲染管线</h3>
+        <p>书页立体弹起、分子静帧、PPE 建模与校验脚本：灯光按物理量级给、玻璃只留棱线、父子关系用单位矩阵。</p>
+        <div class="meta"><span class="tag">bpy</span><span class="tag">EEVEE</span><span class="tag">可复现</span></div>
+        <div class="status"><span><span class="dot ok"></span>脚本齐全</span><a class="go" href="render/blender/README.md">看说明 →</a></div>
+      </article>
+      <article class="card" style="--accent:var(--amber)">
+        <h3>成片与联系表</h3>
+        <p>课件播放截图、联系表（contact sheet），用于快速核对视觉质量与页面结构。</p>
+        <div class="meta"><span class="tag">PNG</span><span class="tag">视觉核对</span></div>
+        <div class="status"><span><span class="dot ok"></span>可查看</span><a class="go" href="video/">进入 →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="knowledge">
+    <div class="sec-head"><h2>化学全球知识库</h2><p>双语、可检索、带教学资源指针的结构化知识图谱</p></div><div class="rule"></div>
+    <div class="grid">
+      <article class="card big">
+        <div class="txt">
+          <h3>knowledge · 化学知识点图谱</h3>
+          <p>以「知识点」为最小单元，覆盖物质结构、元素化合物、反应原理、电化学、有机化学、实验与计算。每个点带中英双语标题与摘要、关键结论、常见误区、关联知识点，以及指向本仓库可视化资源的指针。</p>
+          <div class="meta" style="margin-top:10px"><span class="tag">JSON Schema</span><span class="tag">中英双语</span><span class="tag">静态检索</span><span class="tag">可扩展</span></div>
+          <div class="status"><span><span class="dot ok"></span>纯前端检索</span><a class="go" href="knowledge/index.html">打开知识库 →</a></div>
+        </div>
+        <div class="side">
+          <strong>为什么不是一份 Word 文档</strong>
+          <ul>
+            <li>结构化：可被课件、题库、检索页复用</li>
+            <li>可关联：每个点指回动画与实验</li>
+            <li>可校验：JSON Schema + CI 检查</li>
+            <li>可双语：同一 id 下 zh / en 并存</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="physics-bio">
+    <div class="sec-head"><h2>理化生可视化</h2><p>把化学的管线复用到物理与生物</p></div><div class="rule"></div>
+    <div class="grid">
+      <article class="card" style="--accent:var(--green)">
+        <h3>接入规划</h3>
+        <p>沿用同一套结构：<code>3d / interactive / viz / knowledge</code> 四层。物理先做力学与电路，生物先做细胞与遗传；知识库共用 schema。</p>
+        <div class="meta"><span class="tag">规划中</span><span class="tag">复用 schema</span></div>
+        <div class="status"><span><span class="dot plan"></span>路线图</span><a class="go" href="physics-bio/README.md">看规划 →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="cols">
+      <div>
+        <strong>chem-lab</strong> · 化学教学可视化实验室<br>
+        代码 MIT · 文档与知识库 CC BY 4.0 · 课件按目录说明
+      </div>
+      <div>
+        <a href="README.md">README</a> ·
+        <a href="docs/copyright.md">版权说明</a> ·
+        <a href="docs/publishing.md">发布流程</a> ·
+        <a href="knowledge/index.html">知识库</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

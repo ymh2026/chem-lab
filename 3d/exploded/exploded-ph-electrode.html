@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>pH Composite Electrode</title>
+<style>
+  :root{
+    --ink:#e6eaf2; --ink-dim:#8f9cb1; --line:rgba(255,255,255,.14);
+    --glass:rgba(13,20,31,.62); --accent:#7fb2ff;
+  }
+  *{box-sizing:border-box}
+  html,body{
+    margin:0;height:100%;background:#0b0f14;color:var(--ink);overflow:hidden;
+    font-family:Inter,"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  #scene{position:fixed;inset:0}
+  #scene canvas{display:block}
+  #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  #vignette{
+    position:fixed;inset:0;pointer-events:none;z-index:4;
+    background:radial-gradient(115% 85% at 50% 45%,rgba(0,0,0,0) 38%,rgba(0,0,0,.46) 100%);
+  }
+  .lbl{
+    padding:5px 9px;border-radius:8px;
+    background:rgba(15,23,42,.72);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.18);
+    color:#e5e7eb;font-size:12px;line-height:1.15;letter-spacing:.01em;
+    white-space:nowrap;pointer-events:none;user-select:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);
+    transition:opacity .3s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+    display:flex;align-items:center;gap:6px;
+  }
+  .lbl::before{
+    content:"";width:5px;height:5px;border-radius:50%;
+    background:rgba(127,178,255,.9);box-shadow:0 0 8px rgba(127,178,255,.8);flex:0 0 auto;
+  }
+  .lbl.hot{border-color:rgba(127,178,255,.8);color:#fff;
+    box-shadow:0 0 0 1px rgba(127,178,255,.28),0 10px 24px rgba(0,0,0,.4);}
+
+  #hud{position:fixed;inset:0;z-index:10;pointer-events:none;
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:22px 24px 24px}
+  #hud button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  #top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  h1{margin:0;font-size:19px;font-weight:600;letter-spacing:-.015em}
+  #sub{margin:5px 0 0;font-size:11.5px;font-weight:400;color:var(--ink-dim);letter-spacing:.055em;text-transform:uppercase}
+  .seg{
+    pointer-events:auto;display:flex;gap:2px;padding:3px;border-radius:999px;
+    background:var(--glass);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 8px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .seg button{
+    padding:7px 15px;border-radius:999px;font-size:12.5px;color:var(--ink-dim);
+    transition:background .22s ease,color .22s ease,box-shadow .22s ease;white-space:nowrap;
+  }
+  .seg button:hover{color:#cfd8e6}
+  .seg button.on{
+    color:#fff;background:rgba(255,255,255,.09);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 1px 6px rgba(0,0,0,.3);
+  }
+  #bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  #sliderWrap{
+    pointer-events:auto;display:flex;align-items:center;gap:14px;
+    flex:1 1 380px;max-width:620px;padding:11px 16px;border-radius:14px;
+    background:var(--glass);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 10px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05);
+    transition:opacity .25s ease;
+  }
+  #sliderWrap.disabled{opacity:.42}
+  #pct{width:44px;text-align:right;font-size:12px;color:#cfd8e6;
+    font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;flex:1;height:3px;border-radius:99px;
+    background:linear-gradient(90deg,rgba(127,178,255,.85),rgba(127,178,255,.2));
+    outline:none;cursor:pointer;
+  }
+  input[type=range]:disabled{cursor:not-allowed}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+    background:#eaf1ff;border:1px solid rgba(0,0,0,.35);
+    box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 0 3px rgba(127,178,255,.16);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:14px;height:14px;border-radius:50%;background:#eaf1ff;border:1px solid rgba(0,0,0,.35);
+    box-shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  .btnrow{pointer-events:auto;display:flex;gap:8px}
+  .btnrow button{
+    padding:10px 15px;border-radius:11px;font-size:12.5px;color:#d5deec;
+    background:var(--glass);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05);
+    transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .btnrow button:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.22)}
+  .btnrow button:active{transform:translateY(1px)}
+  .btnrow button.on{color:#fff;border-color:rgba(127,178,255,.55);
+    box-shadow:0 0 0 1px rgba(127,178,255,.2),0 8px 24px rgba(0,0,0,.32)}
+
+  #boot{position:fixed;inset:0;z-index:30;background:#0b0f14;display:grid;place-items:center;
+    transition:opacity .7s ease;pointer-events:none}
+  #boot span{font-size:11.5px;letter-spacing:.18em;color:#54627a;text-transform:uppercase}
+  #boot.gone{opacity:0}
+
+  @media (max-width:760px){
+    #hud{padding:16px 15px 16px}
+    h1{font-size:16.5px}
+    #sub{font-size:10px}
+    .seg button{padding:6px 11px;font-size:11.5px}
+    #bottom{gap:10px}
+    #sliderWrap{flex-basis:100%;max-width:none}
+    .btnrow button{padding:9px 12px;font-size:12px}
+    .lbl{font-size:11px;padding:4px 7px}
+  }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="vignette"></div>
+<div id="labels"></div>
+
+<div id="hud">
+  <header id="top">
+    <div>
+      <h1>pH Composite Electrode</h1>
+      <p id="sub">Drag to Explode · Glass Bulb / Reference / Liquid Junction</p>
+    </div>
+    <div class="seg" id="seg" role="group" aria-label="视图模式">
+      <button data-mode="single" class="on">单件模式</button>
+      <button data-mode="assembly">组装模式</button>
+    </div>
+  </header>
+
+  <div id="bottom">
+    <div id="sliderWrap">
+      <input id="explode" type="range" min="0" max="100" value="0" step="0.5" aria-label="爆炸拆解程度">
+      <span id="pct">0%</span>
+    </div>
+    <div class="btnrow">
+      <button id="reset">重置视角</button>
+      <button id="spin">自动旋转</button>
+    </div>
+  </div>
+</div>
+
+<div id="boot"><span>Loading</span></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls }           from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment }         from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry }      from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { EffectComposer }          from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass }              from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass }         from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { SMAAPass }                from 'three/addons/postprocessing/SMAAPass.js';
+import { OutputPass }              from 'three/addons/postprocessing/OutputPass.js';
+
+window.__DIAG = { ready:false, errors:[], parts:0, webgl:'' };
+addEventListener('error',  e => window.__DIAG.errors.push(String(e.message || e)));
+addEventListener('unhandledrejection', e => window.__DIAG.errors.push(String(e.reason)));
+
+/* ============================ 0. helpers ============================ */
+const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || innerWidth < 760;
+const DPR = Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 2);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+function rbox(w, h, d, radius = 0.5, seg = 2) {
+  const r = Math.min(radius, Math.min(w, h, d) * 0.45);
+  return new RoundedBoxGeometry(w, h, d, seg, r);
+}
+const shadowy = o => { o.castShadow = true; o.receiveShadow = true; return o; };
+
+/* ============================ 1. renderer ============================ */
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(DPR);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.sortObjects = true;
+document.getElementById('scene').appendChild(renderer.domElement);
+window.__DIAG.webgl = renderer.capabilities.isWebGL2 ? 'webgl2' : 'webgl1';
+
+/* ============================ 2. scene ============================ */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0f14);
+scene.fog = new THREE.Fog(0x0b0f14, 700, 1600);
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 3000);
+camera.position.set(150, 70, 350);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.target.set(12, 6, 0);
+controls.minDistance = 90;
+controls.maxDistance = 760;
+controls.autoRotateSpeed = 0.9;
+controls.saveState();
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+scene.environment = envRT.texture;
+
+const key = new THREE.DirectionalLight(0xf3f7ff, 2.1);
+key.position.set(150, 240, 190);
+key.castShadow = true;
+key.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
+key.shadow.radius = 4;
+key.shadow.bias = -0.0006;
+key.shadow.normalBias = 0.6;
+Object.assign(key.shadow.camera, { left: -170, right: 170, top: 200, bottom: -200, near: 20, far: 900 });
+scene.add(key);
+
+const fill = new THREE.DirectionalLight(0xdfe9ff, 0.6);
+fill.position.set(-190, 110, 140);
+scene.add(fill);
+
+const rim = new THREE.DirectionalLight(0xcfe0ff, 1.35);
+rim.position.set(-90, 60, -220);
+scene.add(rim);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(4000, 4000),
+  new THREE.ShadowMaterial({ opacity: 0.2 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -132;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* ============================ 3. materials ============================ */
+const GLASS = () => new THREE.MeshPhysicalMaterial({
+  color: 0x7fa0b8, metalness: 0, roughness: 0.05,
+  transparent: true, opacity: 0.17, side: THREE.DoubleSide,
+  depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02,
+  envMapIntensity: 1.5
+});
+
+const M = {
+  glass: GLASS,
+  bulb: () => new THREE.MeshPhysicalMaterial({
+    color: 0xc2efdd, metalness: 0, roughness: 0.05,
+    transparent: true, opacity: 0.26, side: THREE.DoubleSide,
+    depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02,
+    envMapIntensity: 1.0
+  }),
+  liquidOuter: () => new THREE.MeshPhysicalMaterial({
+    color: 0xd8c78e, metalness: 0, roughness: 0.2,
+    transparent: true, opacity: 0.2, side: THREE.DoubleSide,
+    depthWrite: false, envMapIntensity: 0.45
+  }),
+  liquidInner: () => new THREE.MeshPhysicalMaterial({
+    color: 0x9ccdf5, metalness: 0, roughness: 0.18,
+    transparent: true, opacity: 0.26, side: THREE.DoubleSide,
+    depthWrite: false, envMapIntensity: 0.45
+  }),
+  silver: () => new THREE.MeshStandardMaterial({ color: 0xc9d3dd, metalness: 0.95, roughness: 0.18, envMapIntensity: 1.35 }),
+  agcl: () => new THREE.MeshStandardMaterial({ color: 0xb9bec6, metalness: 0.9, roughness: 0.3, envMapIntensity: 1.2 }),
+  blackPlastic: () => new THREE.MeshPhysicalMaterial({
+    color: 0x14171c, roughness: 0.58, metalness: 0.05,
+    clearcoat: 0.3, clearcoatRoughness: 0.42, envMapIntensity: 0.85
+  }),
+  graphite: () => new THREE.MeshPhysicalMaterial({
+    color: 0x23272e, roughness: 0.46, metalness: 0.18,
+    clearcoat: 0.4, clearcoatRoughness: 0.35, envMapIntensity: 0.95
+  }),
+  ceramic: () => new THREE.MeshStandardMaterial({ color: 0xc4b9a6, roughness: 0.88, metalness: 0.02 }),
+  brass: () => new THREE.MeshStandardMaterial({ color: 0xc9a85f, metalness: 1.0, roughness: 0.32, envMapIntensity: 1.3 })
+};
+
+/* ============================ 4. explode bookkeeping ============================ */
+const root = new THREE.Group();
+scene.add(root);
+
+const parts = [];
+const pickables = [];
+
+function addPart(obj, pos, offset, opt = {}) {
+  obj.position.set(pos[0], pos[1], pos[2]);
+  root.add(obj);
+  obj.updateWorldMatrix(true, true);
+
+  const data = {
+    obj,
+    from: obj.position.clone(),
+    to: obj.position.clone().add(V(offset[0], offset[1], offset[2])),
+    internal: !!opt.internal,
+    minT: opt.minT ?? 0,
+    label: opt.label || '',
+    el: null,
+    mats: []
+  };
+
+  const mats = new Set();
+  obj.traverse(o => {
+    if (!o.isMesh) return;
+    o.userData.part = data;
+    pickables.push(o);
+    const list = Array.isArray(o.material) ? o.material : [o.material];
+    list.forEach(m => { if (m && m.emissive) mats.add(m); });
+  });
+  data.mats = [...mats].map(m => ({ m, base: m.emissive.clone(), lit: m.emissive.getHex() !== 0x000000 }));
+
+  if (data.label) {
+    const box = new THREE.Box3().setFromObject(obj);
+    const el = document.createElement('div');
+    el.className = 'lbl';
+    el.textContent = data.label;
+    el.style.opacity = '0';
+    const label = new CSS2DObject(el);
+    label.position.set(
+      (box.min.x + box.max.x) * 0.5 - obj.position.x,
+      box.max.y - obj.position.y + 4.0,
+      (box.min.z + box.max.z) * 0.5 - obj.position.z
+    );
+    obj.add(label);
+    data.el = el;
+  }
+
+  parts.push(data);
+  return data;
+}
+
+function updateExplode(t) {
+  const s = t * t * (3 - 2 * t);
+  for (const p of parts) p.obj.position.lerpVectors(p.from, p.to, s);
+}
+
+/* ============================ 5. assembly ============================ */
+const R = 6;            /* outer radius, mm  */
+
+/* ---- 5.1 electrode cap + cable ---- */
+function buildCap() {
+  const g = new THREE.Group();
+
+  const cap = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(R + 1.3, R + 1.1, 13, 44), M.graphite()));
+  cap.position.y = 0;
+  g.add(cap);
+
+  /* knurling */
+  const ribs = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 10.5, 1.6), M.graphite(), 16);
+  const mtx = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const s = new THREE.Vector3(1, 1, 1);
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -a);
+    mtx.compose(new THREE.Vector3(Math.cos(a) * (R + 1.25), 0, Math.sin(a) * (R + 1.25)), q, s);
+    ribs.setMatrixAt(i, mtx);
+  }
+  ribs.instanceMatrix.needsUpdate = true;
+  g.add(ribs);
+
+  /* strain relief + cable */
+  const boot = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 4.2, 7, 26), M.blackPlastic());
+  boot.position.y = 9.5;
+  g.add(boot);
+
+  const curve = new THREE.CatmullRomCurve3([
+    V(0, 12, 0), V(1.2, 20, 1.0), V(5, 29, 3.0), V(12, 35, 6), V(18, 37, 9)
+  ]);
+  const cable = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 1.7, 12, false), M.blackPlastic());
+  cable.castShadow = true;
+  g.add(cable);
+
+  /* connector shell at the end of the cable */
+  const plug = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.2, 9, 20), M.silver());
+  plug.position.set(20.2, 36.8, 10.2);
+  plug.rotation.z = Math.PI / 2.1;
+  plug.rotation.y = -0.5;
+  g.add(plug);
+
+  return g;
+}
+addPart(buildCap(), [0, 51, 0], [0, 16, 0], { label: 'Cable & Connector' });
+
+/* ---- 5.2 outer casing ---- */
+function buildCasing() {
+  const g = new THREE.Group();
+
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 92, 64, 1, true), M.glass());
+  shell.renderOrder = 4;
+  g.add(shell);
+
+  /* polished rims define the glass edge */
+  const rimMat = new THREE.MeshPhysicalMaterial({ color: 0xbfe0f5, metalness: 0, roughness: 0.1, transparent: true, opacity: 0.4, clearcoat: 1, envMapIntensity: 1.9 });
+  [46, -46].forEach(y => {
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(R - 0.05, 0.13, 8, 64), rimMat);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = y;
+    rim.renderOrder = 5;
+    g.add(rim);
+  });
+
+  return g;
+}
+addPart(buildCasing(), [0, 0, 0], [28, 8, 0], { label: 'Outer Casing' });
+
+/* ---- 5.3 outer reference solution ---- */
+function buildOuterLiquid() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.7, R - 0.7, 70, 48, 1, true), M.liquidOuter());
+  body.renderOrder = 2;
+  g.add(body);
+
+  /* meniscus */
+  const men = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.7, R - 0.7, 0.5, 48), M.liquidOuter());
+  men.position.y = 35;
+  men.renderOrder = 2;
+  g.add(men);
+
+  return g;
+}
+addPart(buildOuterLiquid(), [0, -4, 0], [54, 2, 0], { label: 'Outer Reference Solution', internal: true, minT: 0.18 });
+
+/* ---- 5.4 internal assembly (glass tube + Ag/AgCl + inner solution + bulb) ---- */
+function buildInternal() {
+  const g = new THREE.Group();
+
+  /* inner glass support tube */
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(2.45, 2.45, 74, 40, 1, true), M.glass());
+  tube.position.y = 6;
+  tube.renderOrder = 3;
+  g.add(tube);
+
+  /* inner filling solution */
+  const sol = new THREE.Mesh(new THREE.CylinderGeometry(1.95, 1.95, 62, 32, 1, true), M.liquidInner());
+  sol.position.y = 2;
+  sol.renderOrder = 2;
+  g.add(sol);
+
+  /* Ag/AgCl element */
+  const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 66, 14), M.agcl());
+  wire.position.y = 2;
+  g.add(wire);
+
+  const coil = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.3, 8, 22), M.agcl());
+  coil.rotation.x = Math.PI / 2;
+  coil.position.y = -31;
+  g.add(coil);
+
+  /* silver contact at the top */
+  const contact = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 4, 18), M.silver());
+  contact.position.y = 37;
+  g.add(contact);
+
+  /* pH sensitive glass bulb */
+  const bulb = new THREE.Mesh(
+    new THREE.SphereGeometry(R, 44, 26, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+    M.bulb()
+  );
+  bulb.position.y = -32;
+  bulb.renderOrder = 3;
+  bulb.castShadow = false;
+  g.add(bulb);
+
+  return g;
+}
+addPart(buildInternal(), [0, -16, 0], [-30, -8, 0], { label: 'Internal Assembly', internal: true, minT: 0.3 });
+
+/* ---- 5.5 Ag/AgCl callout ring (separate, so it can be labelled) ---- */
+/* the wire lives inside the internal group; label it via a dedicated marker */
+(function labelAgCl() {
+  const internal = parts[parts.length - 1];
+  const box = new THREE.Box3().setFromObject(internal.obj);
+  const el = document.createElement('div');
+  el.className = 'lbl';
+  el.textContent = 'Ag/AgCl Wire';
+  el.style.opacity = '0';
+  const label = new CSS2DObject(el);
+  label.position.set(0, (box.min.y + box.max.y) * 0.5 - internal.obj.position.y + 6, R + 3);
+  internal.obj.add(label);
+  parts.push({
+    obj: new THREE.Group(),
+    from: new THREE.Vector3(),
+    to: new THREE.Vector3(),
+    internal: true, minT: 0.42, label: 'Ag/AgCl Wire', el,
+    mats: [], ghost: true
+  });
+})();
+
+/* ---- 5.6 liquid junction ---- */
+function buildJunction() {
+  const g = new THREE.Group();
+  const plug = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 3.4, 20), M.ceramic());
+  plug.rotation.z = Math.PI / 2;
+  g.add(plug);
+
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 1.0, 24), M.graphite());
+  collar.rotation.z = Math.PI / 2;
+  collar.position.x = 1.4;
+  g.add(collar);
+
+  return g;
+}
+addPart(buildJunction(), [R - 0.4, -34, 0], [10, -20, -14], { label: 'Liquid Junction' });
+
+/* ---- 5.7 protective cap ---- */
+function buildProtector() {
+  const g = new THREE.Group();
+
+  const cup = new THREE.Mesh(
+    new THREE.CylinderGeometry(R + 0.8, R + 0.8, 20, 44, 1, false),
+    new THREE.MeshPhysicalMaterial({
+      color: 0xbfe6ff, metalness: 0, roughness: 0.22,
+      transparent: true, opacity: 0.14, side: THREE.DoubleSide,
+      depthWrite: false, clearcoat: 1, envMapIntensity: 1.2
+    })
+  );
+  cup.renderOrder = 5;
+  g.add(cup);
+
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(R + 0.85, 0.22, 8, 44), M.silver());
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 9.9;
+  g.add(ring);
+
+  return g;
+}
+addPart(buildProtector(), [0, -56, 0], [0, -34, 0], { label: 'Protective Cap' });
+
+/* ============================ 6. labels renderer ============================ */
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(innerWidth, innerHeight);
+const labelDom = labelRenderer.domElement;
+labelDom.style.position = 'absolute';
+labelDom.style.top = '0';
+labelDom.style.left = '0';
+labelDom.style.pointerEvents = 'none';
+document.getElementById('labels').appendChild(labelDom);
+
+/* ============================ 7. post processing ============================ */
+const composer = new EffectComposer(renderer);
+composer.setPixelRatio(DPR);
+composer.setSize(innerWidth, innerHeight);
+composer.addPass(new RenderPass(scene, camera));
+
+if (!isMobile) {
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.2, 0.42, 0.86));
+}
+composer.addPass(new SMAAPass(innerWidth * DPR, innerHeight * DPR));
+composer.addPass(new OutputPass());
+
+/* ============================ 8. interaction ============================ */
+const pointer = new THREE.Vector2(-10, -10);
+const raycaster = new THREE.Raycaster();
+let hovered = null;
+
+addEventListener('pointermove', e => {
+  pointer.x = (e.clientX / innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / innerHeight) * 2 + 1;
+});
+addEventListener('pointerleave', () => pointer.set(-10, -10));
+
+function setHover(part) {
+  if (part === hovered) return;
+  if (hovered) {
+    hovered.el?.classList.remove('hot');
+    hovered.mats.forEach(({ m, base, lit }) => { if (!lit) m.emissive.copy(base); });
+  }
+  hovered = part;
+  if (hovered) {
+    hovered.el?.classList.add('hot');
+    hovered.mats.forEach(({ m, lit }) => { if (!lit) { m.emissive.setHex(0x2a4a78); m.emissiveIntensity = 0.30; } });
+  }
+  document.body.style.cursor = hovered ? 'pointer' : '';
+}
+
+let targetT = 0;
+let currentT = 0;
+let mode = 'single';
+
+const slider = document.getElementById('explode');
+const pct = document.getElementById('pct');
+const wrap = document.getElementById('sliderWrap');
+const seg = document.getElementById('seg');
+
+slider.addEventListener('input', () => {
+  if (mode === 'single') return;
+  targetT = Number(slider.value) / 100;
+});
+
+function applyMode(next) {
+  mode = next;
+  [...seg.querySelectorAll('button')].forEach(b => b.classList.toggle('on', b.dataset.mode === next));
+  if (next === 'single') {
+    targetT = 0;
+    slider.disabled = true;
+    slider.value = '0';
+    wrap.classList.add('disabled');
+  } else {
+    slider.disabled = false;
+    wrap.classList.remove('disabled');
+    targetT = Number(slider.value) / 100;
+  }
+}
+seg.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b && b.dataset.mode !== mode) applyMode(b.dataset.mode);
+});
+applyMode('single');
+
+document.getElementById('reset').addEventListener('click', () => {
+  controls.reset();
+  controls.target.set(12, 6, 0);
+});
+
+const spinBtn = document.getElementById('spin');
+spinBtn.addEventListener('click', () => {
+  controls.autoRotate = !controls.autoRotate;
+  spinBtn.classList.toggle('on', controls.autoRotate);
+});
+
+/* ============================ 9. loop ============================ */
+const clock = new THREE.Clock();
+let paused = false;
+document.addEventListener('visibilitychange', () => { paused = document.hidden; });
+
+function frame() {
+  requestAnimationFrame(frame);
+  if (paused) return;
+
+  const dt = Math.min(clock.getDelta(), 0.05);
+  currentT += (targetT - currentT) * Math.min(1, dt * 9);
+  if (Math.abs(targetT - currentT) < 0.0005) currentT = targetT;
+
+  updateExplode(currentT);
+  pct.textContent = Math.round(currentT * 100) + '%';
+
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickables, false)[0];
+  setHover(hit ? hit.object.userData.part : null);
+
+  for (const p of parts) {
+    if (!p.el) continue;
+    const revealed = currentT > Math.max(0.06, p.minT);
+    const show = revealed || hovered === p;
+    p.el.style.opacity = show ? '1' : '0';
+    p.el.style.visibility = show ? 'visible' : 'hidden';
+  }
+
+  controls.update();
+  composer.render();
+  labelRenderer.render(scene, camera);
+
+  if (!window.__DIAG.ready) {
+    window.__DIAG.ready = true;
+    window.__DIAG.parts = parts.length;
+    document.getElementById('boot').classList.add('gone');
+    setTimeout(() => document.getElementById('boot').remove(), 900);
+  }
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(DPR);
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setPixelRatio(DPR);
+  composer.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+});
+
+window.__APP = {
+  scene, camera, controls, parts,
+  get t() { return currentT; },
+  get mode() { return mode; },
+  setCamera(p, target) { camera.position.set(p[0], p[1], p[2]); if (target) controls.target.set(target[0], target[1], target[2]); controls.update(); }
+};
+
+frame();
+</script>
+</body>
+</html>

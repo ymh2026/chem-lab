@@ -1,0 +1,47 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 C · 镀铜防护</span>
+  <span class="hud-mid">电量与镀层厚度</span>
+  <span>P<span class="num">09</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK C / P09</span>
+    <h2>通多大电流、镀多久，才够 10 μm？</h2>
+  </div>
+  <p class="taskbar-line">目标：用一个可调的算式回答车间的问题。要做的判断：哪一条量真的决定厚度，哪一条只是影响用时。</p>
+</section>
+
+<div class="cols-2u p09">
+  <div class="card">
+    <h3>算一算（工件面积按 200 cm²）</h3>
+    <div id="calc"></div>
+  </div>
+
+  <div class="p09-side">
+    <div class="card">
+      <h3>用到的关系</h3>
+      <p class="eq mono">Q = I · t</p>
+      <p class="eq mono">n(e<sup>−</sup>) = Q / F &nbsp;&nbsp;（F = 96500 C/mol）</p>
+      <p class="eq mono">m(Cu) = n(e<sup>−</sup>) / 2 × 64 g/mol</p>
+      <p class="eq mono">δ = m / (ρ · A) &nbsp;&nbsp;（ρ = 8.96 g/cm³）</p>
+    </div>
+    <div class="card">
+      <h3>读结果</h3>
+      <p id="verdict">拖动电流或时间，看厚度怎么变。注意：电流翻倍和时间翻倍对厚度的影响是一样的——它们都只通过「电量」起作用。</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P09</b> · 电镀计算</span>
+  <span class="mono">厚度 ∝ 电量 · 电量 = 电流 × 时间</span>
+</footer>
+
+<style>
+.p09{grid-template-columns:1.1fr .9fr;align-items:start}
+.p09-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p09-side .eq{font-size:11.5px;padding:4px 9px}
+.p09-side .card p{font-size:12.5px;line-height:1.7}
+@media (max-height:790px){ .p09-side .eq{font-size:11px;padding:3px 8px} }
+</style>

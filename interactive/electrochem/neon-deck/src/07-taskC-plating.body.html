@@ -1,0 +1,46 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 C · 镀铜防护</span>
+  <span class="hud-mid">电镀装置</span>
+  <span>P<span class="num">07</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK C / P07</span>
+    <h2>把铜镀到铁件上：哪块接正极、哪块接负极？</h2>
+  </div>
+  <p class="taskbar-line">目标：给螺旋桨轴套设计一套电镀接线。要做的判断：镀层金属与被镀物各自接哪一极，为什么不能反接。</p>
+</section>
+
+<div class="cols-2 p07">
+  <figure class="fig">
+    <img src="__ASSET:p07-plating.jpg__" alt="电镀装置渲染：单槽硫酸铜溶液，左侧铜片阳极、右侧铁件阴极，顶部直流电源">
+    <figcaption class="fig-cap"><b>RENDER · BLENDER / CYCLES</b><span>单槽电镀 · 铜阳极 + 铁件阴极</span></figcaption>
+  </figure>
+
+  <div class="p07-side">
+    <div class="card">
+      <h3 class="p07-q">接线判断</h3>
+      <div id="quiz"></div>
+    </div>
+    <div class="card">
+      <h3>电极反应</h3>
+      <p class="eq mono">阳极（Cu 片）&nbsp; Cu − 2e<sup>−</sup> = Cu<sup>2+</sup></p>
+      <p class="eq mono">阴极（铁件）&nbsp; Cu<sup>2+</sup> + 2e<sup>−</sup> = Cu</p>
+      <p class="p07-note mono">阳极溶解补充溶液中的 Cu²⁺，阴极把它还原沉积到铁件表面——溶液中 Cu²⁺ 浓度基本不变。</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P07</b> · 电镀装置</span>
+  <span class="mono">镀层金属作阳极 · 被镀物作阴极 · 电解液含镀层金属离子</span>
+</footer>
+
+<style>
+.p07{grid-template-columns:.95fr 1.05fr;align-items:start}
+.p07-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p07-q{font-size:14.5px;margin-bottom:10px}
+.p07-side .eq{font-size:11.5px;padding:4px 9px}
+.p07-note{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink-3);margin:10px 0 0}
+</style>

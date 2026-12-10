@@ -1,0 +1,45 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 D · 拆开海水</span>
+  <span class="hud-mid">电解饱和食盐水</span>
+  <span>P<span class="num">10</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK D / P10</span>
+    <h2>通上电，海水里先跑出来的是谁？</h2>
+  </div>
+  <p class="taskbar-line">目标：给船上的自制消毒液装置定两极产物。要做的判断：Cl⁻ 和 OH⁻ 谁先在阳极放电，为什么。</p>
+</section>
+
+<div class="cols-2 p10">
+  <figure class="fig">
+    <img src="__ASSET:p10-brine.jpg__" alt="氯碱电解装置渲染：饱和食盐水槽，左石墨阳极、右铁阴极，顶部集气管与直流电源">
+    <figcaption class="fig-cap"><b>RENDER · BLENDER / CYCLES</b><span>饱和食盐水 · 石墨阳极 + 铁阴极</span></figcaption>
+  </figure>
+
+  <div class="p10-side">
+    <div class="card">
+      <h3 class="p10-q">阳极（石墨）上得到什么？</h3>
+      <div id="quiz"></div>
+    </div>
+    <div class="card">
+      <h3>两极反应</h3>
+      <p class="eq mono">阳极&nbsp; 2Cl<sup>−</sup> − 2e<sup>−</sup> = Cl<sub>2</sub>↑</p>
+      <p class="eq mono">阴极&nbsp; 2H<sub>2</sub>O + 2e<sup>−</sup> = H<sub>2</sub>↑ + 2OH<sup>−</sup></p>
+      <p class="eq mono">总反应&nbsp; 2NaCl + 2H<sub>2</sub>O → 2NaOH + H<sub>2</sub>↑ + Cl<sub>2</sub>↑</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P10</b> · 氯碱电解</span>
+  <span class="mono">阳极 Cl₂ · 阴极 H₂ + NaOH · 阴极区显碱性</span>
+</footer>
+
+<style>
+.p10{grid-template-columns:.95fr 1.05fr;align-items:start}
+.p10-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p10-q{font-size:14.5px;margin-bottom:10px}
+.p10-side .eq{font-size:11px;padding:4px 9px;letter-spacing:.02em}
+</style>

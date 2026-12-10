@@ -1,0 +1,45 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 E · 锈从哪来</span>
+  <span class="hud-mid">铁钉与液滴</span>
+  <span>P<span class="num">12</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK E / P12</span>
+    <h2>一滴水盖住的地方，为什么中间和边缘不一样？</h2>
+  </div>
+  <p class="taskbar-line">目标：解释液滴下铁钉的「中心先烂、边缘发红」。要做的判断：哪一处是负极、哪一处是正极。</p>
+</section>
+
+<div class="cols-2 p12">
+  <figure class="fig">
+    <img src="__ASSET:p12-rust.jpg__" alt="铁钉与水滴渲染：铁钉横放，表面有水珠与锈斑">
+    <figcaption class="fig-cap"><b>RENDER · BLENDER / CYCLES</b><span>铁钉 · 液滴下的氧浓差电池</span></figcaption>
+  </figure>
+
+  <div class="p12-side">
+    <div class="card">
+      <h3 class="p12-q">液滴中心的铁为什么先被腐蚀？</h3>
+      <div id="quiz"></div>
+    </div>
+    <div class="card">
+      <h3>两极反应（吸氧腐蚀）</h3>
+      <p class="eq mono">负极（Fe）&nbsp; 2Fe − 4e<sup>−</sup> = 2Fe<sup>2+</sup></p>
+      <p class="eq mono">正极（杂质 C）&nbsp; O<sub>2</sub> + 2H<sub>2</sub>O + 4e<sup>−</sup> = 4OH<sup>−</sup></p>
+      <p class="eq mono">总&nbsp; 2Fe + O<sub>2</sub> + 2H<sub>2</sub>O = 2Fe(OH)<sub>2</sub> → 铁锈</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P12</b> · 吸氧腐蚀</span>
+  <span class="mono">中心缺氧作负极 · 边缘富氧作正极 · 氧浓差电池</span>
+</footer>
+
+<style>
+.p12{grid-template-columns:.95fr 1.05fr;align-items:start}
+.p12-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p12-q{font-size:14.5px;margin-bottom:10px}
+.p12-side .eq{font-size:11px;padding:4px 9px}
+</style>

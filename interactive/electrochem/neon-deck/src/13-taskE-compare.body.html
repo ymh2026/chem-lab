@@ -1,0 +1,64 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 E · 锈从哪来</span>
+  <span class="hud-mid">析氢 vs 吸氧</span>
+  <span>P<span class="num">13</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK E / P13</span>
+    <h2>同样是铁生锈，酸性水里为什么冒气泡？</h2>
+  </div>
+  <p class="taskbar-line">目标：按环境把腐蚀分成两类。要做的判断：正极到底是谁在得电子——H⁺ 还是 O₂。</p>
+</section>
+
+<div class="cols-2 p13">
+  <div class="card p13-main">
+    <h3 class="p13-q">切换环境，看正极反应怎么变</h3>
+    <div class="p13-switch">
+      <button class="btn mono" type="button" data-env="acid">强酸性（pH &lt; 4）</button>
+      <button class="btn mono" type="button" data-env="neutral">中性 / 弱酸性</button>
+    </div>
+    <p class="eq mono" id="e-neg">负极（Fe）&nbsp; Fe − 2e<sup>−</sup> = Fe<sup>2+</sup></p>
+    <p class="eq mono" id="e-pos">正极（杂质）&nbsp; 2H<sup>+</sup> + 2e<sup>−</sup> = H<sub>2</sub>↑</p>
+    <p class="eq mono" id="e-tot">总&nbsp; Fe + 2H<sup>+</sup> = Fe<sup>2+</sup> + H<sub>2</sub>↑</p>
+    <p class="p13-note mono" id="e-note">析氢腐蚀：有气泡冒出，铁被溶解。常见于酸洗、酸性废水管道。</p>
+  </div>
+
+  <div class="p13-side">
+    <div class="card">
+      <h3>怎么记</h3>
+      <p>两种腐蚀的<b>负极完全一样</b>——都是铁失电子。区别只在<b>正极谁得电子</b>：</p>
+      <ul class="p13-list mono">
+        <li>H⁺ 得电子 → 放氢气 → <b>析氢腐蚀</b></li>
+        <li>O₂ 得电子 → 生成 OH⁻ → <b>吸氧腐蚀</b></li>
+      </ul>
+      <p class="p13-note mono">自然界里绝大多数铁腐蚀是吸氧腐蚀——因为中性和弱酸性环境更常见。</p>
+    </div>
+    <div class="card">
+      <h3>判断口诀</h3>
+      <p>先看环境 pH：强酸性想到 H⁺；中性和弱酸性想到溶解氧。再看有没有气泡：冒气泡是析氢，液滴下慢慢烂是吸氧。</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P13</b> · 两类腐蚀</span>
+  <span class="mono">负极都是铁失电子 · 正极 H⁺ 或 O₂ 得电子</span>
+</footer>
+
+<style>
+.p13{grid-template-columns:1.05fr .95fr;align-items:start}
+.p13-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p13-q{font-size:14.5px;margin-bottom:10px}
+.p13-switch{display:flex;gap:8px;margin-bottom:12px}
+.p13-switch .btn{flex:1;text-align:center}
+.p13-switch .btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
+  box-shadow:0 0 12px rgba(250,204,21,.16)}
+.p13-main .eq{font-size:11.5px;padding:5px 9px;margin-bottom:7px}
+.p13-note{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink-3);margin:8px 0 0}
+.p13-list{margin:8px 0;padding-left:16px;font-size:11.5px;line-height:1.9;color:var(--ink-3)}
+.p13-list b{color:var(--ink-2);font-weight:500}
+.p13-side .card p{font-size:12.5px;line-height:1.72}
+.p13-side b{color:var(--ink);font-weight:500}
+</style>

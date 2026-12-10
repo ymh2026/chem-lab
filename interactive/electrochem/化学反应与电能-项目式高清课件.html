@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>氢舟计划 · 化学反应与电能｜任务式交互课件</title>
+<style>
+/* ============ 设计令牌 ============ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f4f6f6; --bg2:#fbfcfc; --panel:#ffffff;
+  --ink:#132029; --ink2:#33454f; --muted:#5b6e78; --faint:#7c8f98;
+  --line:#dde5e6; --line2:#eef2f2;
+  --cyan:#0e7490; --cyan-d:#0b5b73; --cyan-l:#e3f2f5;
+  --teal:#0f766e; --teal-l:#e2f2ef;
+  --amber:#b45309; --amber-l:#fdf3e3;
+  --red:#b91c1c; --red-l:#fdeaea;
+  --dark:#0d1a23; --dark2:#132a36;
+  --r:14px; --r-sm:10px;
+  --sh:0 1px 2px rgba(16,42,54,.05),0 12px 32px -12px rgba(16,42,54,.16);
+  --sh-lg:0 2px 4px rgba(16,42,54,.04),0 26px 60px -22px rgba(16,42,54,.28);
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+}
+html,body{height:100%;margin:0;padding:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:15.5px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;font-feature-settings:"tnum" 1}
+/* 图纸网格 */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(14,116,144,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(14,116,144,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(120% 100% at 50% 0%,#000 35%,transparent 100%);
+  mask-image:radial-gradient(120% 100% at 50% 0%,#000 35%,transparent 100%);}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.012em;line-height:1.25}
+p{margin:0 0 .72em}
+ul,ol{margin:0 0 .72em;padding-left:1.2em}
+li{margin:.24em 0}
+b,strong{font-weight:700}
+code{font-family:var(--mono);font-size:.88em;background:#eaf0f1;padding:1px 5px;
+  border-radius:4px;color:#0b5b73}
+svg{shape-rendering:geometricPrecision}
+
+/* ============ 顶栏 ============ */
+.topbar{position:fixed;top:0;left:0;right:0;height:54px;z-index:60;
+  background:rgba(244,246,246,.86);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px;padding:0 18px}
+.logo{width:27px;height:27px;border-radius:7px;flex:0 0 auto;
+  background:linear-gradient(150deg,var(--cyan),#0a4f63);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px -3px rgba(14,116,144,.6)}
+.logo svg{width:15px;height:15px;display:block}
+.tb-title{font-size:13.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.tb-title em{font-style:normal;color:var(--cyan)}
+.tb-chap{font-size:12px;color:var(--muted);white-space:nowrap;
+  border-left:1px solid var(--line);padding-left:13px}
+.tb-sp{flex:1}
+.tb-btn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink2);
+  font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;
+  transition:.16s;white-space:nowrap;box-shadow:0 1px 2px rgba(16,42,54,.04)}
+.tb-btn:hover{border-color:#c3d1d4;transform:translateY(-1px);box-shadow:0 4px 10px -4px rgba(16,42,54,.2)}
+.tb-btn.live{background:var(--dark);border-color:var(--dark);color:#dff4f6}
+.tb-btn.live.on{background:#0f766e;border-color:#0f766e;color:#fff}
+.pbar{position:fixed;top:54px;left:0;height:2px;z-index:59;
+  background:linear-gradient(90deg,var(--cyan),#22d3ee);transition:width .28s cubic-bezier(.3,.8,.3,1)}
+
+/* ============ 舞台 ============ */
+#deck{position:fixed;top:54px;left:0;right:0;bottom:0;z-index:1}
+.slide{position:absolute;inset:0;display:none;overflow-y:auto;overflow-x:hidden;
+  padding:24px 26px 80px;scrollbar-width:thin;scrollbar-color:#c8d5d8 transparent}
+.slide::-webkit-scrollbar{width:9px}
+.slide::-webkit-scrollbar-thumb{background:#cdd9dc;border-radius:9px;border:3px solid var(--bg)}
+.slide.active{display:block;animation:slideIn .34s cubic-bezier(.22,.75,.3,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.si{max-width:1140px;margin:0 auto;width:100%}
+
+/* ============ 排版 ============ */
+.kicker{font-size:11px;letter-spacing:.22em;font-weight:800;color:var(--cyan);
+  text-transform:uppercase;display:block;margin-bottom:7px}
+.slide h2{font-size:clamp(22px,2.5vw,31px);margin-bottom:8px;letter-spacing:-.02em}
+.slide h2 .sm{font-size:.6em;color:var(--muted);font-weight:600;letter-spacing:0}
+.lead{color:var(--ink2);font-size:15px;max-width:76ch;margin-bottom:16px}
+.muted{color:var(--muted)}
+.small{font-size:13.2px;line-height:1.66}
+.hair{height:1px;background:var(--line);margin:16px 0}
+
+/* ============ 网格 ============ */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* ============ 卡片 ============ */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;box-shadow:0 1px 2px rgba(16,42,54,.035)}
+.card h4{font-size:14.5px;margin-bottom:6px}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.card.accent{border-top:3px solid var(--cyan)}
+
+/* ============ 徽标 ============ */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;
+  letter-spacing:.05em;padding:3px 9px;border-radius:6px;background:var(--cyan-l);color:var(--cyan-d)}
+.pill.a{background:var(--amber-l);color:var(--amber)}
+.pill.r{background:var(--red-l);color:var(--red)}
+.pill.t{background:var(--teal-l);color:var(--teal)}
+.pill.k{background:#eceff1;color:var(--ink2)}
+
+/* ============ 任务卡（深色） ============ */
+.task{background:radial-gradient(120% 140% at 0% 0%,#16323f 0%,var(--dark) 62%);
+  color:#e6f4f6;border-radius:18px;padding:22px 24px;box-shadow:var(--sh-lg);
+  position:relative;overflow:hidden}
+.task::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;
+  border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.2),transparent 66%)}
+.task-h{display:flex;align-items:center;gap:11px;margin-bottom:10px;position:relative;z-index:1}
+.task-no{font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.1em;
+  color:#67e8f9;border:1px solid rgba(103,232,249,.4);border-radius:6px;padding:3px 8px}
+.task-h h3{font-size:19px;color:#fff;letter-spacing:-.01em}
+.task p{color:#b9d5da;font-size:14px;position:relative;z-index:1}
+.task-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;
+  position:relative;z-index:1}
+@media(max-width:760px){.task-meta{grid-template-columns:1fr}}
+.task-meta > div{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;padding:10px 13px}
+.task-meta h5{margin:0 0 3px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:#7fa8b4;font-weight:800}
+.task-meta p{margin:0;font-size:13.2px;color:#d7ebee;line-height:1.6}
+
+/* ============ 墨子评审卡 ============ */
+.mo{display:flex;gap:13px;background:#122630;color:#e8f3f4;border-radius:var(--r);
+  padding:15px 18px;box-shadow:0 16px 36px -14px rgba(13,26,35,.5);position:relative;overflow:hidden}
+.mo::after{content:"";position:absolute;right:-40px;bottom:-50px;width:170px;height:170px;
+  border-radius:50%;background:radial-gradient(circle,rgba(14,116,144,.5),transparent 70%)}
+.mo-mark{flex:0 0 auto;width:32px;height:32px;border-radius:8px;background:#0e7490;
+  color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 10px rgba(0,0,0,.3);position:relative;z-index:1}
+.mo-b{position:relative;z-index:1;min-width:0}
+.mo-say{font-size:14.5px;line-height:1.72;margin:0 0 5px;color:#eaf6f7}
+.mo-say b{color:#7dd3e0}
+.mo-ask{margin:0;font-size:13px;color:#93b3bc;border-top:1px dashed rgba(255,255,255,.15);padding-top:7px}
+.mo-ask b{color:#fff}
+
+/* ============ 活动标签 ============ */
+.act{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.act-no{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.08em;
+  color:#fff;background:var(--cyan);border-radius:6px;padding:3px 8px}
+.act-t{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.act-k{font-size:11.5px;color:var(--muted);border-left:1px solid var(--line);padding-left:10px}
+
+/* ============ 数据大字卡 ============ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.stat .n{font-family:var(--mono);font-size:clamp(20px,2.6vw,27px);font-weight:700;
+  letter-spacing:-.03em;line-height:1.1;color:var(--cyan-d)}
+.stat .n small{font-size:.5em;font-weight:600;color:var(--muted);margin-left:2px}
+.stat .l{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.stat.dark{background:var(--dark);border-color:var(--dark)}
+.stat.dark .n{color:#67e8f9}
+.stat.dark .l{color:#8fb3bc}
+
+/* ============ 图表 ============ */
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:10px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.fig-cap{font-size:11.5px;color:var(--muted);padding:5px 4px 2px;text-align:center}
+
+/* ============ 表格 ============ */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r);
+  border:1px solid var(--line);background:var(--panel)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.3px}
+.tbl th,.tbl td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+.tbl th{background:#f0f4f5;font-weight:700;font-size:12.2px;color:var(--ink2);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tbl .win{background:#eefaf7;font-weight:700}
+
+/* ============ 引用 ============ */
+.cite{font-size:11px;color:var(--faint);line-height:1.55;margin-top:8px}
+.cite sup{color:var(--cyan);font-weight:800}
+sup.ref{font-size:.7em;color:var(--cyan);font-weight:800;vertical-align:super;line-height:0}
+
+/* ============ 选项 ============ */
+.opts{display:grid;gap:7px;margin-top:10px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:9px 13px;border:1px solid var(--line);
+  border-radius:9px;background:#fff;cursor:pointer;font-size:13.8px;transition:.14s;line-height:1.58}
+.opt:hover{border-color:#b9cbd0;background:#fafdfd;transform:translateX(1px)}
+.opt .oi{flex:0 0 auto;width:19px;height:19px;border-radius:50%;border:1.5px solid #c2d0d4;
+  font-size:11px;font-weight:800;color:#7d8f98;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt.ok{border-color:var(--teal);background:var(--teal-l)}
+.opt.ok .oi{border-color:var(--teal);background:var(--teal);color:#fff}
+.opt.no{border-color:var(--red);background:var(--red-l)}
+.opt.no .oi{border-color:var(--red);background:var(--red);color:#fff}
+.exp{margin-top:9px;padding:11px 14px;border-radius:9px;background:#f7fbfb;
+  border-left:3px solid var(--cyan);font-size:13.2px;line-height:1.68;display:none}
+.exp.show{display:block}
+
+/* ============ 实验台 ============ */
+.lab{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:16px;align-items:start}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+.lab-side .blk{margin-bottom:12px}
+.lab-side h5{margin:0 0 5px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);font-weight:800}
+.lab-side ul{margin:0;padding-left:1.1em;font-size:13px;line-height:1.62}
+.obs li{list-style:none;position:relative;padding-left:19px;margin:.3em 0}
+.obs li::before{content:"";position:absolute;left:3px;top:8px;width:6px;height:6px;
+  border-radius:50%;background:var(--cyan);opacity:.55}
+.live-btn{width:100%;justify-content:center;display:flex;align-items:center;gap:8px}
+.live-btn .rec{width:7px;height:7px;border-radius:50%;background:#fff;animation:blip 1.5s infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* ============ 按钮 ============ */
+.btn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink2);
+  font:inherit;font-size:13.4px;font-weight:700;padding:8px 15px;border-radius:9px;cursor:pointer;
+  transition:.15s;box-shadow:0 1px 2px rgba(16,42,54,.05)}
+.btn:hover{border-color:#b9cbd0;transform:translateY(-1px);box-shadow:0 5px 14px -6px rgba(16,42,54,.25)}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#fff;
+  box-shadow:0 6px 16px -6px rgba(14,116,144,.8)}
+.btn.primary:hover{background:var(--cyan-d);border-color:var(--cyan-d)}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn.sm{font-size:12.3px;padding:6px 11px;border-radius:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ============ 分段器 ============ */
+.seg{display:inline-flex;background:#e9eff0;border:1px solid var(--line);border-radius:10px;
+  padding:3px;gap:3px;flex-wrap:wrap}
+.seg-btn{appearance:none;border:none;background:transparent;font:inherit;font-size:12.8px;
+  font-weight:700;color:var(--muted);padding:6px 14px;border-radius:8px;cursor:pointer;
+  transition:.15s;white-space:nowrap}
+.seg-btn.on{background:#fff;color:var(--cyan-d);box-shadow:0 1px 3px rgba(16,42,54,.14)}
+
+/* ============ 电极卡 ============ */
+.half{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:760px){.half{grid-template-columns:1fr}}
+.half-card{border-radius:12px;padding:13px 16px;border:1px solid var(--line);background:var(--panel)}
+.half-card.neg{border-left:4px solid var(--red)}
+.half-card.pos{border-left:4px solid var(--cyan)}
+.half-card h4{font-size:13.5px;margin-bottom:4px}
+.eq{font-family:var(--mono);font-size:12.8px;background:#f7fafa;border:1px solid var(--line);
+  border-radius:8px;padding:8px 11px;margin-top:7px;overflow-x:auto;white-space:nowrap;
+  line-height:1.5;color:#1c3a45}
+
+/* ============ 结论条 ============ */
+.concl{background:linear-gradient(180deg,#f2fbfa,#eef8f7);border:1px solid #cfe6e2;
+  border-left:4px solid var(--teal);border-radius:10px;padding:13px 16px;font-size:14px;line-height:1.72}
+.concl b{color:var(--teal)}
+.warn{background:var(--amber-l);border:1px solid #f0dcb8;border-left:4px solid var(--amber);
+  border-radius:10px;padding:12px 15px;font-size:13.6px;line-height:1.7}
+.warn b{color:var(--amber)}
+
+/* ============ 交付物 ============ */
+.deliver{background:var(--panel);border:1px dashed #b9cbd0;border-radius:14px;padding:16px 18px;
+  position:relative}
+.deliver .dh{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.deliver .dno{font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.08em;
+  background:var(--dark);color:#7dd3e0;border-radius:5px;padding:2px 7px}
+.deliver h4{font-size:14.5px;margin:0}
+.deliver ul{margin:6px 0 0;padding-left:1.15em;font-size:13.2px;line-height:1.66}
+.chk li{list-style:none;position:relative;padding-left:22px}
+.chk li::before{content:"□";position:absolute;left:0;top:-1px;color:var(--cyan);
+  font-size:13px;font-weight:800}
+
+/* ============ 底部导航 ============ */
+.navbar{position:fixed;left:0;right:0;bottom:0;height:64px;z-index:55;
+  background:linear-gradient(to top,var(--bg) 58%,rgba(244,246,246,0));
+  display:flex;align-items:center;justify-content:center;gap:12px;padding:0 18px;pointer-events:none}
+.navbar>*{pointer-events:auto}
+.nbtn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink2);
+  width:38px;height:38px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;box-shadow:var(--sh);transition:.16s}
+.nbtn:hover:not(:disabled){background:#fff;transform:translateY(-1px);border-color:#b9cbd0}
+.nbtn:disabled{opacity:.28;cursor:not-allowed}
+.pageinfo{font-size:12.4px;font-weight:700;color:var(--muted);min-width:60px;text-align:center;
+  font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pageinfo b{color:var(--cyan);font-size:14px}
+.dots{display:flex;gap:4px;align-items:center;margin:0 8px;max-width:42vw;overflow:hidden}
+.dot{width:6px;height:6px;border-radius:50%;background:#c9d6d9;cursor:pointer;transition:.2s;flex:0 0 auto}
+.dot.on{background:var(--cyan);width:15px;border-radius:3px}
+.dot.done{background:#a5b8bd}
+@media(max-width:640px){.dots{display:none}.tb-chap{display:none}}
+
+/* ============ 目录 ============ */
+.toc{position:fixed;inset:0;z-index:80;background:rgba(13,26,35,.5);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;padding:24px;overflow-y:auto}
+.toc.open{display:block}
+.toc-panel{max-width:860px;margin:36px auto;background:var(--panel);border-radius:20px;
+  padding:26px 28px;box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.toc-panel h3{font-size:18px;margin-bottom:14px}
+.toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+@media(max-width:700px){.toc-grid{grid-template-columns:1fr}}
+.toc-item{display:flex;gap:9px;align-items:baseline;padding:8px 11px;border-radius:9px;
+  cursor:pointer;font-size:13.3px;transition:.14s;border:1px solid transparent}
+.toc-item:hover{background:#f1f6f7;border-color:var(--line)}
+.toc-item .n{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--cyan);min-width:22px}
+.toc-item.cur{background:var(--cyan-l);border-color:#bfe0e6}
+.toc-sec{grid-column:1/-1;font-size:10.5px;font-weight:800;letter-spacing:.18em;
+  color:var(--faint);margin-top:10px;padding-left:2px;text-transform:uppercase}
+
+/* ============ 直播窗 ============ */
+.livedock{position:fixed;z-index:90;right:18px;bottom:76px;width:min(440px,92vw);
+  background:var(--dark);border-radius:15px;box-shadow:0 30px 70px rgba(0,0,0,.5);
+  overflow:hidden;display:none;color:#dceff1}
+.livedock.open{display:block}
+.ld-head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:move;
+  background:var(--dark2);border-bottom:1px solid rgba(255,255,255,.08);user-select:none}
+.ld-dot{width:8px;height:8px;border-radius:50%;background:#b91c1c;flex:0 0 auto}
+.ld-dot.on{background:#34d399;box-shadow:0 0 10px #34d399}
+.ld-head b{font-size:12.3px;letter-spacing:.04em}
+.ld-src{font-size:10.5px;color:#7f9aa3;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ld-x{appearance:none;border:none;background:transparent;color:#8fa9b1;font-size:16px;
+  cursor:pointer;line-height:1;padding:2px 5px}
+.ld-x:hover{color:#fff}
+.ld-stage{position:relative;background:#060b0e;aspect-ratio:16/10;display:flex;
+  align-items:center;justify-content:center;overflow:hidden}
+.ld-stage img,.ld-stage video,.ld-stage iframe{width:100%;height:100%;border:0;object-fit:contain;display:block}
+.ld-empty{text-align:center;padding:16px;color:#71898f;font-size:12px;line-height:1.7}
+.ld-empty b{color:#cfe3e6;display:block;font-size:13px;margin-bottom:5px}
+.ld-bar{display:flex;gap:6px;padding:9px 10px;background:var(--dark2)}
+.ld-bar input{flex:1;min-width:0;font:inherit;font-family:var(--mono);font-size:11.5px;
+  padding:6px 9px;border-radius:7px;border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.06);color:#dceff1}
+.ld-bar input::placeholder{color:#5e777e}
+.ld-bar input:focus{outline:none;border-color:#0e7490}
+.ld-bar select{font:inherit;font-size:11px;padding:6px;border-radius:7px;
+  border:1px solid rgba(255,255,255,.13);background:#1a3540;color:#cfe3e6}
+.ld-help{padding:0 12px 10px;font-size:10.5px;color:#71898f;line-height:1.6}
+.ld-help b{color:#a9c2c7}
+
+/* ============ 参考文献与封面自适应 ============ */
+.refs{columns:2;column-gap:30px;line-height:1.7}
+.refs li{break-inside:avoid;margin-bottom:.45em}
+@media(max-width:900px){.refs{columns:1}}
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr !important;gap:20px !important}
+  .hero-stats{grid-template-columns:repeat(2,1fr) !important}
+}
+
+/* ============ 打印 ============ */
+@media print{
+  html,body{overflow:visible;height:auto}
+  .topbar,.navbar,.pbar,.livedock,.toc{display:none!important}
+  #deck{position:static;height:auto}
+  .slide{display:block!important;position:static;page-break-after:always;padding:14px 0}
+  body::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2 4 14h7l-1 8 9-12h-7z"/>
+    </svg>
+  </div>
+  <div class="tb-title">氢舟计划 <em>· 化学反应与电能</em></div>
+  <div class="tb-chap" id="tbChap">选择性必修 1 · 第四章</div>
+  <div class="tb-sp"></div>
+  <button class="tb-btn" id="btnToc">目录</button>
+  <button class="tb-btn live" id="btnLive">● 实验直播</button>
+</header>
+<div class="pbar" id="pbar" style="width:0"></div>
+
+<div id="deck">
+
+<!-- ============ 01 封面 ============ -->
+<section class="slide active" data-sec="序幕" data-title="封面：氢舟计划">
+  <div class="si">
+    <div style="background:radial-gradient(130% 130% at 8% 0%,#17394a 0%,#0d1a23 58%);
+                border-radius:22px;padding:clamp(26px,4vw,44px);color:#e6f4f6;
+                box-shadow:0 40px 90px -30px rgba(13,26,35,.7);position:relative;overflow:hidden">
+      <svg style="position:absolute;right:-40px;top:-40px;width:340px;height:340px;opacity:.16"
+           viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#22d3ee" stroke-width="1"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#22d3ee" stroke-width="1"/>
+        <circle cx="100" cy="100" r="44" fill="none" stroke="#22d3ee" stroke-width="1"/>
+        <path d="M20 100h160M100 20v160" stroke="#22d3ee" stroke-width=".8" opacity=".6"/>
+      </svg>
+
+      <div style="display:grid;grid-template-columns:1.06fr .94fr;gap:32px;align-items:center;
+                  position:relative;z-index:1" class="hero-grid">
+        <div>
+          <span style="font-size:11px;letter-spacing:.24em;font-weight:800;color:#5eead4">
+            PROJECT H₂-2023 · 项目式学习
+          </span>
+          <h1 style="font-size:clamp(36px,5.4vw,62px);line-height:1.02;letter-spacing:-.035em;
+                     margin:14px 0 14px;color:#fff">
+            氢舟<br><span style="color:#38bdf8">计划</span>
+          </h1>
+          <p style="font-size:15.5px;color:#a8c6ce;max-width:40ch;line-height:1.8;margin-bottom:18px">
+            一艘真实存在的氢燃料电池船，四份要交出去的工程文件。<br>
+            你不是在"学第四章"——你是在替这条船做技术论证。
+          </p>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button class="btn primary" id="btnStart">进入项目 →</button>
+            <button class="btn" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#dff4f6"
+                    onclick="document.getElementById('btnToc').click()">查看任务目录</button>
+          </div>
+          <p style="font-size:11.5px;color:#6f8d97;margin:16px 0 0;letter-spacing:.02em">
+            人教版 选择性必修 1《化学反应原理》· 第四章 化学反应与电能
+          </p>
+        </div>
+
+        <div>
+          <svg viewBox="0 0 420 300" aria-label="氢燃料电池船侧视图">
+            <defs>
+              <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#3f5b6b"/><stop offset="1" stop-color="#22343f"/>
+              </linearGradient>
+              <linearGradient id="wtr" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1d5c72" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#0d1a23" stop-opacity="0"/>
+              </linearGradient>
+              <marker id="hm" markerWidth="8" markerHeight="8" refX="6.4" refY="3" orient="auto">
+                <path d="M0,0 L6.4,3 L0,6 z" fill="#38bdf8"/>
+              </marker>
+            </defs>
+            <!-- 水面 -->
+            <rect x="0" y="188" width="420" height="60" fill="url(#wtr)"/>
+            <path d="M8 196 q16 -7 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0"
+                  fill="none" stroke="#2d7f96" stroke-width="1.4" opacity=".75"/>
+            <!-- 船体 -->
+            <path d="M58 186 h300 l-30 40 h-240 z" fill="url(#hull)" stroke="#54788a" stroke-width="1.4"/>
+            <rect x="96" y="146" width="176" height="40" rx="4" fill="#c9dbe0" stroke="#8aa8b2" stroke-width="1.2"/>
+            <rect x="118" y="118" width="74" height="28" rx="3" fill="#e8f2f4" stroke="#8aa8b2" stroke-width="1.2"/>
+            <rect x="286" y="152" width="48" height="34" rx="3" fill="#aec5cc" stroke="#8aa8b2" stroke-width="1.2"/>
+            <!-- 舷窗 -->
+            <g fill="#38bdf8" opacity=".8">
+              <rect x="110" y="158" width="9" height="9" rx="1.5"/>
+              <rect x="128" y="158" width="9" height="9" rx="1.5"/>
+              <rect x="146" y="158" width="9" height="9" rx="1.5"/>
+            </g>
+            <!-- 燃料电池标记 -->
+            <rect x="176" y="156" width="52" height="20" rx="3" fill="#0e7490"/>
+            <text x="202" y="170" text-anchor="middle" font-size="9" fill="#c9f2f8"
+                  font-family="ui-monospace,monospace" font-weight="700">H₂→e⁻</text>
+            <!-- 储氢罐 -->
+            <rect x="246" y="164" width="20" height="9" rx="4.5" fill="#7dd3e0" opacity=".85"/>
+            <rect x="120" y="124" width="24" height="7" rx="3.5" fill="#7dd3e0" opacity=".7"/>
+            <!-- 排放：水 -->
+            <path d="M96 190 q-10 12 -4 18 q8 -4 4 -18z" fill="#38bdf8" opacity=".55"/>
+            <text x="62" y="222" font-size="8.5" fill="#5eead4" font-family="ui-monospace,monospace">H₂O</text>
+            <!-- 标注 -->
+            <line x1="202" y1="156" x2="202" y2="92" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#hm)"/>
+            <text x="202" y="86" text-anchor="middle" font-size="9.5" fill="#7dd3e0"
+                  font-family="ui-monospace,monospace">500 kW 电堆</text>
+            <line x1="340" y1="152" x2="382" y2="120" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="384" y="116" font-size="9" fill="#7dd3e0" text-anchor="end"
+                  font-family="ui-monospace,monospace">49.9 m</text>
+            <!-- 牺牲阳极 -->
+            <g fill="#fbbf24">
+              <rect x="92" y="228" width="13" height="8" rx="1.6"/>
+              <rect x="152" y="228" width="13" height="8" rx="1.6"/>
+              <rect x="212" y="228" width="13" height="8" rx="1.6"/>
+              <rect x="272" y="228" width="13" height="8" rx="1.6"/>
+            </g>
+            <text x="300" y="236" font-size="8.5" fill="#fbbf24" font-family="ui-monospace,monospace">Zn 牺牲阳极</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+           background:rgba(255,255,255,.1);border-radius:12px;overflow:hidden;margin-top:26px;
+           position:relative;z-index:1">
+        <div style="background:#0f222c;padding:13px 16px">
+          <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:#67e8f9;letter-spacing:-.03em">49.9<small style="font-size:.48em;color:#6f8d97;margin-left:3px">m</small></div>
+          <div style="font-size:11px;color:#7f9aa3;margin-top:2px">总长</div>
+        </div>
+        <div style="background:#0f222c;padding:13px 16px">
+          <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:#67e8f9;letter-spacing:-.03em">240<small style="font-size:.48em;color:#6f8d97;margin-left:3px">kg</small></div>
+          <div style="font-size:11px;color:#7f9aa3;margin-top:2px">储氢量</div>
+        </div>
+        <div style="background:#0f222c;padding:13px 16px">
+          <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:#67e8f9;letter-spacing:-.03em">200<small style="font-size:.48em;color:#6f8d97;margin-left:3px">km</small></div>
+          <div style="font-size:11px;color:#7f9aa3;margin-top:2px">续航（巡航 20 km/h）</div>
+        </div>
+        <div style="background:#0f222c;padding:13px 16px">
+          <div style="font-family:var(--mono);font-size:22px;font-weight:700;color:#67e8f9;letter-spacing:-.03em">500<small style="font-size:.48em;color:#6f8d97;margin-left:3px">kW</small></div>
+          <div style="font-size:11px;color:#7f9aa3;margin-top:2px">燃料电池功率</div>
+        </div>
+      </div>
+      <p style="font-size:10.5px;color:#5c7b85;margin:9px 0 0;position:relative;z-index:1">
+        数据来源：中国船舶集团「三峡氢舟 1」号公开资料<sup class="ref" style="color:#38bdf8">[1]</sup>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 真实情景 ============ -->
+<section class="slide" data-sec="序幕" data-title="真实情景：一条船的四问">
+  <div class="si">
+    <span class="kicker">序幕 · 项目缘起</span>
+    <h2>2023 年 10 月，长江上多了一条没有烟囱的船</h2>
+    <p class="lead">
+      「三峡氢舟 1」号在宜昌首航。它烧的不是柴油，是氢气；排出来的不是黑烟，是水。
+      船方现在要一份能交给船级社的技术说明——而那四份文件的化学底稿，落在你们课题组手里。
+    </p>
+
+    <div class="grid g2" style="margin-bottom:16px">
+      <div class="card" style="border-left:4px solid var(--cyan)">
+        <h4>这条船的真实参数</h4>
+        <p class="small" style="margin:0 0 6px">
+          总长 49.9 m、型宽 10.4 m、型深 3.2 m；储氢 240 kg（35 MPa），4 小时内可加注完毕；
+          巡航 20 km/h 时续航不少于 200 km，最大航速 28 km/h；燃料电池系统功率 500 kW。
+        </p>
+        <p class="small muted" style="margin:0">
+          约 250 kg 氢气，对外提供约 <b>4000 kWh</b> 电能——这两个数，是任务二全部计算的起点。
+        </p>
+      </div>
+      <div class="card" style="border-left:4px solid var(--amber)">
+        <h4>但真正贵的不是船，是锈</h4>
+        <div style="display:flex;gap:16px;align-items:flex-end;margin:8px 0 6px">
+          <div>
+            <div style="font-family:var(--mono);font-size:30px;font-weight:700;color:var(--amber);
+                        letter-spacing:-.03em;line-height:1">21 278<small style="font-size:.42em;color:var(--muted);margin-left:3px">亿元</small></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:4px">2014 年我国腐蚀总成本</div>
+          </div>
+          <div style="padding-bottom:4px">
+            <div style="font-family:var(--mono);font-size:20px;font-weight:700;color:var(--amber)">3.34%</div>
+            <div style="font-size:11px;color:var(--muted)">占当年 GDP</div>
+          </div>
+        </div>
+        <p class="small muted" style="margin:0">
+          侯保荣院士团队的中国工程院腐蚀调查。所以任务四不是"了解了解"，是真金白银的方案比选。
+        </p>
+      </div>
+    </div>
+
+    <div class="task">
+      <div class="task-h">
+        <span class="task-no">BRIEF</span>
+        <h3>项目任务书</h3>
+      </div>
+      <p>
+        以 4 人小组为单位，为「三峡氢舟 1」号编写<b style="color:#7dd3e0">《能量与防腐技术说明》</b>。
+        说明书由四份独立交付物拼成，每份都要经得起同行评审——评审席上坐着一个人，他的问题从来不好答。
+      </p>
+      <div class="task-meta">
+        <div><h5>四个技术问题</h5><p>① 电最初来自哪个反应<br>② 氢怎么直接变电<br>③ 氢从哪来<br>④ 船体为什么不烂穿</p></div>
+        <div><h5>四种活动形式</h5><p>拆解实测 · 现场实验<br>数据核算 · 方案比选</p></div>
+        <div><h5>四次交卷</h5><p>每个任务结束交一份<br>第四份交完，合成说明书</p></div>
+      </div>
+    </div>
+
+    <div class="cite">
+      <sup>1</sup> 中国船舶集团：《"氢舟"已过万重山！助力氢能源动力船首航》，2023-10-20；
+      <sup>2</sup> 侯保荣、路东柱：《我国腐蚀成本及其防控策略》，《中国科学院院刊》2018 年第 6 期。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 四个任务 ============ -->
+<section class="slide" data-sec="序幕" data-title="任务地图：四份交付物">
+  <div class="si">
+    <span class="kicker">序幕 · 路线图</span>
+    <h2>四个任务，四份交付物</h2>
+    <p class="lead">
+      每个任务都是完整的"接单—干活—交卷"闭环：先看任务卡，再动手，最后被墨子问一遍。
+      问不过，回去改。
+    </p>
+
+    <div class="grid g2">
+      <div class="card accent" style="padding:18px 20px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+          <span class="pill">T1</span><h4 style="margin:0">破译动力系统</h4>
+        </div>
+        <p class="small" style="margin-bottom:8px">
+          拆一颗真电池，再做两次原电池实验。搞清楚"电凭什么从化学反应里出来"，
+          然后画出这条船的能量流向图。
+        </p>
+        <p class="small muted" style="margin:0"><b>交付物 D1</b>　能量流向系统图 + 三句话说明（面向船长）</p>
+      </div>
+      <div class="card accent" style="padding:18px 20px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+          <span class="pill">T2</span><h4 style="margin:0">核算能量账</h4>
+        </div>
+        <p class="small" style="margin-bottom:8px">
+          用真实效率数据，算清"多少度电制氢、能发回多少电、能跑多少公里"。
+          这笔账决定氢能到底算不算"能源"。
+        </p>
+        <p class="small muted" style="margin:0"><b>交付物 D2</b>　能量流向账本 + 全链效率结论</p>
+      </div>
+      <div class="card accent" style="padding:18px 20px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+          <span class="pill">T3</span><h4 style="margin:0">设计制氢方案</h4>
+        </div>
+        <p class="small" style="margin-bottom:8px">
+          码头的制氢站用什么路线？碱性、质子交换膜，还是直接啃海水？
+          查文献、比成本、看技术瓶颈，给出一份选型意见。
+        </p>
+        <p class="small muted" style="margin:0"><b>交付物 D3</b>　制氢路线比选表 + 选型理由</p>
+      </div>
+      <div class="card accent" style="padding:18px 20px">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px">
+          <span class="pill">T4</span><h4 style="margin:0">制定防腐方案</h4>
+        </div>
+        <p class="small" style="margin-bottom:8px">
+          钢船体泡在江水里二十年。刷漆、焊锌、通电、换材——四种办法怎么配？
+          写方案，还要给出一张巡检表。
+        </p>
+        <p class="small muted" style="margin:0"><b>交付物 D4</b>　防腐方案书 + 巡检记录表</p>
+      </div>
+    </div>
+
+    <div class="concl" style="margin-top:16px">
+      <b>终期合成 D0</b>　四份交付物装订成《能量与防腐技术说明》，在"答辩"一页接受六问考核。
+      六问全过，说明书生效。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 工具箱 ============ -->
+<section class="slide" data-sec="序幕" data-title="工具箱：拿什么说服人">
+  <div class="si">
+    <span class="kicker">序幕 · 工作方法</span>
+    <h2>做工程论证，靠的是证据，不是"我觉得"</h2>
+    <p class="lead">
+      每一份交付物里，凡是结论，都要标出它靠的是哪一类证据。三类证据缺一不可，但作用不同。
+    </p>
+
+    <div class="grid g3" style="margin-bottom:16px">
+      <div class="card" style="border-top:3px solid var(--cyan)">
+        <span class="pill">证据一 · 本</span>
+        <h4 style="margin-top:9px">文献与标准</h4>
+        <p class="small muted" style="margin:0">
+          前人做过的、写进标准里的。它告诉你"通常怎么做"，
+          但文献也会过时、会互相矛盾——所以要标出处。
+        </p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--teal)">
+        <span class="pill t">证据二 · 原</span>
+        <h4 style="margin-top:9px">现场实验</h4>
+        <p class="small muted" style="margin:0">
+          你亲眼看见的。本课有<b>四个实验</b>，可用手机直播接入实况。
+          现象是最高级别的证据，但必须可重复。
+        </p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--amber)">
+        <span class="pill a">证据三 · 用</span>
+        <h4 style="margin-top:9px">实测数据与效果</h4>
+        <p class="small muted" style="margin:0">
+          它到底管不管用：效率多少、成本几元、寿命几年。
+          拿不出数，方案就是空话。
+        </p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h4>四种活动，四种练法</h4>
+        <ul class="small" style="margin:0">
+          <li><b>拆解实测</b>　拆一颗干电池，量电压、看构造</li>
+          <li><b>现场实验</b>　做电池、做电解、看腐蚀，接手机直播</li>
+          <li><b>数据核算</b>　用真实效率算能量账，算到小数点后一位</li>
+          <li><b>方案比选</b>　几条技术路线摆一起，按成本/寿命/瓶颈打分</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--dark)">
+        <h4>评审席上的那个人</h4>
+        <p class="small" style="margin:0 0 6px">
+          每个任务结尾，会有一位两千多年前的工程师来验收。他叫墨翟，主张"言必有三表"：
+          <b>上本之于古者圣王之事，下原察百姓耳目之实，发以为刑政观其中国家百姓人民之利。</b>
+        </p>
+        <p class="small muted" style="margin:0">
+          翻成今天的话：查过文献吗？做过实验吗？真的管用吗？
+          三问答不上来，交付物打回。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 任务一 任务卡 ============ -->
+<section class="slide" data-sec="任务一 · 破译动力系统" data-title="T1 任务卡">
+  <div class="si">
+    <div class="task" style="margin-bottom:16px">
+      <div class="task-h">
+        <span class="task-no">T1 / 04</span>
+        <h3>破译动力系统：电凭什么从化学反应里出来？</h3>
+      </div>
+      <p>
+        船长问了你一个很实在的问题：<b style="color:#7dd3e0">"我这船的电，到底是从哪个化学反应里冒出来的？"</b>
+        你得先从一颗最普通的干电池讲起，再一路讲到这条船的电堆。
+      </p>
+      <div class="task-meta">
+        <div><h5>你的角色</h5><p>电气系统技术员</p></div>
+        <div><h5>要做的活动</h5><p>拆解 1 次 · 实验 2 个 · 画图 1 张</p></div>
+        <div><h5>交付物 D1</h5><p>能量流向系统图 + 三句话说明（面向船长，不许用术语）</p></div>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <span class="pill k">活动 1.1</span>
+        <h4 style="margin-top:8px">拆一颗真电池</h4>
+        <p class="small muted" style="margin:0">把锌锰干电池剖开，量电压，找到"哪里在失电子、哪里在得电子"。</p>
+      </div>
+      <div class="card">
+        <span class="pill k">活动 1.2</span>
+        <h4 style="margin-top:8px">做两个原电池</h4>
+        <p class="small muted" style="margin:0">先做单液铜锌电池，再做盐桥双液电池。手机直播接入，全班一起看。</p>
+      </div>
+      <div class="card">
+        <span class="pill k">活动 1.3</span>
+        <h4 style="margin-top:8px">画出能量流向</h4>
+        <p class="small muted" style="margin:0">在系统图上标清：电子走哪条路、离子走哪条路、能量在哪里换乘。</p>
+      </div>
+    </div>
+
+    <div class="warn" style="margin-top:14px">
+      <b>安全提示</b>　拆电池请用废电池，戴手套与护目镜；电解液糊呈弱酸性，切勿接触皮肤与眼睛；
+      剖开后立即用塑料袋密封，不随意丢弃。实验全程在通风处进行。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 活动1.1 拆电池 ============ -->
+<section class="slide" data-sec="任务一 · 破译动力系统" data-title="1.1 拆一颗真电池">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">1.1</span><span class="act-t">拆一颗真电池</span>
+      <span class="act-k">拆解实测 · 15 分钟</span>
+    </div>
+    <p class="lead">
+      桌上有一颗 5 号锌锰干电池，标称 1.5 V。剖开它，你会发现它其实是一台<b>被做成立体的原电池</b>——
+      没有烧、没有爆，只是两个半反应被一层膜隔开，各自安静地进行。
+    </p>
+
+    <div class="lab">
+      <div class="fig">
+        <svg viewBox="0 0 440 300" aria-label="锌锰干电池剖面">
+          <!-- 外形 -->
+          <rect x="150" y="26" width="140" height="248" rx="9" fill="#e8edee" stroke="#8fa5ab" stroke-width="1.6"/>
+          <!-- 锌筒 -->
+          <rect x="158" y="34" width="124" height="232" rx="6" fill="#cfd9dc" stroke="#9fb3b8" stroke-width="1.2"/>
+          <!-- 电解质糊 -->
+          <rect x="170" y="46" width="100" height="208" rx="4" fill="#f3ede2" stroke="#d8cdb8" stroke-width="1"/>
+          <!-- MnO2 粉柱 -->
+          <rect x="186" y="60" width="68" height="180" rx="4" fill="#3d4a52" stroke="#2a343a" stroke-width="1"/>
+          <!-- 碳棒 -->
+          <rect x="214" y="34" width="12" height="60" rx="3" fill="#22292e"/>
+          <rect x="206" y="18" width="28" height="10" rx="3" fill="#c8a34a" stroke="#a9832f" stroke-width="1"/>
+          <!-- 引线标注 -->
+          <g stroke="#8fa5ab" stroke-width="1" fill="none">
+            <line x1="234" y1="24" x2="294" y2="24"/>
+            <line x1="282" y1="70" x2="294" y2="70"/>
+            <line x1="278" y1="120" x2="294" y2="120"/>
+            <line x1="282" y1="200" x2="294" y2="200"/>
+            <line x1="152" y1="250" x2="70" y2="250"/>
+          </g>
+          <g font-size="10.2" fill="#33454f">
+            <text x="298" y="27.4">正极帽（碳棒引出）</text>
+            <text x="298" y="73.4">碳棒 · 集流体</text>
+            <text x="298" y="123.4">MnO₂ + 石墨（正极）</text>
+            <text x="298" y="203.4">锌筒（负极兼外壳）</text>
+            <text x="66" y="253.5" text-anchor="end">底部接触面</text>
+          </g>
+          <!-- 电解质指示 -->
+          <path d="M200 46 v208" stroke="#c8a34a" stroke-width="0" />
+          <text x="176" y="132" font-size="9.5" fill="#9a8a6a" transform="rotate(-90 176 132)"
+                text-anchor="middle">NH₄Cl · ZnCl₂ 糊</text>
+          <!-- 电压 -->
+          <g>
+            <rect x="30" y="40" width="86" height="52" rx="7" fill="#0d1a23"/>
+            <text x="73" y="62" text-anchor="middle" font-size="17" font-family="ui-monospace,monospace"
+                  font-weight="700" fill="#67e8f9">1.50 V</text>
+            <text x="73" y="80" text-anchor="middle" font-size="9" fill="#7f9aa3">新电池开路电压</text>
+          </g>
+        </svg>
+        <div class="fig-cap">锌锰干电池剖面：外面那层铁皮之内，锌筒就是负极</div>
+      </div>
+
+      <div class="lab-side">
+        <div class="blk">
+          <h5>你量到什么</h5>
+          <ul>
+            <li>新电池开路电压 <b>1.5 V</b> 左右</li>
+            <li>用旧后掉到 <b>0.9 V</b> 以下，就说"没电了"</li>
+            <li>剖开：锌筒<b>变薄、发黑、有孔</b>——它被消耗掉了</li>
+          </ul>
+        </div>
+        <div class="blk">
+          <h5>关键判断</h5>
+          <div class="reply" style="border-left-color:var(--amber)">
+            <b style="color:var(--amber)">谁在失电子？</b>
+            锌筒。它一边当负极，一边当外壳——所以用久了会漏液，那是锌被吃穿了。
+          </div>
+        </div>
+
+        <div class="opts" data-q="q1">
+          <div class="opt" data-ok="0"><span class="oi">A</span><span>电流从锌筒流出，所以锌是正极</span></div>
+          <div class="opt" data-ok="1"><span class="oi">B</span><span>锌失电子被氧化，所以锌是负极，电子由锌经外电路流向正极</span></div>
+          <div class="opt" data-ok="0"><span class="oi">C</span><span>电池里电子从正极跑到负极，再回到正极</span></div>
+        </div>
+        <div class="exp" id="exp-q1">
+          <b>B。</b>记住一句话：<b>负极失电子、发生氧化；电子在外电路由负极流向正极</b>。
+          而"电流方向"规定为正电荷流动方向，与电子流向相反——这是两个方向，别混。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 活动1.2 实验一 ============ -->
+<section class="slide" data-sec="任务一 · 破译动力系统" data-title="1.2 实验一：铜锌原电池">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">1.2</span><span class="act-t">实验一 · 铜锌原电池</span>
+      <span class="act-k">现场实验 · 可接手机直播</span>
+    </div>
+    <p class="lead">
+      把锌片和铜片插进稀硫酸，中间接一只电流表。接下来发生的，就是整章的第一个"证据"。
+    </p>
+
+    <div class="lab">
+      <div class="fig">
+        <svg viewBox="0 0 440 300" aria-label="铜锌原电池装置">
+          <defs>
+            <linearGradient id="acid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e6f1f3"/><stop offset="1" stop-color="#cfe3e7"/>
+            </linearGradient>
+          </defs>
+          <!-- 烧杯 -->
+          <path d="M120 120 v138 a10 10 0 0 0 10 10 h180 a10 10 0 0 0 10 -10 V120"
+                fill="none" stroke="#8fa5ab" stroke-width="2"/>
+          <path d="M123 150 h194 v108 a8 8 0 0 1 -8 8 h-178 a8 8 0 0 1 -8 -8 z" fill="url(#acid)"/>
+          <line x1="123" y1="150" x2="317" y2="150" stroke="#8fb8c0" stroke-width="1.4"/>
+          <text x="330" y="154" font-size="10.5" fill="#5d7a82">稀硫酸</text>
+          <!-- 电极 -->
+          <rect x="150" y="96" width="16" height="152" rx="2" fill="#b8c2c6" stroke="#8b979b" stroke-width="1.2"/>
+          <rect x="274" y="96" width="16" height="152" rx="2" fill="#c98a5e" stroke="#a86b42" stroke-width="1.2"/>
+          <text x="158" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#33454f">Zn</text>
+          <text x="282" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#8a4f2b">Cu</text>
+          <!-- 气泡 -->
+          <g fill="#8fc7d4" opacity=".9">
+            <circle cx="292" cy="230" r="2.4"/><circle cx="286" cy="210" r="1.8"/>
+            <circle cx="296" cy="192" r="2.1"/><circle cx="284" cy="176" r="1.6"/>
+            <circle cx="294" cy="162" r="2.2"/><circle cx="288" cy="248" r="2"/>
+          </g>
+          <text x="316" y="236" font-size="10" fill="#3d6f62">H₂ ↑</text>
+          <!-- 导线 -->
+          <path d="M158 96 V56 H196" fill="none" stroke="#33454f" stroke-width="2"/>
+          <path d="M282 96 V56 H248" fill="none" stroke="#33454f" stroke-width="2"/>
+          <!-- 电流表 -->
+          <circle cx="222" cy="56" r="25" fill="#fff" stroke="#33454f" stroke-width="2"/>
+          <text x="222" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#33454f">A</text>
+          <path d="M212 66 l8 -8 l6 5" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+          <!-- 电子箭头 -->
+          <path d="M170 46 H204" stroke="#0e7490" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <path d="M170 46 l6 -3 v6 z" fill="#0e7490"/>
+          <text x="186" y="38" text-anchor="middle" font-size="9.5" fill="#0e7490"
+                font-family="ui-monospace,monospace">e⁻</text>
+        </svg>
+        <div class="fig-cap">锌片逐渐溶解，铜片表面冒出气泡，电流表指针偏转</div>
+      </div>
+
+      <div class="lab-side">
+        <div class="blk">
+          <h5>器材</h5>
+          <ul>
+            <li>锌片、铜片（各约 2 cm×10 cm）、稀硫酸（1 mol/L）</li>
+            <li>灵敏电流表、导线、250 mL 烧杯</li>
+          </ul>
+        </div>
+        <div class="blk">
+          <h5>观察要点（原之）</h5>
+          <ul class="obs">
+            <li>电流表指针偏转方向</li>
+            <li>锌片表面：逐渐变薄、周围有小气泡</li>
+            <li>铜片表面：冒出气泡，且越来越密</li>
+            <li>断开导线后：两边都不再冒泡</li>
+          </ul>
+        </div>
+        <button class="btn primary live-btn" data-live>
+          <span class="rec"></span> 打开实验直播窗，接手机看实况
+        </button>
+        <p class="small muted" style="margin-top:8px">
+          手机与电脑连同一 WiFi，在手机上打开投屏类 App（MJPEG 流），把地址填进直播窗即可。
+        </p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <div class="half-card neg" style="border:none;padding:0">
+          <h4 style="color:var(--red)">负极（Zn）· 氧化</h4>
+          <div class="eq">Zn − 2e⁻ = Zn²⁺</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="half-card pos" style="border:none;padding:0">
+          <h4 style="color:var(--cyan-d)">正极（Cu）· 还原</h4>
+          <div class="eq">2H⁺ + 2e⁻ = H₂↑</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concl" style="margin-top:12px">
+      <b>结论（过了"原"这一表）</b>　铜片上冒的气泡，是溶液里的 H⁺ 在铜表面得到电子生成的氢气。
+      铜本身不参与反应，它只是<b>提供了一张让电子落脚的"桌面"</b>。
+      断开导线两极都不冒泡——说明电流是"回路"逼出来的。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 活动1.3 盐桥 ============ -->
+<section class="slide" data-sec="任务一 · 破译动力系统" data-title="1.3 实验二：盐桥双液电池">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">1.3</span><span class="act-t">实验二 · 盐桥双液电池</span>
+      <span class="act-k">现场实验 · 对比实验</span>
+    </div>
+
+    <div class="mo" style="margin-bottom:14px">
+      <div class="mo-mark">詰</div>
+      <div class="mo-b">
+        <p class="mo-say">子墨子曰：方才那盏灯，亮着亮着就暗了。<b>是何故也？</b></p>
+        <p class="mo-ask">子说"电池没电了"。然换新锌新铜，仍速暗——<b>故不在金属。</b></p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:14px">
+      <div class="card" style="border-left:4px solid var(--amber)">
+        <h4>单液电池为什么"短命"</h4>
+        <ul class="small" style="margin:0">
+          <li><b>锌片自己也在冒泡</b>——锌直接与 H⁺ 反应，这部分电子没走外电路，白白"内耗"</li>
+          <li><b>铜片积了一层氢气泡</b>盖住电极表面；溶液中 Zn²⁺ 越积越多，也阻碍反应继续</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--teal)">
+        <h4>盐桥做了什么</h4>
+        <p class="small" style="margin:0">
+          把锌和铜分到两个池子，中间架一座含 KCl 琼脂的"桥"。桥里的 K⁺ 向正极区迁移、
+          Cl⁻ 向负极区迁移，把电荷中和掉——两个池子始终保持电中性，反应就能一直进行下去。
+          <b>锌不再直接接触 H⁺，也不再被消耗在无用的副反应上。</b>
+        </p>
+      </div>
+    </div>
+
+    <div class="lab">
+      <div class="fig">
+        <svg viewBox="0 0 440 300" aria-label="盐桥双液电池">
+          <!-- 左烧杯 -->
+          <path d="M40 130 v134 a9 9 0 0 0 9 9 h108 a9 9 0 0 0 9 -9 V130"
+                fill="none" stroke="#8fa5ab" stroke-width="1.8"/>
+          <rect x="43" y="152" width="160" height="121" fill="#e9f2f4" opacity=".85"/>
+          <text x="52" y="272" font-size="10" fill="#5d7a82">ZnSO₄ 溶液</text>
+          <rect x="96" y="104" width="14" height="150" rx="2" fill="#b8c2c6" stroke="#8b979b" stroke-width="1.1"/>
+          <text x="103" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#33454f">Zn</text>
+
+          <!-- 右烧杯 -->
+          <path d="M240 130 v134 a9 9 0 0 0 9 9 h108 a9 9 0 0 0 9 -9 V130"
+                fill="none" stroke="#8fa5ab" stroke-width="1.8"/>
+          <rect x="243" y="152" width="160" height="121" fill="#dff0f4" opacity=".9"/>
+          <text x="252" y="272" font-size="10" fill="#3d6f62">CuSO₄ 溶液</text>
+          <rect x="316" y="104" width="14" height="150" rx="2" fill="#c98a5e" stroke="#a86b42" stroke-width="1.1"/>
+          <text x="323" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a4f2b">Cu</text>
+
+          <!-- 盐桥 -->
+          <path d="M110 176 C 110 120, 200 108, 220 120 C 240 108, 330 120, 330 176"
+                fill="none" stroke="#a9c7b8" stroke-width="13" stroke-linecap="round" opacity=".55"/>
+          <path d="M110 176 C 110 120, 200 108, 220 120 C 240 108, 330 120, 330 176"
+                fill="none" stroke="#6f9a86" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <text x="220" y="104" text-anchor="middle" font-size="10" fill="#3d6f62">盐桥（KCl 琼脂）</text>
+
+          <!-- 导线与电流表 -->
+          <path d="M103 104 V60 H190" fill="none" stroke="#33454f" stroke-width="2"/>
+          <path d="M323 104 V60 H250" fill="none" stroke="#33454f" stroke-width="2"/>
+          <circle cx="220" cy="60" r="22" fill="#fff" stroke="#33454f" stroke-width="1.8"/>
+          <text x="220" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#33454f">A</text>
+          <path d="M211 68 l7 -7 l6 4" fill="none" stroke="#b91c1c" stroke-width="1.4"/>
+          <!-- 离子迁移 -->
+          <path d="M140 210 h34" stroke="#0e7490" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <path d="M174 210 l-5 -3 v6 z" fill="#0e7490"/>
+          <text x="106" y="214" font-size="9" fill="#0e7490">Zn²⁺→</text>
+          <path d="M296 214 h-34" stroke="#b45309" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <path d="M262 214 l5 -3 v6 z" fill="#b45309"/>
+          <text x="330" y="218" font-size="9" fill="#b45309">←SO₄²⁻</text>
+        </svg>
+        <div class="fig-cap">双池分开、盐桥连通：电流更稳、持续时间更长</div>
+      </div>
+
+      <div class="lab-side">
+        <div class="blk">
+          <h5>观察要点（对照记录）</h5>
+          <ul class="obs">
+            <li>锌片：几乎不再直接冒泡</li>
+            <li>铜片析出<b>红色固体</b>（Cu）而非气泡</li>
+            <li>电流：单液 3 分钟后明显衰减，盐桥基本稳定</li>
+          </ul>
+        </div>
+        <button class="btn primary live-btn" data-live>
+          <span class="rec"></span> 打开实验直播窗
+        </button>
+      </div>
+    </div>
+
+    <div class="concl" style="margin-top:12px">
+      <b>原电池成立的三条件</b>　① 两个<b>活泼性不同</b>的电极；② 插入<b>电解质溶液</b>；
+      ③ 构成<b>闭合回路</b>。三者缺一，灯就不亮。双液电池的电极反应与单液相同。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 活动1.4 画流向 ============ -->
+<section class="slide" data-sec="任务一 · 破译动力系统" data-title="1.4 画出电子与离子的流向">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">1.4</span><span class="act-t">画出电子与离子的流向</span>
+      <span class="act-k">交互标注 · 10 分钟</span>
+    </div>
+    <p class="lead">
+      这是 D1 那张系统图的底稿。先判断清楚：<b>电子走哪条路、离子走哪条路、谁在哪个池子里补电荷。</b>
+      选对后，图上的路径会亮起来。
+    </p>
+
+    <div class="lab">
+      <div class="fig">
+        <svg viewBox="0 0 440 320" aria-label="原电池电子与离子流向">
+          <!-- 左池 -->
+          <path d="M34 150 v128 a8 8 0 0 0 8 8 h112 a8 8 0 0 0 8 -8 V150"
+                fill="none" stroke="#8fa5ab" stroke-width="1.7"/>
+          <rect x="37" y="172" width="152" height="118" fill="#eaf3f5"/>
+          <rect x="92" y="126" width="13" height="152" rx="2" fill="#b8c2c6" stroke="#8b979b"/>
+          <text x="99" y="119" text-anchor="middle" font-size="11" font-weight="700" fill="#33454f">Zn</text>
+          <!-- 右池 -->
+          <path d="M268 150 v128 a8 8 0 0 0 8 8 h112 a8 8 0 0 0 8 -8 V150"
+                fill="none" stroke="#8fa5ab" stroke-width="1.7"/>
+          <rect x="271" y="172" width="152" height="118" fill="#e3f1f5"/>
+          <rect x="332" y="126" width="13" height="152" rx="2" fill="#c98a5e" stroke="#a86b42"/>
+          <text x="339" y="119" text-anchor="middle" font-size="11" font-weight="700" fill="#8a4f2b">Cu</text>
+          <!-- 盐桥 -->
+          <path d="M105 194 C 105 140, 190 128, 220 140 C 250 128, 335 140, 335 194"
+                fill="none" stroke="#a9c7b8" stroke-width="12" stroke-linecap="round" opacity=".5"/>
+          <text x="220" y="124" text-anchor="middle" font-size="9.5" fill="#3d6f62">盐桥</text>
+          <!-- 导线 -->
+          <path d="M99 126 V74 H186" fill="none" stroke="#33454f" stroke-width="2"/>
+          <path d="M339 126 V74 H254" fill="none" stroke="#33454f" stroke-width="2"/>
+          <circle cx="220" cy="74" r="21" fill="#fff" stroke="#33454f" stroke-width="1.8"/>
+          <text x="220" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#33454f">A</text>
+
+          <!-- 电子路径（默认隐藏） -->
+          <g class="flow-e" opacity="0" style="transition:opacity .4s">
+            <path d="M99 126 V74 H199" fill="none" stroke="#b91c1c" stroke-width="2.6"/>
+            <path d="M199 74 l-7 -4 v8 z" fill="#b91c1c"/>
+            <text x="150" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c"
+                  font-family="ui-monospace,monospace">e⁻ 电子流向</text>
+          </g>
+          <!-- 阴离子路径（默认隐藏） -->
+          <g class="flow-a" opacity="0" style="transition:opacity .4s">
+            <path d="M335 214 H200" fill="none" stroke="#b45309" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <path d="M200 214 l7 -4 v8 z" fill="#b45309"/>
+            <text x="272" y="208" text-anchor="middle" font-size="9.5" fill="#b45309">Cl⁻ / SO₄²⁻</text>
+          </g>
+          <!-- 阳离子路径（默认隐藏） -->
+          <g class="flow-c" opacity="0" style="transition:opacity .4s">
+            <path d="M105 200 H240" fill="none" stroke="#0e7490" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <path d="M240 200 l-7 -4 v8 z" fill="#0e7490"/>
+            <text x="170" y="194" text-anchor="middle" font-size="9.5" fill="#0e7490">K⁺ / Zn²⁺</text>
+          </g>
+          <!-- 两池标注 -->
+          <text x="46" y="292" font-size="9.5" fill="#5d7a82">负极区：Zn 溶解，正电荷增多</text>
+          <text x="278" y="292" font-size="9.5" fill="#5d7a82">正极区：Cu 析出，正电荷减少</text>
+        </svg>
+        <div class="fig-cap">选对后三条路径会分别亮起：电子（红）、阳离子（青）、阴离子（橙）</div>
+      </div>
+
+      <div class="lab-side">
+        <h5>判断下面三件事</h5>
+        <div class="opts" data-q="q2" data-reveal="flow-e">
+          <div class="opt" data-ok="0"><span class="oi">A</span><span>电子从铜片出发，经外电路流向锌片</span></div>
+          <div class="opt" data-ok="1"><span class="oi">B</span><span>电子从锌片出发，经外电路流向铜片</span></div>
+          <div class="opt" data-ok="0"><span class="oi">C</span><span>电子直接在溶液里从锌游到铜</span></div>
+        </div>
+        <div class="exp" id="exp-q2">
+          <b>B。</b>电子只能走金属导线，<b>不会穿溶液</b>。溶液里负责导电的是离子，不是电子——
+          这是理解"盐桥为什么必要"的关键。
+        </div>
+
+        <div class="opts" data-q="q3" data-reveal="flow-a flow-c" style="margin-top:14px">
+          <div class="opt" data-ok="0"><span class="oi">A</span><span>盐桥里的 Cl⁻ 向左移，流向锌的一侧</span></div>
+          <div class="opt" data-ok="1"><span class="oi">B</span><span>盐桥里的 Cl⁻ 向左移；同时 K⁺ 向右移</span></div>
+          <div class="opt" data-ok="0"><span class="oi">C</span><span>盐桥只导电，离子并不移动</span></div>
+        </div>
+        <div class="exp" id="exp-q3">
+          <b>B。</b>锌一侧因 Zn²⁺ 增多而带正电，需要阴离子来中和；铜一侧因 Cu²⁺ 减少而"缺正电"，
+          需要阳离子补充。<b>两边都保持电中性，反应才能持续。</b>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 交付物 D1 ============ -->
+<section class="slide" data-sec="任务一 · 破译动力系统" data-title="D1 交付与测评">
+  <div class="si">
+    <span class="kicker">任务一 · 交付</span>
+    <h2>交卷：三句给船长的话</h2>
+    <p class="lead">
+      船长不看公式。你要用三句话讲清"电从哪来"，并且能指着图说出每一步。
+      以下三条，是评分时真正要看的。
+    </p>
+
+    <div class="grid g2" style="margin-bottom:16px">
+      <div class="deliver">
+        <div class="dh"><span class="dno">D1</span><h4>能量流向系统图</h4></div>
+        <ul class="chk">
+          <li>画出 H₂ 进气 → 电堆 → 电机 → 螺旋桨 的主链</li>
+          <li>标出电子流向（外电路）与离子流向（电解质内）</li>
+          <li>标出"能量换乘点"：化学能 → 电能 → 机械能</li>
+          <li>注明每一段由哪一类证据支持（本 / 原 / 用）</li>
+        </ul>
+      </div>
+      <div class="deliver">
+        <div class="dh"><span class="dno">D1b</span><h4>三句话说明（≤120 字）</h4></div>
+        <ul class="chk">
+          <li>第一句：电从哪里来（哪个反应失电子）</li>
+          <li>第二句：电子走哪条路、离子走哪条路</li>
+          <li>第三句：为什么必须构成闭合回路</li>
+          <li>不使用"氧化还原""电极电势"等术语</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mo">
+      <div class="mo-mark">詰</div>
+      <div class="mo-b">
+        <p class="mo-say">子墨子曰：子言"电子由锌流向铜"。<b>请以三事答我。</b></p>
+        <p class="mo-ask">① 此说出自何书、何人曾验之？（本）　② 子在何处亲见？其现象若何？（原）　③ 依此说，能使船行否？（用）</p>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card" style="border-top:3px solid var(--cyan)">
+        <h4>① 本</h4>
+        <p class="small muted" style="margin:0">教材与伏打电堆的原始记述；能说出"1800 年伏打用锌铜夹湿纸片堆出电流"。</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--teal)">
+        <h4>② 原</h4>
+        <p class="small muted" style="margin:0">实验一的电流表偏转方向 + 铜片气泡；断开导线后现象消失。</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--amber)">
+        <h4>③ 用</h4>
+        <p class="small muted" style="margin:0">能解释船上电堆为何必须"氢气一路、空气一路、中间隔膜"——即把原电池的三条件讲成工程语言。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---- 计算器与能量条（追加样式） ---- */
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.calc-row{display:grid;grid-template-columns:88px 1fr 96px;gap:12px;align-items:center;margin-bottom:12px}
+.calc-row:last-child{margin-bottom:0}
+.calc-row label{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.calc-row output{font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--cyan-d);text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,var(--cyan) 0%,var(--cyan) 50%,#dde5e6 50%,#dde5e6 100%);
+  outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+  background:#fff;border:2.5px solid var(--cyan);box-shadow:0 2px 6px rgba(14,116,144,.4);cursor:grab}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;
+  border:2.5px solid var(--cyan);box-shadow:0 2px 6px rgba(14,116,144,.4);cursor:grab}
+
+.ebar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--line);
+  background:#eef3f4;margin:10px 0 8px}
+.ebar div{display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;
+  color:#fff;transition:width .45s cubic-bezier(.3,.8,.3,1);overflow:hidden;white-space:nowrap}
+.ebar .use{background:linear-gradient(180deg,#14b8a6,#0d9488)}
+.ebar .l1{background:#cbd5d8;color:#5c7079}
+.ebar .l2{background:#e8c87a;color:#6b4f14}
+.elabel{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.elabel i{font-style:normal;display:inline-flex;align-items:center;gap:4px}
+.elabel i::before{content:"";width:9px;height:9px;border-radius:2px;display:inline-block}
+.elabel .i1::before{background:#14b8a6}.elabel .i2::before{background:#cbd5d8}
+.elabel .i3::before{background:#e8c87a}
+</style>
+
+<!-- ============ 11 任务二 任务卡 ============ -->
+<section class="slide" data-sec="任务二 · 核算能量账" data-title="T2 任务卡">
+  <div class="si">
+    <div class="task" style="margin-bottom:16px">
+      <div class="task-h">
+        <span class="task-no">T2 / 04</span>
+        <h3>核算能量账：氢气到底算不算"能源"？</h3>
+      </div>
+      <p>
+        有人问：<b style="color:#7dd3e0">"用绿电制氢、再用氢发电，绕一圈还不如直接用电，图什么？"</b>
+        这个质问很硬。你要先把账算清楚，再决定替氢能辩，还是承认它只适合特定场景。
+      </p>
+      <div class="task-meta">
+        <div><h5>你的角色</h5><p>能量系统核算员</p></div>
+        <div><h5>要做的活动</h5><p>原理拆解 1 次 · 账本核算 1 份 · 反诘 1 轮</p></div>
+        <div><h5>交付物 D2</h5><p>能量账本 + 全链效率结论（含"什么场景值得用氢"）</p></div>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <span class="pill k">活动 2.1</span>
+        <h4 style="margin-top:8px">拆电堆</h4>
+        <p class="small muted" style="margin:0">燃料电池不是"烧"氢，是让氢和氧各在一个电极上失/得电子。介质不同，写法全变。</p>
+      </div>
+      <div class="card">
+        <span class="pill k">活动 2.2</span>
+        <h4 style="margin-top:8px">拉一遍能量账</h4>
+        <p class="small muted" style="margin:0">拖三个滑块，看"100 度绿电"最后能变成几度可用的电、能开几公里。</p>
+      </div>
+      <div class="card">
+        <span class="pill k">活动 2.3</span>
+        <h4 style="margin-top:8px">接一轮反诘</h4>
+        <p class="small muted" style="margin:0">换一种燃料、换一种介质，电极反应式就全得重写。为什么？</p>
+      </div>
+    </div>
+
+    <div class="warn" style="margin-top:14px">
+      <b>核算前先定三条口径</b>　① 氢的低热值为 <b>33.3 kWh/kg</b>；
+      ② 电解制氢电耗取 <b>50 kWh/kg</b>（碱性 46–48、PEM 41–43 的居中值）；
+      ③ 船用燃料电池系统效率取 <b>48%</b>（由官方"250 kg 氢 ≈ 4000 kWh"反推）。
+      口径写清楚，账才有人认。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 活动2.1 电堆原理 ============ -->
+<section class="slide" data-sec="任务二 · 核算能量账" data-title="2.1 燃料电池：不烧的燃烧">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">2.1</span><span class="act-t">燃料电池：一场"不烧"的燃烧</span>
+      <span class="act-k">原理拆解 + 介质切换</span>
+    </div>
+    <p class="lead">
+      氢气和氧气混合点燃会爆炸，能量全变成热。燃料电池做的事，是把同一个反应<b>拆到两个电极上</b>，
+      让电子被迫走外电路——于是热变成了电。总反应式与燃烧一模一样，差别只在"电子走哪条路"。
+    </p>
+
+    <div class="lab">
+      <div class="fig">
+        <svg viewBox="0 0 440 290" aria-label="氢氧燃料电池结构">
+          <defs>
+            <linearGradient id="mem" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#bfe3e8"/><stop offset="1" stop-color="#8ecdd6"/>
+            </linearGradient>
+          </defs>
+          <!-- 膜 -->
+          <rect x="208" y="66" width="26" height="166" rx="3" fill="url(#mem)" stroke="#6fb3bf" stroke-width="1.2"/>
+          <text x="221" y="152" text-anchor="middle" font-size="9" fill="#2a6b78"
+                transform="rotate(-90 221 152)">电解质膜</text>
+          <!-- 阳极 -->
+          <rect x="146" y="66" width="12" height="166" rx="2" fill="#5b6e78"/>
+          <text x="152" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#33454f">阳极 −</text>
+          <!-- 阴极 -->
+          <rect x="284" y="66" width="12" height="166" rx="2" fill="#c98a5e"/>
+          <text x="290" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8a4f2b">阴极 +</text>
+          <!-- 进气 -->
+          <path d="M60 110 h78" stroke="#0e7490" stroke-width="2.4"/>
+          <path d="M138 110 l-9 -4 v8 z" fill="#0e7490"/>
+          <text x="52" y="114" text-anchor="end" font-size="10.5" font-weight="700" fill="#0e7490">H₂ 进</text>
+          <path d="M380 110 h-78" stroke="#b45309" stroke-width="2.4"/>
+          <path d="M302 110 l9 -4 v8 z" fill="#b45309"/>
+          <text x="388" y="114" font-size="10.5" font-weight="700" fill="#b45309">空气进</text>
+          <!-- 排水 -->
+          <path d="M300 248 q22 8 40 0" fill="none" stroke="#0e7490" stroke-width="2" opacity=".8"/>
+          <path d="M340 248 l-7 -4 v8 z" fill="#0e7490"/>
+          <text x="352" y="252" font-size="10" fill="#0e7490">H₂O 出</text>
+          <!-- 外电路 -->
+          <path d="M152 66 V34 H288 V66" fill="none" stroke="#33454f" stroke-width="2"/>
+          <rect x="196" y="22" width="48" height="24" rx="5" fill="#0d1a23"/>
+          <text x="220" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#67e8f9">负载</text>
+          <!-- 电子 -->
+          <path d="M164 30 H196" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <path d="M196 30 l-7 -3.5 v7 z" fill="#b91c1c"/>
+          <text x="180" y="22" text-anchor="middle" font-size="9" fill="#b91c1c"
+                font-family="ui-monospace,monospace">e⁻</text>
+          <!-- 离子穿过膜 -->
+          <path d="M222 130 v40" stroke="#0d9488" stroke-width="0" />
+          <text x="221" y="214" text-anchor="middle" font-size="8.5" fill="#2a6b78" id="ionTag">H⁺</text>
+          <path d="M212 190 H230" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <path d="M230 190 l-6 -3 v6 z" fill="#0d9488"/>
+        </svg>
+        <div class="fig-cap">氢气从阳极进、空气从阴极进，唯一排出的是水</div>
+      </div>
+
+      <div class="lab-side">
+        <h5>选一种介质，看电极反应怎么变</h5>
+        <div class="seg" id="fcSeg" style="margin-bottom:12px">
+          <button class="seg-btn on" data-m="acid">酸性介质</button>
+          <button class="seg-btn" data-m="base">碱性介质</button>
+        </div>
+
+        <div class="half" style="margin-top:0">
+          <div class="half-card neg">
+            <h4 style="color:var(--red)">负极（阳极）· 失电子</h4>
+            <div class="eq" id="fcNeg">H₂ − 2e⁻ = 2H⁺</div>
+          </div>
+          <div class="half-card pos">
+            <h4 style="color:var(--cyan-d)">正极（阴极）· 得电子</h4>
+            <div class="eq" id="fcPos">O₂ + 4H⁺ + 4e⁻ = 2H₂O</div>
+          </div>
+        </div>
+        <div class="concl" style="margin-top:12px">
+          <b>总反应</b>　<span id="fcTot" style="font-family:var(--mono)">2H₂ + O₂ = 2H₂O</span>
+        </div>
+        <p class="small muted" id="fcNote" style="margin-top:10px">
+          酸性条件下，H⁺ 从阳极穿膜到阴极；<b>电极不消耗，也不"烧掉"氢气</b>，只要不断供气就能持续发电。
+        </p>
+      </div>
+    </div>
+
+    <div class="opts" data-q="q4" style="margin-top:14px">
+      <div class="opt" data-ok="0"><span class="oi">A</span><span>燃料电池的效率也受卡诺循环限制，所以最高不超过 40%</span></div>
+      <div class="opt" data-ok="1"><span class="oi">B</span><span>燃料电池不经过"热"这一步，因此不受卡诺循环限制，理论效率高于热机</span></div>
+      <div class="opt" data-ok="0"><span class="oi">C</span><span>燃料电池把氢气和氧气直接点燃，用燃烧的热来发电</span></div>
+    </div>
+    <div class="exp" id="exp-q4">
+      <b>B。</b>这是燃料电池最本质的优势：化学能<b>直接</b>转成电能，中间没有"化学能→热→机械能→电"的换乘，
+      所以不受卡诺循环约束。但实际系统仍有各种不可逆损失，商用低温燃料电池实际效率多在 60% 以下。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 活动2.2 能量账本 ============ -->
+<section class="slide" data-sec="任务二 · 核算能量账" data-title="2.2 拉一遍能量账">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">2.2</span><span class="act-t">拉一遍能量账</span>
+      <span class="act-k">数据核算 · 核心活动</span>
+    </div>
+    <p class="lead">
+      拖动三个滑块，看清一件事：<b>绿电制氢再发电，绕一圈要损失多少。</b>
+      这三个数都是真实的工程区间，不是编的。
+    </p>
+
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="calc">
+          <div class="calc-row">
+            <label>投入绿电</label>
+            <input type="range" id="cQ" min="1000" max="20000" step="500" value="8000">
+            <output id="cQo">8 000 kWh</output>
+          </div>
+          <div class="calc-row">
+            <label>电解电耗</label>
+            <input type="range" id="cE" min="41" max="56" step="0.5" value="50">
+            <output id="cEo">50 kWh/kg</output>
+          </div>
+          <div class="calc-row">
+            <label>电堆效率</label>
+            <input type="range" id="cF" min="35" max="60" step="1" value="48">
+            <output id="cFo">48 %</output>
+          </div>
+          <div class="hair" style="margin:14px 0"></div>
+          <div class="stats" style="grid-template-columns:repeat(2,1fr);gap:10px">
+            <div class="stat dark"><div class="n" id="oH2">—<small>kg</small></div><div class="l">产氢量</div></div>
+            <div class="stat dark"><div class="n" id="oEl">—<small>kWh</small></div><div class="l">可发电量</div></div>
+            <div class="stat"><div class="n" id="oKm">—<small>km</small></div><div class="l">这条船可航行</div></div>
+            <div class="stat"><div class="n" id="oEff">—<small>%</small></div><div class="l">全链往返效率</div></div>
+          </div>
+        </div>
+        <p class="cite" style="margin-top:8px">
+          里程按官方"约 4000 kWh ≈ 200 km"折算，即约 <b>20 kWh/km</b>；氢低热值 33.3 kWh/kg。
+          电耗区间来自碱性与 PEM 电解的实测对比<sup>3</sup>，效率区间参考燃料电池综述<sup>7</sup>。
+        </p>
+      </div>
+
+      <div>
+        <div class="card" style="padding:16px 18px">
+          <h4>这 100 份电，去哪了</h4>
+          <div class="ebar" id="ebar">
+            <div class="use" id="bUse" style="width:32%">32%</div>
+            <div class="l1" id="bL1" style="width:33%"></div>
+            <div class="l2" id="bL2" style="width:35%"></div>
+          </div>
+          <div class="elabel">
+            <i class="i1">变成可用的电 <b id="tUse">32%</b></i>
+            <i class="i2">电解时损失 <b id="tL1">33%</b></i>
+            <i class="i3">发电时损失 <b id="tL2">35%</b></i>
+          </div>
+          <p class="small muted" style="margin:12px 0 0">
+            灰块是你付了电费却拿不回来的部分。这就是"氢储能效率低"的真正含义——
+            <b>不是技术不行，是能量在两次转换里各交了一次过路费。</b>
+          </p>
+        </div>
+
+        <div class="concl" style="margin-top:12px">
+          <b>所以氢能图什么？</b>
+          <div class="small" style="margin-top:5px">
+            图的是<b>能存、能运、能脱碳</b>：绿电过剩时存起来（电化学储能做不到长周期）、
+            把能量从西部风光区搬到东部港口、以及让重型船舶摆脱柴油。
+            <b>在"电用不完"和"电送不到"的地方，效率的亏损是值得的。</b>
+          </div>
+        </div>
+
+        <div class="warn" style="margin-top:12px">
+          <b>算一算</b>　如果把全链效率从 32% 提到 40%，同样的绿电，这条船能多跑多少公里？
+          把电堆效率滑到 60%、电耗滑到 41，读一下里程数。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14 活动2.3 甲烷燃料电池 ============ -->
+<section class="slide" data-sec="任务二 · 核算能量账" data-title="2.3 反诘：换一种燃料">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">2.3</span><span class="act-t">反诘：换一种燃料，公式全得重写</span>
+      <span class="act-k">墨辩 · 书写训练</span>
+    </div>
+
+    <div class="mo" style="margin-bottom:14px">
+      <div class="mo-mark">詰</div>
+      <div class="mo-b">
+        <p class="mo-say">子墨子曰：子已能写氢氧之反应矣。今换以甲烷，<b>碱性介质</b>，子能复写乎？</p>
+        <p class="mo-ask">若不能，则子所学，非"法"也，特"记"耳。<b>记一事不如得一法。</b></p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:14px">
+      <div class="card" style="border-left:4px solid var(--amber)">
+        <h4>先问：碱性介质里能不能写 CO₂？</h4>
+        <p class="small" style="margin:0">
+          不能直接写。<b>CO₂ 是酸性氧化物，遇到 OH⁻ 会继续反应生成 CO₃²⁻</b>。
+          所以在碱性介质中，含碳燃料的氧化产物必须写成碳酸盐，不能写成二氧化碳。
+        </p>
+        <div class="eq" style="margin-top:8px">CO₂ + 2OH⁻ = CO₃²⁻ + H₂O</div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--cyan)">
+        <h4>再问：怎么写才配得平？</h4>
+        <p class="small" style="margin:0">
+          三步定式：① 先写<b>总反应</b>（与燃烧相同）；② 拆成失电子、得电子两半，用 <b>OH⁻/H₂O</b> 配平电荷与原子；
+          ③ 把两半相加，验证是否回到总反应。
+        </p>
+      </div>
+    </div>
+
+    <div class="seg" id="mcSeg" style="margin-bottom:12px">
+      <button class="seg-btn on" data-m="base">碱性介质（KOH）</button>
+      <button class="seg-btn" data-m="acid">酸性介质</button>
+    </div>
+
+    <div class="half">
+      <div class="half-card neg">
+        <h4 style="color:var(--red)">负极 · 甲烷失电子</h4>
+        <div class="eq" id="mcNeg">CH₄ + 10OH⁻ − 8e⁻ = CO₃²⁻ + 7H₂O</div>
+      </div>
+      <div class="half-card pos">
+        <h4 style="color:var(--cyan-d)">正极 · 氧气得电子</h4>
+        <div class="eq" id="mcPos">2O₂ + 4H₂O + 8e⁻ = 8OH⁻</div>
+      </div>
+    </div>
+    <div class="concl" style="margin-top:12px">
+      <b>总反应</b>　<span id="mcTot" style="font-family:var(--mono)">CH₄ + 2O₂ + 2OH⁻ = CO₃²⁻ + 3H₂O</span>
+      <span style="color:var(--muted);font-size:12.5px">（碱性下的"净反应"，与燃烧式差一个 OH⁻ 的账）</span>
+    </div>
+
+    <div class="opts" data-q="q5" style="margin-top:14px">
+      <div class="opt" data-ok="0"><span class="oi">A</span><span>酸性、碱性介质中，同一燃料的电极反应式完全相同，只是外在环境不同</span></div>
+      <div class="opt" data-ok="1"><span class="oi">B</span><span>介质决定离子种类（H⁺ 还是 OH⁻），因此电极反应式必须随介质改写</span></div>
+      <div class="opt" data-ok="0"><span class="oi">C</span><span>只要总反应式对，电极反应式可以随便写</span></div>
+    </div>
+    <div class="exp" id="exp-q5">
+      <b>B。</b>书写口诀：<b>先定介质、再定离子、后配电荷</b>。
+      酸性用 H⁺/H₂O 配，碱性用 OH⁻/H₂O 配；含碳燃料在碱性中产物写 CO₃²⁻。
+      检查方法只有一个：两半相加，必须回到总反应式。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15 D2 交付 ============ -->
+<section class="slide" data-sec="任务二 · 核算能量账" data-title="D2 交付与测评">
+  <div class="si">
+    <span class="kicker">任务二 · 交付</span>
+    <h2>交卷：一张账本，一句结论</h2>
+    <p class="lead">
+      账本要能被别人复核——所有输入值都要写出处。结论要敢下判断，也要敢说"这地方不该用氢"。
+    </p>
+
+    <div class="grid g2" style="margin-bottom:16px">
+      <div class="deliver">
+        <div class="dh"><span class="dno">D2</span><h4>能量流向账本</h4></div>
+        <ul class="chk">
+          <li>列出三个输入口径及出处（33.3 / 50 / 48%）</li>
+          <li>逐级算出：产氢量 → 化学能 → 发电量 → 里程</li>
+          <li>用条形图展示三段损失（电解 / 发电 / 可用）</li>
+          <li>给出全链效率，并与"直接用电"作对比</li>
+        </ul>
+      </div>
+      <div class="deliver">
+        <div class="dh"><span class="dno">D2b</span><h4>一句话结论</h4></div>
+        <ul class="chk">
+          <li>回答"氢能值不值得"（不超过 80 字）</li>
+          <li>必须写明适用场景与不适用场景各一条</li>
+          <li>举出一个"效率低但仍值得用"的真实理由</li>
+          <li>标出证据等级（本 / 原 / 用）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>评价维度</th><th>合格（6 分）</th><th>良好（8 分）</th><th>优秀（10 分）</th></tr></thead>
+        <tbody>
+          <tr><td><b>数据准确</b></td><td>三个口径基本正确</td><td>口径有出处、单位统一</td><td>能指出不同文献口径差异及原因</td></tr>
+          <tr><td><b>换算链条</b></td><td>能算出产氢与发电</td><td>链条完整、可复核</td><td>能反推效率并做敏感性分析</td></tr>
+          <tr><td><b>结论判断</b></td><td>给出是否值得用</td><td>说明适用与不适用场景</td><td>能区分"储能""运输""脱碳"三类价值</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 16 任务三 任务卡 ============ -->
+<section class="slide" data-sec="任务三 · 设计制氢方案" data-title="T3 任务卡">
+  <div class="si">
+    <div class="task" style="margin-bottom:16px">
+      <div class="task-h">
+        <span class="task-no">T3 / 04</span>
+        <h3>设计制氢方案：氢从水里来，水不会自己变氢</h3>
+      </div>
+      <p>
+        码头要配一座制氢站。有人提议"抽江水直接电解，省得运水"。
+        <b style="color:#7dd3e0">这个提议能不能用？</b>你得先搞清楚电解池怎么工作、放电顺序怎么排，再去比选技术路线。
+      </p>
+      <div class="task-meta">
+        <div><h5>你的角色</h5><p>制氢工艺选型工程师</p></div>
+        <div><h5>要做的活动</h5><p>原理拆解 1 次 · 实验 1 个 · 方案比选 1 份</p></div>
+        <div><h5>交付物 D3</h5><p>制氢路线比选表 + 选型理由（含对"直接电解江水"的裁决）</p></div>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <span class="pill k">活动 3.1</span>
+        <h4 style="margin-top:8px">拆电解池</h4>
+        <p class="small muted" style="margin:0">原电池是"自己愿意"，电解池是"被逼着"。放电顺序决定谁先反应。</p>
+      </div>
+      <div class="card">
+        <span class="pill k">活动 3.2</span>
+        <h4 style="margin-top:8px">电解饱和食盐水</h4>
+        <p class="small muted" style="margin:0">阳极出氯、阴极出氢、溶液变碱。三处现象，一个工业（氯碱工业）。</p>
+      </div>
+      <div class="card">
+        <span class="pill k">活动 3.3</span>
+        <h4 style="margin-top:8px">三条路线比选</h4>
+        <p class="small muted" style="margin:0">碱性、PEM、海水直接电解：拿真实电耗与瓶颈数据，选一条。</p>
+      </div>
+    </div>
+
+    <div class="warn" style="margin-top:14px">
+      <b>安全提示</b>　电解产生的氯气有毒，务必在通风橱或通风良好处进行，气体需少量、及时检验；
+      闻到刺激性气味立即停止。直流电源电压不超过 12 V。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 17 活动3.1 电解池 ============ -->
+<section class="slide" data-sec="任务三 · 设计制氢方案" data-title="3.1 电解池：把电逼进反应里">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">3.1</span><span class="act-t">电解池：把电"逼"进反应里</span>
+      <span class="act-k">原理拆解 · 与任务一对照</span>
+    </div>
+    <p class="lead">
+      原电池是化学反应<b>自发</b>产生电流；电解池反过来——用<b>外加直流电</b>逼着本来不能自发进行的反应发生。
+      装置几乎一样，方向全反。
+    </p>
+
+    <div class="lab">
+      <div class="fig">
+        <svg viewBox="0 0 440 290" aria-label="电解饱和食盐水装置">
+          <defs>
+            <linearGradient id="brine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e7f3f5"/><stop offset="1" stop-color="#cfe6ea"/>
+            </linearGradient>
+          </defs>
+          <!-- 电源 -->
+          <rect x="192" y="34" width="56" height="30" rx="5" fill="#0d1a23"/>
+          <text x="220" y="54" text-anchor="middle" font-size="12" font-weight="800" fill="#67e8f9"
+                font-family="ui-monospace,monospace">DC</text>
+          <text x="184" y="52" text-anchor="end" font-size="11" font-weight="800" fill="#b91c1c">−</text>
+          <text x="256" y="52" font-size="11" font-weight="800" fill="#0e7490">+</text>
+          <!-- 烧杯 -->
+          <path d="M110 148 v118 a9 9 0 0 0 9 9 h202 a9 9 0 0 0 9 -9 V148"
+                fill="none" stroke="#8fa5ab" stroke-width="1.8"/>
+          <path d="M113 176 h204 v90 a7 7 0 0 1 -7 7 H120 a7 7 0 0 1 -7 -7 z" fill="url(#brine)"/>
+          <line x1="113" y1="176" x2="317" y2="176" stroke="#8fc0c8" stroke-width="1.3"/>
+          <text x="326" y="180" font-size="10" fill="#5d7a82">饱和食盐水</text>
+          <!-- 左电极：石墨（阳极） -->
+          <rect x="158" y="106" width="13" height="156" rx="2" fill="#2b3338"/>
+          <text x="164" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#33454f">石墨</text>
+          <!-- 右电极：铁（阴极） -->
+          <rect x="270" y="106" width="13" height="156" rx="2" fill="#9aa8ae"/>
+          <text x="276" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#33454f">铁</text>
+          <!-- 导线 -->
+          <path d="M164 106 V66 H192" fill="none" stroke="#33454f" stroke-width="1.8"/>
+          <path d="M276 106 V66 H248" fill="none" stroke="#33454f" stroke-width="1.8"/>
+          <!-- 电源正负到电极 -->
+          <text x="164" y="62" text-anchor="middle" font-size="8.5" fill="#b91c1c">阴极</text>
+          <text x="276" y="62" text-anchor="middle" font-size="8.5" fill="#0e7490">阳极</text>
+          <!-- 气泡 左：Cl2 -->
+          <g fill="#c4d94a" opacity=".95">
+            <circle cx="180" cy="228" r="3"/><circle cx="188" cy="208" r="2.4"/>
+            <circle cx="176" cy="192" r="2.6"/><circle cx="186" cy="176" r="2.1"/>
+            <circle cx="178" cy="246" r="2.8"/>
+          </g>
+          <path d="M164 150 v-24" stroke="#9aab2e" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <path d="M164 126 l-4 7 h8 z" fill="#9aab2e"/>
+          <text x="152" y="140" text-anchor="end" font-size="9.5" font-weight="700" fill="#7d8f1f">Cl₂↑</text>
+          <!-- 气泡 右：H2 -->
+          <g fill="#8fc7d4" opacity=".95">
+            <circle cx="292" cy="232" r="3.2"/><circle cx="300" cy="212" r="2.6"/>
+            <circle cx="288" cy="194" r="2.8"/><circle cx="298" cy="176" r="2.2"/>
+            <circle cx="290" cy="248" r="3"/>
+          </g>
+          <path d="M276 152 v-26" stroke="#3d8fa3" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <path d="M276 126 l-4 7 h8 z" fill="#3d8fa3"/>
+          <text x="288" y="140" font-size="9.5" font-weight="700" fill="#2a6b78">H₂↑</text>
+          <!-- 溶液变碱 -->
+          <text x="220" y="266" text-anchor="middle" font-size="9.5" fill="#b45309">阴极区：OH⁻ 富集，滴酚酞变红</text>
+        </svg>
+        <div class="fig-cap">接直流电，石墨阳极放氯气，铁阴极放氢气，溶液逐渐变碱</div>
+      </div>
+
+      <div class="lab-side">
+        <div class="blk">
+          <h5>两极反应（惰性电极）</h5>
+          <div class="half" style="margin-top:0">
+            <div class="half-card pos" style="border-left-color:var(--cyan)">
+              <h4 style="color:var(--cyan-d)">阳极 · 氧化</h4>
+              <div class="eq">2Cl⁻ − 2e⁻ = Cl₂↑</div>
+            </div>
+            <div class="half-card neg" style="border-left-color:var(--red)">
+              <h4 style="color:var(--red)">阴极 · 还原</h4>
+              <div class="eq">2H₂O + 2e⁻ = H₂↑ + 2OH⁻</div>
+            </div>
+          </div>
+          <div class="concl" style="margin-top:10px;font-size:13px">
+            <b>总反应</b>　<span style="font-family:var(--mono)">2NaCl + 2H₂O <span style="color:var(--muted)">—通电→</span> 2NaOH + H₂↑ + Cl₂↑</span>
+          </div>
+        </div>
+
+        <div class="blk">
+          <h5>放电顺序（谁先失/得电子）</h5>
+          <div class="card" style="padding:11px 13px">
+            <p class="small" style="margin:0 0 5px"><b>阳极</b>（惰性材料）：S²⁻ &gt; I⁻ &gt; Br⁻ &gt; Cl⁻ &gt; OH⁻ &gt; 含氧酸根</p>
+            <p class="small" style="margin:0 0 5px"><b>阳极</b>（活泼金属如 Cu、Ag）：<b>电极本身先失电子</b>，电极被溶解</p>
+            <p class="small" style="margin:0"><b>阴极</b>：Ag⁺ &gt; Fe³⁺ &gt; Cu²⁺ &gt; H⁺ &gt; Pb²⁺ &gt; Fe²⁺ &gt; Zn²⁺ &gt; … &gt; Na⁺ &gt; K⁺</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="opts" data-q="q6" style="margin-top:14px">
+      <div class="opt" data-ok="0"><span class="oi">A</span><span>用铜片作阳极电解稀硫酸，阳极上会放出氧气</span></div>
+      <div class="opt" data-ok="1"><span class="oi">B</span><span>用铜片作阳极电解稀硫酸，阳极上铜自身失电子溶解，不会放出氧气</span></div>
+      <div class="opt" data-ok="0"><span class="oi">C</span><span>阴极一定放出氢气，与溶液中的离子种类无关</span></div>
+    </div>
+    <div class="exp" id="exp-q6">
+      <b>B。</b>这是"活性阳极"与"惰性阳极"的分水岭——也解释了后面<b>电镀</b>与<b>精炼</b>为什么都用金属作阳极：
+      让阳极自己溶解，把金属"搬"到阴极上去。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 18 活动3.2 实验三 ============ -->
+<section class="slide" data-sec="任务三 · 设计制氢方案" data-title="3.2 实验三：电解饱和食盐水">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">3.2</span><span class="act-t">实验三 · 电解饱和食盐水</span>
+      <span class="act-k">现场实验 · 可接手机直播</span>
+    </div>
+    <p class="lead">
+      这是工业上"氯碱工业"的原型。一个装置、三处现象，每一处都对应一个电极反应。
+    </p>
+
+    <div class="lab">
+      <div class="fig">
+        <svg viewBox="0 0 440 280" aria-label="电解饱和食盐水产物检验">
+          <!-- 左侧：装置 -->
+          <path d="M30 120 v130 a8 8 0 0 0 8 8 h150 a8 8 0 0 0 8 -8 V120"
+                fill="none" stroke="#8fa5ab" stroke-width="1.8"/>
+          <path d="M33 148 h160 v100 a6 6 0 0 1 -6 6 H39 a6 6 0 0 1 -6 -6 z" fill="#dceef1"/>
+          <rect x="76" y="84" width="11" height="150" rx="2" fill="#2b3338"/>
+          <rect x="142" y="84" width="11" height="150" rx="2" fill="#9aa8ae"/>
+          <path d="M81 84 V56 H110" fill="none" stroke="#33454f" stroke-width="1.6"/>
+          <path d="M147 84 V56 H118" fill="none" stroke="#33454f" stroke-width="1.6"/>
+          <rect x="104" y="44" width="20" height="12" rx="2" fill="#0d1a23"/>
+          <text x="114" y="40" text-anchor="middle" font-size="8.5" fill="#5d7a82">DC</text>
+          <text x="81" y="112" text-anchor="middle" font-size="8.5" fill="#33454f">石墨</text>
+          <text x="147" y="112" text-anchor="middle" font-size="8.5" fill="#33454f">铁</text>
+
+          <!-- 右侧：三个检验 -->
+          <g>
+            <rect x="212" y="40" width="206" height="66" rx="9" fill="#f7fbfb" stroke="#dde5e6"/>
+            <circle cx="236" cy="64" r="7" fill="#fff" stroke="#cfe0e4" stroke-width="1.4"/>
+            <text x="236" y="68" text-anchor="middle" font-size="9" fill="#5d7a82">1</text>
+            <text x="252" y="61" font-size="11" font-weight="700" fill="#33454f">湿润的淀粉碘化钾试纸</text>
+            <text x="252" y="78" font-size="10.5" fill="#0e7490">→ 变蓝（Cl₂ 氧化 I⁻ 生成 I₂）</text>
+            <text x="252" y="94" font-size="10" fill="#6d7f88">阳极产物检验</text>
+          </g>
+          <g>
+            <rect x="212" y="114" width="206" height="66" rx="9" fill="#f7fbfb" stroke="#dde5e6"/>
+            <circle cx="236" cy="138" r="7" fill="#fff" stroke="#cfe0e4" stroke-width="1.4"/>
+            <text x="236" y="142" text-anchor="middle" font-size="9" fill="#5d7a82">2</text>
+            <text x="252" y="135" font-size="11" font-weight="700" fill="#33454f">点燃阴极收集的气体</text>
+            <text x="252" y="152" font-size="10.5" fill="#0e7490">→ 淡蓝色火焰，爆鸣声（H₂）</text>
+            <text x="252" y="168" font-size="10" fill="#6d7f88">阴极产物检验</text>
+          </g>
+          <g>
+            <rect x="212" y="188" width="206" height="66" rx="9" fill="#f7fbfb" stroke="#dde5e6"/>
+            <circle cx="236" cy="212" r="7" fill="#fff" stroke="#cfe0e4" stroke-width="1.4"/>
+            <text x="236" y="216" text-anchor="middle" font-size="9" fill="#5d7a82">3</text>
+            <text x="252" y="209" font-size="11" font-weight="700" fill="#33454f">阴极区滴加酚酞</text>
+            <text x="252" y="226" font-size="10.5" fill="#b45309">→ 变红（OH⁻ 富集，溶液显碱性）</text>
+            <text x="252" y="242" font-size="10" fill="#6d7f88">验证阴极反应的另一半</text>
+          </g>
+        </svg>
+        <div class="fig-cap">一个装置，三处现象，分别锁定阳极产物、阴极产物与溶液酸碱性</div>
+      </div>
+
+      <div class="lab-side">
+        <div class="blk">
+          <h5>器材</h5>
+          <ul>
+            <li>饱和食盐水、石墨电极、铁电极、直流电源（≤12 V）</li>
+            <li>淀粉碘化钾试纸、酚酞溶液、小试管、导线</li>
+          </ul>
+        </div>
+        <div class="blk">
+          <h5>观察要点</h5>
+          <ul class="obs">
+            <li>阳极附近：黄绿色气体，气味刺鼻</li>
+            <li>阴极附近：无色气体，燃烧有爆鸣声</li>
+            <li>阴极区滴酚酞：立即变红</li>
+            <li>通电一段时间后：溶液整体碱性增强</li>
+          </ul>
+        </div>
+        <button class="btn primary live-btn" data-live>
+          <span class="rec"></span> 打开实验直播窗
+        </button>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="concl">
+        <b>工业上的四个用法，一次讲完</b>
+        <div class="small" style="margin-top:5px">
+          <b>氯碱工业</b>：电解饱和食盐水，得 NaOH、Cl₂、H₂；<br>
+          <b>电镀</b>：镀件作阴极，镀层金属作阳极，电镀液含镀层金属离子；<br>
+          <b>电解精炼铜</b>：粗铜作阳极，纯铜作阴极，CuSO₄ 溶液为电解液；<br>
+          <b>电冶金</b>：电解熔融 NaCl 制钠、熔融 Al₂O₃ 制铝。
+        </div>
+      </div>
+      <div class="warn">
+        <b>一个关键差别</b>　电解<b>熔融</b> NaCl 与电解 NaCl <b>水溶液</b>，产物完全不同：
+        熔融态没有水，阴极得<b>金属钠</b>；水溶液中 H⁺ 先放电，阴极得<b>氢气</b>。
+        <b>有水和没水，是两件事。</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 19 活动3.3 制氢路线比选 ============ -->
+<section class="slide" data-sec="任务三 · 设计制氢方案" data-title="3.3 三条制氢路线比选">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">3.3</span><span class="act-t">三条路线，选一条</span>
+      <span class="act-k">方案比选 · 文献数据</span>
+    </div>
+    <p class="lead">
+      码头要建制氢站。碱性电解、质子交换膜电解、海水直接电解——三条路都有人说好。
+      拿真实电耗与瓶颈数据摆在一起，再决定。
+    </p>
+
+    <div class="tbl-wrap" style="margin-bottom:14px">
+      <table class="tbl">
+        <thead>
+          <tr><th>路线</th><th>电耗（kWh/Nm³ H₂）</th><th>折算 kWh/kg</th><th>成熟度</th><th>主要瓶颈</th><th>适合场景</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>碱性电解 ALK</b></td>
+            <td class="num">4.6 – 4.8</td>
+            <td class="num">51 – 53</td>
+            <td>大规模商用</td>
+            <td>电流密度偏低、启动慢、难跟波动</td>
+            <td>稳定绿电、大规模长周期制氢</td>
+          </tr>
+          <tr class="win">
+            <td><b>质子交换膜 PEM</b></td>
+            <td class="num">4.1 – 4.3</td>
+            <td class="num">46 – 48</td>
+            <td>商用推广中</td>
+            <td>贵金属催化剂与膜成本高</td>
+            <td>风光波动电、需要快速启停</td>
+          </tr>
+          <tr>
+            <td><b>固体氧化物 SOEC</b></td>
+            <td class="num">高温，理论更低</td>
+            <td class="num">—</td>
+            <td>示范阶段</td>
+            <td>高温密封、材料衰减</td>
+            <td>有余热的高温工业场景</td>
+          </tr>
+          <tr>
+            <td><b>海水直接电解</b></td>
+            <td class="num">略高于淡水</td>
+            <td class="num">—</td>
+            <td>实验室 / 中试</td>
+            <td><b>阳极析氯、电极腐蚀、膜污染</b></td>
+            <td>海上制氢平台（远期）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g2">
+      <div class="card" style="border-left:4px solid var(--red)">
+        <h4>为什么不能"抽江水直接电解"</h4>
+        <ul class="small" style="margin:0">
+          <li><b>氯离子抢跑</b>：海水中 Cl⁻ 浓度高，阳极按放电顺序会优先析出 <b>Cl₂</b>，不是 O₂</li>
+          <li><b>氯气腐蚀电极</b>：析出的氯会严重腐蚀阳极与设备</li>
+          <li><b>杂质沉积</b>：Ca²⁺、Mg²⁺ 在阴极结垢，堵住电极与膜</li>
+          <li><b>结论</b>：江水必须先<b>淡化、除盐</b>再电解，否则产物不纯、设备短命</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--teal)">
+        <h4>给码头的选型意见（示范答案）</h4>
+        <p class="small" style="margin:0 0 6px">
+          若码头绿电来自<b>风光</b>、出力波动大 → 选 <b>PEM</b>：能快速启停、跟随波动，
+          电耗还低 5 kWh/kg 左右。
+        </p>
+        <p class="small" style="margin:0">
+          若码头有<b>稳定电网</b>、追求规模与低成本 → 选 <b>ALK</b>：设备便宜、寿命长，
+          用稳定电流跑满负荷更经济。
+        </p>
+        <p class="small muted" style="margin:8px 0 0">
+          海水直接电解<b>暂不作为主方案</b>，可列为"跟踪技术"，等抗氯阳极与膜材料成熟。
+        </p>
+      </div>
+    </div>
+
+    <p class="cite">
+      电耗数据来自碱性与 PEM 电解的对比实验研究<sup>3</sup>；海水直接电解的挑战（析氯、腐蚀、膜稳定性）
+      参考海水电解制氢综述<sup>4</sup>。1 Nm³ H₂ ≈ 0.0899 kg，据此折算 kWh/kg。
+    </p>
+  </div>
+</section>
+
+<!-- ============ 20 D3 交付 ============ -->
+<section class="slide" data-sec="任务三 · 设计制氢方案" data-title="D3 交付与测评">
+  <div class="si">
+    <span class="kicker">任务三 · 交付</span>
+    <h2>交卷：一张比选表，一条裁决</h2>
+    <p class="lead">
+      比选表不是把资料抄一遍——是要能<b>排序</b>、能<b>排除</b>、能说清"为什么不是另一条"。
+    </p>
+
+    <div class="grid g2" style="margin-bottom:16px">
+      <div class="deliver">
+        <div class="dh"><span class="dno">D3</span><h4>制氢路线比选表</h4></div>
+        <ul class="chk">
+          <li>至少 3 条路线，含电耗、成熟度、瓶颈、适用场景</li>
+          <li>每条数据注明出处（文献 / 厂商 / 示范项目）</li>
+          <li>给出排序依据（不是"感觉好"，是加权或明确取舍）</li>
+          <li>写明被排除路线的排除理由</li>
+        </ul>
+      </div>
+      <div class="deliver">
+        <div class="dh"><span class="dno">D3b</span><h4>对"直接电解江水"的裁决</h4></div>
+        <ul class="chk">
+          <li>用放电顺序解释：阳极为什么先出 Cl₂ 而不是 O₂</li>
+          <li>指出至少两项工程后果（腐蚀 / 结垢 / 产物不纯）</li>
+          <li>给出替代方案（先淡化除盐，或改用其他路线）</li>
+          <li>结论不超过 100 字</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mo">
+      <div class="mo-mark">詰</div>
+      <div class="mo-b">
+        <p class="mo-say">子墨子曰：子言"PEM 优于碱性"，据电耗耳。</p>
+        <p class="mo-ask">然 PEM 用贵金属，其价数倍于碱性。<b>若以全寿命成本计，子之论犹立乎？</b>——请以数据答，勿以意答。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 21 任务四 任务卡 ============ -->
+<section class="slide" data-sec="任务四 · 制定防腐方案" data-title="T4 任务卡">
+  <div class="si">
+    <div class="task" style="margin-bottom:16px">
+      <div class="task-h">
+        <span class="task-no">T4 / 04</span>
+        <h3>制定防腐方案：钢船体泡在水里二十年</h3>
+      </div>
+      <p>
+        船体是钢的，江水是电解质，船底还焊着几块锌。船东问：
+        <b style="color:#7dd3e0">"这几块锌到底顶什么用？多久换一次？不换会怎样？"</b>
+        你要给出方案，还要给一张巡检表。
+      </p>
+      <div class="task-meta">
+        <div><h5>你的角色</h5><p>腐蚀防护工程师</p></div>
+        <div><h5>要做的活动</h5><p>实验 1 个 · 机理分析 1 轮 · 方案比选 1 份</p></div>
+        <div><h5>交付物 D4</h5><p>防腐方案书 + 巡检记录表（含更换周期依据）</p></div>
+      </div>
+    </div>
+
+    <div class="stats" style="margin-bottom:14px">
+      <div class="stat"><div class="n">21 278<small>亿元</small></div><div class="l">2014 年我国腐蚀总成本</div></div>
+      <div class="stat"><div class="n">3.34<small>%</small></div><div class="l">占当年 GDP</div></div>
+      <div class="stat"><div class="n">120<small>年</small></div><div class="l">港珠澳大桥设计寿命</div></div>
+      <div class="stat dark"><div class="n">2–5<small>年</small></div><div class="l">牺牲阳极一般更换周期</div></div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><span class="pill k">活动 4.1</span><h4 style="margin-top:8px">看铁钉怎么锈</h4>
+        <p class="small muted" style="margin:0">琼脂 + 酚酞 + 铁氰化钾，把"哪儿在失电子、哪儿在得电子"直接染出来。</p></div>
+      <div class="card"><span class="pill k">活动 4.2</span><h4 style="margin-top:8px">pH 决定机理</h4>
+        <p class="small muted" style="margin:0">拖一条 pH 轴，看腐蚀从"析氢"切到"吸氧"的分界在哪里。</p></div>
+      <div class="card"><span class="pill k">活动 4.3</span><h4 style="margin-top:8px">四种办法怎么配</h4>
+        <p class="small muted" style="margin:0">涂层、牺牲阳极、外加电流、换材料——按部位与成本组合。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 22 活动4.1 铁钉吸氧腐蚀 ============ -->
+<section class="slide" data-sec="任务四 · 制定防腐方案" data-title="4.1 实验四：铁钉吸氧腐蚀">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">4.1</span><span class="act-t">实验四 · 铁钉的吸氧腐蚀</span>
+      <span class="act-k">现场实验 · 可接手机直播</span>
+    </div>
+    <p class="lead">
+      铁生锈不是"铁碰到了氧"这么简单。这个实验用两种指示剂，把腐蚀的两个半反应<b>分别染出颜色</b>，
+      让你亲眼看见"阳极在哪、阴极在哪"。
+    </p>
+
+    <div class="lab">
+      <div class="fig">
+        <svg viewBox="0 0 440 290" aria-label="铁钉吸氧腐蚀培养皿">
+          <defs>
+            <radialGradient id="agar" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#f7f3e6"/><stop offset="1" stop-color="#eee7d2"/>
+            </radialGradient>
+            <radialGradient id="redring" cx="50%" cy="50%" r="50%">
+              <stop offset="62%" stop-color="rgba(219,112,147,0)"/>
+              <stop offset="88%" stop-color="rgba(219,112,147,.55)"/>
+              <stop offset="100%" stop-color="rgba(219,112,147,.15)"/>
+            </radialGradient>
+            <radialGradient id="bluering" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="rgba(37,99,235,.55)"/>
+              <stop offset="100%" stop-color="rgba(37,99,235,0)"/>
+            </radialGradient>
+          </defs>
+          <!-- 培养皿 -->
+          <ellipse cx="176" cy="152" rx="126" ry="104" fill="url(#agar)" stroke="#b9c7cb" stroke-width="2"/>
+          <ellipse cx="176" cy="152" rx="126" ry="104" fill="url(#redring)"/>
+          <!-- 蓝色（Fe2+） -->
+          <ellipse cx="176" cy="152" rx="52" ry="34" fill="url(#bluering)"/>
+          <!-- 铁钉 -->
+          <g transform="rotate(-16 176 152)">
+            <rect x="168" y="86" width="16" height="120" rx="5" fill="#8a949a" stroke="#5f6a70" stroke-width="1.2"/>
+            <rect x="160" y="78" width="32" height="12" rx="4" fill="#9aa5ab" stroke="#5f6a70" stroke-width="1.1"/>
+            <path d="M168 206 l8 22 l8 -22 z" fill="#8a949a" stroke="#5f6a70" stroke-width="1.1"/>
+          </g>
+          <!-- 标注 -->
+          <g font-size="10">
+            <line x1="176" y1="152" x2="322" y2="86" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="326" y="84" fill="#2563eb" font-weight="700">蓝色 · Fe²⁺ 生成</text>
+            <text x="326" y="98" fill="#5d7a82">铁钉周围（阳极区）</text>
+            <line x1="264" y1="196" x2="322" y2="200" stroke="#be185d" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="326" y="198" fill="#be185d" font-weight="700">红色 · OH⁻ 生成</text>
+            <text x="326" y="212" fill="#5d7a82">皿边缘（阴极区）</text>
+          </g>
+          <!-- 底部说明 -->
+          <text x="176" y="276" text-anchor="middle" font-size="9.5" fill="#6d7f88">
+            琼脂含酚酞与铁氰化钾 K₃[Fe(CN)₆]
+          </text>
+        </svg>
+        <div class="fig-cap">铁钉周围先显蓝色（Fe²⁺），皿边缘后显红色（OH⁻），二者之间是电子走过的路</div>
+      </div>
+
+      <div class="lab-side">
+        <div class="blk">
+          <h5>配方与现象</h5>
+          <ul>
+            <li>琼脂 + 饱和食盐水 + 酚酞 + 少量 K₃[Fe(CN)₆]，趁热倒入培养皿</li>
+            <li>放入用砂纸打磨过的铁钉，静置 10–20 分钟</li>
+            <li><b>铁钉周围</b>：出现蓝色（Fe²⁺ 与 [Fe(CN)₆]³⁻ 生成滕氏蓝）</li>
+            <li><b>皿边缘</b>：酚酞变红（OH⁻ 生成）</li>
+          </ul>
+        </div>
+        <button class="btn primary live-btn" data-live>
+          <span class="rec"></span> 打开实验直播窗
+        </button>
+        <div class="blk" style="margin-top:12px">
+          <h5>两半反应</h5>
+          <div class="half" style="margin-top:0">
+            <div class="half-card neg" style="border-left-color:var(--red)">
+              <h4 style="color:var(--red);font-size:12.5px">负极（铁）</h4>
+              <div class="eq" style="font-size:11.5px">2Fe − 4e⁻ = 2Fe²⁺</div>
+            </div>
+            <div class="half-card pos" style="border-left-color:var(--cyan)">
+              <h4 style="color:var(--cyan-d);font-size:12.5px">正极（杂质碳）</h4>
+              <div class="eq" style="font-size:11.5px">O₂ + 2H₂O + 4e⁻ = 4OH⁻</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concl" style="margin-top:14px">
+      <b>关键结论</b>　钢不是纯铁，里面有碳等杂质。在电解质溶液中，<b>铁作负极、碳作正极</b>，
+      构成无数个微小的原电池——这就是"电化学腐蚀"。
+      阳极区生成 Fe²⁺，阴极区生成 OH⁻，二者相遇再进一步氧化成铁锈（Fe₂O₃·xH₂O）。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 23 活动4.2 pH 与机理 ============ -->
+<section class="slide" data-sec="任务四 · 制定防腐方案" data-title="4.2 pH 决定析氢还是吸氧">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">4.2</span><span class="act-t">pH 决定机理：析氢还是吸氧</span>
+      <span class="act-k">交互分析 · 30 秒看懂分界</span>
+    </div>
+    <p class="lead">
+      同样是铁腐蚀，泡在强酸里和泡在中性水里，<b>正极反应完全不同</b>。
+      拖动下面的 pH 轴，看分界点在哪、反应式怎么变。
+    </p>
+
+    <div class="grid g2" style="align-items:start">
+      <div class="card" style="padding:18px">
+        <div class="calc-row" style="grid-template-columns:56px 1fr 74px;margin-bottom:10px">
+          <label>pH</label>
+          <input type="range" id="phR" min="0" max="14" step="0.1" value="7">
+          <output id="phO">7.0</output>
+        </div>
+        <div style="position:relative;height:44px;margin:6px 0 2px">
+          <div style="position:absolute;left:0;right:0;top:16px;height:8px;border-radius:5px;
+                      background:linear-gradient(90deg,#dc2626,#f59e0b,#84cc16,#10b981,#0ea5e9,#6366f1)"></div>
+          <div id="phMark" style="position:absolute;top:8px;width:3px;height:24px;background:#0d1a23;
+               border-radius:2px;transition:left .12s;left:50%"></div>
+          <div style="position:absolute;left:0;top:28px;font-size:10px;color:var(--muted)">0</div>
+          <div style="position:absolute;right:0;top:28px;font-size:10px;color:var(--muted)">14</div>
+          <div style="position:absolute;left:30.7%;top:0;font-size:9.5px;color:var(--amber);
+                      font-weight:800;transform:translateX(-50%)">pH 4.3</div>
+        </div>
+        <div id="phType" style="margin-top:14px"></div>
+      </div>
+
+      <div>
+        <div class="card" style="border-left:4px solid var(--cyan)">
+          <h4>为什么是这个分界</h4>
+          <p class="small" style="margin:0">
+            本质是<b>谁更容易在阴极得到电子</b>。H⁺ 浓度高（pH 小）时，H⁺ 抢得过溶解氧，于是放氢气；
+            H⁺ 浓度低时，溶解氧成为主要的得电子者，于是耗氧。
+          </p>
+          <p class="small muted" style="margin:8px 0 0">
+            pH ≈ 4.3 是两者的"势均力敌"点。工程上一般把 pH &lt; 4.3 视为<b>析氢腐蚀</b>区，
+            pH &gt; 4.3 视为<b>吸氧腐蚀</b>区（自然界绝大多数腐蚀都属于后者）。
+          </p>
+        </div>
+        <div class="warn" style="margin-top:12px">
+          <b>对照一下船</b>　长江水的 pH 约 7–8，属于中性偏碱，船体钢的腐蚀以
+          <b>吸氧腐蚀</b>为主。所以防护方案里，阴极反应必须按"耗氧"来考虑——这直接决定了
+          涂层要做的是"隔绝氧气与水"，而不只是"耐酸"。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 24 活动4.3 四法选型 ============ -->
+<section class="slide" data-sec="任务四 · 制定防腐方案" data-title="4.3 四种办法怎么配">
+  <div class="si">
+    <div class="act">
+      <span class="act-no">4.3</span><span class="act-t">四种办法怎么配</span>
+      <span class="act-k">方案设计 · 按部位与成本组合</span>
+    </div>
+    <p class="lead">
+      没有一种办法能包打天下。真实工程都是<b>组合拳</b>：涂层打底、电化学兜底、局部加固、定期巡检。
+    </p>
+
+    <div class="grid g4" style="margin-bottom:14px">
+      <div class="card" style="border-top:3px solid var(--cyan)">
+        <h4>① 覆盖保护层</h4>
+        <p class="small muted" style="margin:0">涂漆、搪瓷、电镀、涂油脂。把金属与电解质隔开。<b>成本低、最常用</b>，但一旦破损就失效。</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--teal)">
+        <h4>② 牺牲阳极法</h4>
+        <p class="small muted" style="margin:0">焊上更活泼的锌/铝合金。锌先失电子，钢被"保护"起来。<b>免维护但需定期更换</b>。</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--amber)">
+        <h4>③ 外加电流法</h4>
+        <p class="small muted" style="margin:0">外加直流电源，把被保护金属接<b>阴极</b>。适合大型结构，<b>可调、寿命长</b>，但需供电与监控。</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--ink2)">
+        <h4>④ 改变材料 / 环境</h4>
+        <p class="small muted" style="margin:0">用不锈钢、加缓蚀剂、除湿、控制 pH。<b>从源头减少</b>，常作为辅助手段。</p>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-bottom:14px">
+      <table class="tbl">
+        <thead><tr><th>部位</th><th>主要腐蚀类型</th><th>推荐组合</th><th>巡检重点</th></tr></thead>
+        <tbody>
+          <tr><td>船体水线以下</td><td>吸氧腐蚀</td><td class="win">防腐涂层 + 牺牲阳极（锌/铝）</td><td>阳极消耗量、涂层剥落</td></tr>
+          <tr><td>船底与压载舱</td><td>吸氧腐蚀 + 缝隙腐蚀</td><td>重防腐涂层 + 外加电流</td><td>电位是否达标</td></tr>
+          <tr><td>甲板与上层建筑</td><td>大气腐蚀</td><td>涂层 + 定期除盐清洗</td><td>漆膜厚度、锈点</td></tr>
+          <tr><td>海水管路</td><td>冲刷 + 电偶腐蚀</td><td>耐蚀合金 / 内衬 + 绝缘法兰</td><td>壁厚、异种金属接点</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g2">
+      <div class="card" style="border-left:4px solid var(--red)">
+        <h4>易错点：镀锡铁 vs 镀锌铁</h4>
+        <ul class="small" style="margin:0">
+          <li><b>镀锡铁（马口铁）</b>：破损后铁比锡活泼，<b>铁作负极</b>，腐蚀反而<b>加快</b></li>
+          <li><b>镀锌铁（白铁皮）</b>：破损后锌比铁活泼，<b>锌作负极</b>，铁被保护，仍耐蚀</li>
+        </ul>
+        <p class="small muted" style="margin:6px 0 0">判断口诀：<b>看谁更活泼，活泼的先去死。</b></p>
+      </div>
+      <div class="card" style="border-left:4px solid var(--teal)">
+        <h4>工程案例：港珠澳大桥</h4>
+        <p class="small" style="margin:0">
+          设计寿命 120 年，方案是<b>防护涂层 + 阴极保护 + 原位腐蚀监测</b>三件套。
+          其中在海水区安装牺牲阳极，用来保护<b>泥下区</b>的钢构件——
+          因为泥下区涂层最难维护，只能靠电化学手段兜底。
+        </p>
+        <p class="cite" style="margin-top:6px">中科院金属研究所耐久性研究<sup>5</sup></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 25 D4 交付 ============ -->
+<section class="slide" data-sec="任务四 · 制定防腐方案" data-title="D4 交付与测评">
+  <div class="si">
+    <span class="kicker">任务四 · 交付</span>
+    <h2>交卷：方案书 + 巡检表</h2>
+    <p class="lead">
+      方案书回答"怎么防"，巡检表回答"怎么知道它还在防"。两张纸缺一不可。
+    </p>
+
+    <div class="grid g2" style="margin-bottom:16px">
+      <div class="deliver">
+        <div class="dh"><span class="dno">D4</span><h4>防腐方案书</h4></div>
+        <ul class="chk">
+          <li>按部位分区（水线以下 / 压载舱 / 甲板 / 管路）</li>
+          <li>每个部位写明：腐蚀类型 + 采用方法 + 依据</li>
+          <li>说明牺牲阳极的材料选择与<b>更换周期估算依据</b></li>
+          <li>至少引用一项真实工程案例作对照</li>
+        </ul>
+      </div>
+      <div class="deliver">
+        <div class="dh"><span class="dno">D4b</span><h4>巡检记录表</h4></div>
+        <ul class="chk">
+          <li>列出 5–8 个巡检项（阳极消耗、涂层、电位…）</li>
+          <li>每项给出判定标准（合格 / 预警 / 更换）</li>
+          <li>注明巡检周期与记录人栏</li>
+          <li>设计成能真用的一张表，不是形式</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mo">
+      <div class="mo-mark">詰</div>
+      <div class="mo-b">
+        <p class="mo-say">子墨子曰：子焊锌于船，曰"以锌护铁"。</p>
+        <p class="mo-ask">然锌尽则护止。<b>子何以知锌将尽？</b>若不知，则所谓"保护"，特侥幸耳。</p>
+      </div>
+    </div>
+
+    <div class="concl" style="margin-top:14px">
+      <b>回答方向（供参考，不是标准答案）</b>
+      可用<b>阳极消耗速率</b>（按质量损失或电流输出推算）、
+      <b>保护电位监测</b>（阴极保护电位是否维持在保护区间）、
+      <b>定期水下检测</b>（ROV 或潜水员目视 + 测厚）三种手段互相印证。
+      关键是把"多久换"从经验变成<b>有数据支撑的推算</b>。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 26 整合 D0 ============ -->
+<section class="slide" data-sec="收束 · 答辩与迁移" data-title="整合：四份拼成一本说明书">
+  <div class="si">
+    <span class="kicker">收束 · 整合</span>
+    <h2>四份交付物拼成一本说明书</h2>
+    <p class="lead">
+      单看每一份都只是"局部"。合起来才回答船长最初那四个问题——而且还要能对上。
+    </p>
+
+    <div class="grid g4" style="margin-bottom:14px">
+      <div class="card" style="text-align:center;padding:14px">
+        <div class="pill">D1</div>
+        <h4 style="margin:7px 0 3px">电从哪来</h4>
+        <p class="small muted" style="margin:0">原电池原理<br>能量流向图</p>
+      </div>
+      <div class="card" style="text-align:center;padding:14px">
+        <div class="pill">D2</div>
+        <h4 style="margin:7px 0 3px">氢怎么变电</h4>
+        <p class="small muted" style="margin:0">燃料电池<br>能量账本</p>
+      </div>
+      <div class="card" style="text-align:center;padding:14px">
+        <div class="pill">D3</div>
+        <h4 style="margin:7px 0 3px">氢从哪来</h4>
+        <p class="small muted" style="margin:0">电解池<br>制氢路线比选</p>
+      </div>
+      <div class="card" style="text-align:center;padding:14px">
+        <div class="pill">D4</div>
+        <h4 style="margin:7px 0 3px">船为何不烂</h4>
+        <p class="small muted" style="margin:0">腐蚀机理<br>防腐方案</p>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>比较项</th><th>原电池</th><th>电解池</th><th>电化学腐蚀</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>能量转化</b></td><td>化学能 → <b>电能</b></td><td><b>电能</b> → 化学能</td><td>化学能 → 热能（伴随微电流）</td></tr>
+          <tr><td><b>是否自发</b></td><td class="win">自发进行</td><td>非自发，需外加电源</td><td>自发进行</td></tr>
+          <tr><td><b>电极名称</b></td><td>负极 / 正极</td><td>阴极 / 阳极</td><td>负极（铁）/ 正极（杂质）</td></tr>
+          <tr><td><b>失电子处</b></td><td>负极（氧化）</td><td>阳极（氧化）</td><td>铁（氧化）</td></tr>
+          <tr><td><b>电子流向</b></td><td>负极 → 外电路 → 正极</td><td>电源负极 → 阴极</td><td>铁 → 杂质（内部短路）</td></tr>
+          <tr><td><b>典型应用</b></td><td>干电池、铅蓄电池、氢燃料电池</td><td>氯碱工业、电镀、精炼、电冶金</td><td>需要防护的对象</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="concl" style="margin-top:14px">
+      <b>一句话把整章串起来</b>　同一个化学反应，<b>正着走</b>就是原电池（化学能变电），
+      <b>反着走</b>就是电解池（电变化学能），<b>在自己身上乱走</b>就是电化学腐蚀。
+      三者共用一套"失电子—得电子"的语法。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 27 闯关上 ============ -->
+<section class="slide" data-sec="收束 · 答辩与迁移" data-title="墨辩闯关（一）">
+  <div class="si">
+    <span class="kicker">收束 · 答辩</span>
+    <h2>六问答辩<span class="sm">——第 1–2 问</span></h2>
+    <p class="lead">评审席开始发问。每题只有一个正确项，选完立即给出判定。</p>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;gap:9px;align-items:center;margin-bottom:6px">
+        <span class="pill">Q1</span><b>原电池 · 电极判断</b>
+      </div>
+      <p class="small" style="margin:0 0 4px">铜锌原电池（稀硫酸为电解质）工作时，下列说法正确的是</p>
+      <div class="opts" data-q="q7" data-score="1">
+        <div class="opt" data-ok="0"><span class="oi">A</span><span>铜是负极，发生氧化反应</span></div>
+        <div class="opt" data-ok="1"><span class="oi">B</span><span>锌是负极，电子经外电路流向铜</span></div>
+        <div class="opt" data-ok="0"><span class="oi">C</span><span>溶液中的 H⁺ 向锌极移动</span></div>
+        <div class="opt" data-ok="0"><span class="oi">D</span><span>铜片上发生的反应是 Cu²⁺ + 2e⁻ = Cu</span></div>
+      </div>
+      <div class="exp" id="exp-q7"><b>B。</b>锌比铜活泼，锌失电子作负极；电解质中的阳离子（H⁺）向<b>正极</b>移动。</div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;gap:9px;align-items:center;margin-bottom:6px">
+        <span class="pill">Q2</span><b>燃料电池 · 介质判断</b>
+      </div>
+      <p class="small" style="margin:0 0 4px">氢氧燃料电池以 KOH 溶液为电解质，负极反应式是</p>
+      <div class="opts" data-q="q8" data-score="1">
+        <div class="opt" data-ok="0"><span class="oi">A</span><span>H₂ − 2e⁻ = 2H⁺</span></div>
+        <div class="opt" data-ok="1"><span class="oi">B</span><span>H₂ + 2OH⁻ − 2e⁻ = 2H₂O</span></div>
+        <div class="opt" data-ok="0"><span class="oi">C</span><span>O₂ + 2H₂O + 4e⁻ = 4OH⁻</span></div>
+        <div class="opt" data-ok="0"><span class="oi">D</span><span>2H₂ + O₂ = 2H₂O</span></div>
+      </div>
+      <div class="exp" id="exp-q8"><b>B。</b>碱性介质中不能出现 H⁺；负极产物要与 OH⁻ 结合成水。C 是正极反应，D 是总反应。</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 28 闯关二 ============ -->
+<section class="slide" data-sec="收束 · 答辩与迁移" data-title="墨辩闯关（二）">
+  <div class="si">
+    <span class="kicker">收束 · 答辩</span>
+    <h2>六问答辩<span class="sm">——第 3–4 问</span></h2>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;gap:9px;align-items:center;margin-bottom:6px">
+        <span class="pill">Q3</span><b>电解池 · 产物判断</b>
+      </div>
+      <p class="small" style="margin:0 0 4px">用石墨电极电解饱和食盐水，下列说法正确的是</p>
+      <div class="opts" data-q="q9" data-score="1">
+        <div class="opt" data-ok="0"><span class="oi">A</span><span>阳极产生氢气，阴极产生氯气</span></div>
+        <div class="opt" data-ok="0"><span class="oi">B</span><span>阴极区溶液的 pH 逐渐减小</span></div>
+        <div class="opt" data-ok="1"><span class="oi">C</span><span>阳极产生 Cl₂，阴极产生 H₂，阴极区显碱性</span></div>
+        <div class="opt" data-ok="0"><span class="oi">D</span><span>总反应为 2NaCl = 2Na + Cl₂↑</span></div>
+      </div>
+      <div class="exp" id="exp-q9"><b>C。</b>阳极：2Cl⁻ − 2e⁻ = Cl₂↑；阴极：2H₂O + 2e⁻ = H₂↑ + 2OH⁻，故阴极区碱性增强。D 是电解熔融 NaCl 的反应。</div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;gap:9px;align-items:center;margin-bottom:6px">
+        <span class="pill">Q4</span><b>电解应用 · 电解精炼</b>
+      </div>
+      <p class="small" style="margin:0 0 4px">用电解精炼法提纯铜时，下列说法正确的是</p>
+      <div class="opts" data-q="q10" data-score="1">
+        <div class="opt" data-ok="0"><span class="oi">A</span><span>粗铜作阴极，纯铜作阳极</span></div>
+        <div class="opt" data-ok="0"><span class="oi">B</span><span>阳极泥的主要成分是铜</span></div>
+        <div class="opt" data-ok="1"><span class="oi">C</span><span>纯铜作阴极，电解液中 Cu²⁺ 浓度基本不变</span></div>
+        <div class="opt" data-ok="0"><span class="oi">D</span><span>应当用石墨作阳极</span></div>
+      </div>
+      <div class="exp" id="exp-q10"><b>C。</b>阳极溶解的铜与阴极析出的铜等量，故 Cu²⁺ 浓度基本不变。阳极泥主要是不活泼的杂质（金、银等）。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 29 闯关三 ============ -->
+<section class="slide" data-sec="收束 · 答辩与迁移" data-title="墨辩闯关（三）">
+  <div class="si">
+    <span class="kicker">收束 · 答辩</span>
+    <h2>六问答辩<span class="sm">——第 5–6 问</span></h2>
+
+    <div class="card" style="margin-bottom:12px">
+      <div style="display:flex;gap:9px;align-items:center;margin-bottom:6px">
+        <span class="pill">Q5</span><b>腐蚀 · 条件判断</b>
+      </div>
+      <p class="small" style="margin:0 0 4px">下列情况中，铁制品腐蚀最快的是</p>
+      <div class="opts" data-q="q11" data-score="1">
+        <div class="opt" data-ok="0"><span class="oi">A</span><span>放在干燥的空气中</span></div>
+        <div class="opt" data-ok="0"><span class="oi">B</span><span>完全浸在植物油中</span></div>
+        <div class="opt" data-ok="1"><span class="oi">C</span><span>与铜片接触，浸在食盐水中</span></div>
+        <div class="opt" data-ok="0"><span class="oi">D</span><span>单独浸在蒸馏水中</span></div>
+      </div>
+      <div class="exp" id="exp-q11"><b>C。</b>食盐水是强电解质溶液且含氧，铜与铁构成原电池、<b>铁作负极被加速腐蚀</b>。这就是"电偶腐蚀"。</div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;gap:9px;align-items:center;margin-bottom:6px">
+        <span class="pill">Q6</span><b>防护 · 找错</b>
+      </div>
+      <p class="small" style="margin:0 0 4px"><b>下列防护做法中，说法错误的是</b></p>
+      <div class="opts" data-q="q12" data-score="1">
+        <div class="opt" data-ok="0"><span class="oi">A</span><span>牺牲阳极法中，被保护的金属作阴极</span></div>
+        <div class="opt" data-ok="0"><span class="oi">B</span><span>镀锌铁板破损后，铁仍然受到保护</span></div>
+        <div class="opt" data-ok="1"><span class="oi">C</span><span>外加电流法中，被保护金属应接电源正极</span></div>
+        <div class="opt" data-ok="0"><span class="oi">D</span><span>涂层防护的关键是漆膜完整、不破损</span></div>
+      </div>
+      <div class="exp" id="exp-q12"><b>C（错误项）。</b>外加电流法中，被保护金属必须接电源<b>负极</b>作阴极，才能获得电子被保护。接正极会加速腐蚀。</div>
+    </div>
+
+    <div class="card" style="margin-top:12px;background:var(--dark);border-color:var(--dark);color:#dceff1;padding:12px 16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:10.5px;letter-spacing:.16em;color:#7fa8b4;font-weight:800">答辩得分</div>
+          <div style="font-family:var(--mono);font-size:21px;font-weight:700;color:#67e8f9;line-height:1.15">
+            <span id="qzRight">0</span><span style="font-size:.5em;color:#7fa8b4"> / 6</span>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:#a8c6ce;flex:1;min-width:180px">
+          <span id="qzDone">已作答 0 题</span> · <span id="qzVerdict">尚未开始</span>
+        </div>
+        <button class="btn sm" id="qzReset" style="background:rgba(255,255,255,.08);
+                border-color:rgba(255,255,255,.18);color:#dff4f6">重新作答</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 29 迁移 + 结语 ============ -->
+<section class="slide" data-sec="收束 · 答辩与迁移" data-title="迁移任务与参考文献">
+  <div class="si">
+    <span class="kicker">收束 · 迁移</span>
+    <h2>换一片海，你还会不会？</h2>
+    <p class="lead" style="margin-bottom:12px">
+      江水的故事讲完了。把同样的方法搬到海上——盐度更高、干湿交替更狠、维护更难。
+    </p>
+
+    <div class="task" style="margin-bottom:14px">
+      <div class="task-h">
+        <span class="task-no">MIGRATE</span>
+        <h3>海上风电场 · 单桩基础防腐评估</h3>
+      </div>
+      <p>
+        一座海上风电场的单桩基础插在海床里，设计寿命 25 年。钢管桩从海面一直伸到泥下十几米。
+        现在要你写一段评估意见，回答三个问题。
+      </p>
+      <div class="task-meta">
+        <div><h5>问题一</h5><p>"飞溅区"（潮涨潮落之间）为何腐蚀最重？</p></div>
+        <div><h5>问题二</h5><p>大型长寿命结构，牺牲阳极与外电流法怎么选？</p></div>
+        <div><h5>问题三</h5><p>港珠澳大桥为何在<b>海水区</b>装阳极，保护<b>泥下区</b>？</p></div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card" style="border-left:4px solid var(--cyan)">
+        <h4>提示（不是答案）</h4>
+        <ul class="small" style="margin:0">
+          <li>飞溅区：干湿交替 → 氧充足、盐分浓缩、涂层最先坏</li>
+          <li>大型长寿命结构：阳极耗量大、更换极贵 → 考虑可调可监控方案</li>
+          <li>阴极保护需要<b>连续电解质</b>通路——泥下区为何"够不着"？</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:4px solid var(--amber)">
+        <h4>本课的四条主线，带得走</h4>
+        <ul class="small" style="margin:0">
+          <li>看一个电化学问题，先问：<b>谁失电子、谁得电子、电子走哪条路</b></li>
+          <li>写电极反应式：<b>先定介质，再定离子，后配电荷</b></li>
+          <li>判断腐蚀快慢：<b>有没有电解质、有没有氧、有没有"更活泼的邻居"</b></li>
+          <li>做工程决策：<b>效率不是唯一指标，还有成本、寿命、可维护性</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hair"></div>
+
+    <h4 style="margin-bottom:8px;font-size:14px">参考文献与数据来源</h4>
+    <ol class="refs" style="padding-left:1.25em;margin:0;font-size:12px;line-height:1.62;color:var(--muted);columns:2;column-gap:28px">
+      <li>中国船舶集团.《"氢舟"已过万重山！助力氢能源动力船首航》. 2023-10-20. 三峡氢舟 1 号技术参数与首航信息.</li>
+      <li>侯保荣, 路东柱. 我国腐蚀成本及其防控策略. 《中国科学院院刊》, 2018, 33(6). 2014 年我国腐蚀成本 21 278.2 亿元, 约占 GDP 3.34%.</li>
+      <li>碱性电解与质子交换膜电解制氢的电耗对比实验研究. <i>Applied Energy</i>, 2024. ALK 4.6–4.8 kWh/Nm³, PEM 4.1–4.3 kWh/Nm³.</li>
+      <li>电与光驱动绿氢制备技术综述. 《洁净煤技术》. 海水直接电解的析氯、腐蚀与膜稳定性挑战.</li>
+      <li>中国科学院金属研究所. 港珠澳大桥 120 年耐久性防护技术研究. 涂层 + 阴极保护 + 原位腐蚀监测.</li>
+      <li>中华人民共和国教育部. 普通高中课程方案和课程标准. 化学反应与能量主题的活动建议.</li>
+      <li>The Prospects of Developing Ultrahigh Energy Efficiency H₂–O₂ Fuel Cells. <i>Energy &amp; Fuels</i>, 2025. 商用低温燃料电池实际效率 ≤ 60%.</li>
+    </ol>
+
+    <div class="concl" style="margin-top:12px;text-align:center;padding:14px">
+      <b style="font-size:15px">氢舟计划 · 完结</b>
+      <div class="small" style="margin-top:5px;color:var(--ink2)">
+        你交出去的不是四张纸，是一套"看见现象 → 追问机理 → 核算数据 → 做出取舍"的工作方式。
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /#deck -->
+
+<!-- ============ 底部导航 ============ -->
+<nav class="navbar">
+  <button class="nbtn" id="btnPrev" aria-label="上一页">←</button>
+  <div class="dots" id="dots"></div>
+  <div class="pageinfo"><b id="pNow">1</b> / <span id="pAll">29</span></div>
+  <button class="nbtn" id="btnNext" aria-label="下一页">→</button>
+</nav>
+
+<!-- ============ 目录浮层 ============ -->
+<div class="toc" id="tocOverlay">
+  <div class="toc-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <h3 style="margin:0">任务目录</h3>
+      <button class="btn sm" id="btnTocClose">关闭</button>
+    </div>
+    <div class="toc-grid" id="tocGrid"></div>
+  </div>
+</div>
+
+<!-- ============ 实验直播窗 ============ -->
+<div class="livedock" id="liveDock">
+  <div class="ld-head" id="ldHead">
+    <span class="ld-dot" id="ldDot"></span>
+    <b>实验直播</b>
+    <span class="ld-src" id="ldSrc">未连接</span>
+    <button class="ld-x" id="ldClose" title="关闭">×</button>
+  </div>
+  <div class="ld-stage" id="ldStage">
+    <div class="ld-empty">
+      <b>把手机摄像头接进来</b>
+      手机与电脑连同一 WiFi<br>
+      打开投屏类 App（MJPEG 图像流）<br>
+      把地址填到下方，点「连接」
+      <br><br>
+      <span style="color:#5e777e">不接手机也能上课：本页装置图 + 观察清单已足够</span>
+    </div>
+  </div>
+  <div class="ld-bar">
+    <input id="ldUrl" placeholder="http://192.168.1.23:8080/video" autocomplete="off" spellcheck="false">
+    <select id="ldMode">
+      <option value="img">图像流</option>
+      <option value="iframe">网页</option>
+      <option value="video">视频</option>
+    </select>
+    <button class="btn sm primary" id="ldGo">连接</button>
+  </div>
+  <div class="ld-help" id="ldHelp">
+    <b>手机端</b>　安卓可用 IP Webcam 等投屏 App，启动服务后它会给出一个形如 <b>http://手机IP:8080/video</b> 的地址。
+    同一 WiFi 下填入即可。也可点「本机摄像头」用电脑摄像头。
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var N = slides.length;
+  var cur = 0;
+  var pbar = document.getElementById('pbar');
+  var pNow = document.getElementById('pNow');
+  var pAll = document.getElementById('pAll');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var dotsBox = document.getElementById('dots');
+  var tbChap = document.getElementById('tbChap');
+
+  pAll.textContent = N;
+
+  /* ---------- 圆点 ---------- */
+  for (var i=0;i<N;i++){
+    var d = document.createElement('div');
+    d.className = 'dot';
+    d.dataset.i = i;
+    d.addEventListener('click', function(e){
+      go(+e.currentTarget.dataset.i);
+    });
+    dotsBox.appendChild(d);
+  }
+  var dotEls = Array.prototype.slice.call(dotsBox.children);
+
+  /* ---------- 目录 ---------- */
+  var tocGrid = document.getElementById('tocGrid');
+  (function buildToc(){
+    var lastSec = null;
+    slides.forEach(function(s, idx){
+      var sec = s.dataset.sec || '';
+      if (sec !== lastSec) {
+        var h = document.createElement('div');
+        h.className = 'toc-sec';
+        h.textContent = sec;
+        tocGrid.appendChild(h);
+        lastSec = sec;
+      }
+      var it = document.createElement('div');
+      it.className = 'toc-item';
+      it.dataset.i = idx;
+      it.innerHTML = '<span class="n">' + String(idx+1).padStart(2,'0') + '</span><span>' +
+                     (s.dataset.title || '') + '</span>';
+      it.addEventListener('click', function(){
+        go(+it.dataset.i);
+        closeToc();
+      });
+      tocGrid.appendChild(it);
+    });
+  })();
+  var tocItems = Array.prototype.slice.call(tocGrid.querySelectorAll('.toc-item'));
+
+  var tocOverlay = document.getElementById('tocOverlay');
+  function openToc(){ tocOverlay.classList.add('open'); }
+  function closeToc(){ tocOverlay.classList.remove('open'); }
+  document.getElementById('btnToc').addEventListener('click', openToc);
+  document.getElementById('btnTocClose').addEventListener('click', closeToc);
+  tocOverlay.addEventListener('click', function(e){ if (e.target === tocOverlay) closeToc(); });
+
+  /* ---------- 翻页 ---------- */
+  function go(i, silent){
+    if (i < 0 || i >= N) return;
+    slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    slides[cur].scrollTop = 0;
+    dotEls.forEach(function(d, k){
+      d.classList.toggle('on', k === cur);
+      d.classList.toggle('done', k < cur);
+    });
+    pNow.textContent = cur + 1;
+    pbar.style.width = ((cur) / (N - 1) * 100) + '%';
+    btnPrev.disabled = cur === 0;
+    btnNext.disabled = cur === N - 1;
+    var sec = slides[cur].dataset.sec || '';
+    tbChap.textContent = sec ? sec : '选择性必修 1 · 第四章';
+    tocItems.forEach(function(t){ t.classList.toggle('cur', +t.dataset.i === cur); });
+    if (!silent) {
+      try { history.replaceState(null, '', '#p' + (cur + 1)); } catch(e){}
+    }
+  }
+  window.__goSlide = go;
+  window.__next = function(){ go(cur + 1); };
+  window.__prev = function(){ go(cur - 1); };
+
+  btnPrev.addEventListener('click', function(){ go(cur - 1); });
+  btnNext.addEventListener('click', function(){ go(cur + 1); });
+  document.getElementById('btnStart').addEventListener('click', function(){ go(1); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(N - 1); }
+    else if (e.key === 'Escape') { closeToc(); }
+  });
+
+  /* 触屏滑动 */
+  var tx = 0, ty = 0;
+  document.addEventListener('touchstart', function(e){
+    tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (dx < 0) go(cur + 1); else go(cur - 1);
+    }
+  }, {passive:true});
+
+  /* hash 深链 */
+  function fromHash(){
+    var m = /#p(\d+)/.exec(location.hash);
+    if (m) { var n = +m[1] - 1; if (n >= 0 && n < N) return n; }
+    return 0;
+  }
+  window.addEventListener('hashchange', function(){
+    var n = fromHash();
+    if (n !== cur) go(n, true);
+  });
+
+  /* ---------- 选择题 ---------- */
+  var scoreState = {};
+  function refreshScore(){
+    var right = 0, done = 0;
+    Object.keys(scoreState).forEach(function(k){
+      done++;
+      if (scoreState[k]) right++;
+    });
+    var r = document.getElementById('qzRight');
+    var d = document.getElementById('qzDone');
+    var v = document.getElementById('qzVerdict');
+    if (r) r.textContent = right;
+    if (d) d.textContent = '已作答 ' + done + ' 题';
+    if (v) {
+      if (done === 0) v.textContent = '尚未开始';
+      else if (done < 6) v.textContent = '还剩 ' + (6 - done) + ' 题';
+      else if (right >= 6) v.textContent = '六问全过 · 说明书生效';
+      else if (right >= 4) v.textContent = '基本通过，回看错题';
+      else v.textContent = '需回炉重做';
+    }
+  }
+
+  document.querySelectorAll('.opts').forEach(function(box){
+    var qid = box.dataset.q;
+    var opts = Array.prototype.slice.call(box.querySelectorAll('.opt'));
+    opts.forEach(function(o){
+      o.addEventListener('click', function(){
+        if (box.dataset.answered === '1') return;
+        box.dataset.answered = '1';
+        var ok = o.dataset.ok === '1';
+        opts.forEach(function(x){
+          if (x.dataset.ok === '1') x.classList.add('ok');
+        });
+        if (!ok) o.classList.add('no');
+        var exp = document.getElementById('exp-' + qid);
+        if (exp) exp.classList.add('show');
+        var rev = box.dataset.reveal;
+        if (rev) {
+          rev.split(/\s+/).forEach(function(cls){
+            if (!cls) return;
+            document.querySelectorAll('.' + cls).forEach(function(g){ g.style.opacity = 1; });
+          });
+        }
+        if (box.dataset.score === '1') {
+          scoreState[qid] = ok;
+          refreshScore();
+        }
+      });
+    });
+  });
+
+  var qzReset = document.getElementById('qzReset');
+  if (qzReset) qzReset.addEventListener('click', function(){
+    ['q7','q8','q9','q10','q11','q12'].forEach(function(q){
+      var box = document.querySelector('.opts[data-q="' + q + '"]');
+      if (!box) return;
+      box.dataset.answered = '';
+      box.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('ok','no'); });
+      var exp = document.getElementById('exp-' + q);
+      if (exp) exp.classList.remove('show');
+    });
+    scoreState = {};
+    refreshScore();
+  });
+
+  /* ---------- 燃料电池介质切换 ---------- */
+  var FC = {
+    acid: {
+      neg: 'H₂ − 2e⁻ = 2H⁺',
+      pos: 'O₂ + 4H⁺ + 4e⁻ = 2H₂O',
+      tot: '2H₂ + O₂ = 2H₂O',
+      note: '酸性条件下，H⁺ 由阳极一侧穿膜到阴极一侧；电极本身不消耗，只要不断供气就能持续发电。',
+      ion: 'H⁺'
+    },
+    base: {
+      neg: 'H₂ + 2OH⁻ − 2e⁻ = 2H₂O',
+      pos: 'O₂ + 2H₂O + 4e⁻ = 4OH⁻',
+      tot: '2H₂ + O₂ = 2H₂O',
+      note: '碱性条件下，OH⁻ 由阴极一侧移向阳极一侧；注意电极反应式中<b>不能出现 H⁺</b>。',
+      ion: 'OH⁻'
+    }
+  };
+  function bindSeg(segId, data, map){
+    var seg = document.getElementById(segId);
+    if (!seg) return;
+    seg.querySelectorAll('.seg-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        seg.querySelectorAll('.seg-btn').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+        var d = data[b.dataset.m];
+        if (!d) return;
+        if (map.neg && document.getElementById(map.neg)) document.getElementById(map.neg).textContent = d.neg;
+        if (map.pos && document.getElementById(map.pos)) document.getElementById(map.pos).textContent = d.pos;
+        if (map.tot && document.getElementById(map.tot)) document.getElementById(map.tot).textContent = d.tot;
+        if (map.note && document.getElementById(map.note) && d.note)
+          document.getElementById(map.note).innerHTML = d.note;
+        if (map.ion && document.getElementById(map.ion) && d.ion)
+          document.getElementById(map.ion).textContent = d.ion;
+      });
+    });
+  }
+  bindSeg('fcSeg', FC, {neg:'fcNeg', pos:'fcPos', tot:'fcTot', note:'fcNote', ion:'ionTag'});
+
+  var MC = {
+    base: {
+      neg: 'CH₄ + 10OH⁻ − 8e⁻ = CO₃²⁻ + 7H₂O',
+      pos: '2O₂ + 4H₂O + 8e⁻ = 8OH⁻',
+      tot: 'CH₄ + 2O₂ + 2OH⁻ = CO₃²⁻ + 3H₂O'
+    },
+    acid: {
+      neg: 'CH₄ + 2H₂O − 8e⁻ = CO₂ + 8H⁺',
+      pos: '2O₂ + 8H⁺ + 8e⁻ = 4H₂O',
+      tot: 'CH₄ + 2O₂ = CO₂ + 2H₂O'
+    }
+  };
+  bindSeg('mcSeg', MC, {neg:'mcNeg', pos:'mcPos', tot:'mcTot'});
+
+  /* ---------- 能量账本计算器 ---------- */
+  var cQ = document.getElementById('cQ');
+  var cE = document.getElementById('cE');
+  var cF = document.getElementById('cF');
+  if (cQ && cE && cF) {
+    var cQo = document.getElementById('cQo');
+    var cEo = document.getElementById('cEo');
+    var cFo = document.getElementById('cFo');
+    var oH2 = document.getElementById('oH2');
+    var oEl = document.getElementById('oEl');
+    var oKm = document.getElementById('oKm');
+    var oEff = document.getElementById('oEff');
+    var bUse = document.getElementById('bUse');
+    var bL1 = document.getElementById('bL1');
+    var bL2 = document.getElementById('bL2');
+    var tUse = document.getElementById('tUse');
+    var tL1 = document.getElementById('tL1');
+    var tL2 = document.getElementById('tL2');
+    var LHV = 33.3;   // kWh/kg 低热值
+    var KM_PER_KWH = 1 / 20; // 20 kWh/km
+
+    function fillRange(el){
+      var p = (el.value - el.min) / (el.max - el.min) * 100;
+      el.style.background = 'linear-gradient(90deg,var(--cyan) 0%,var(--cyan) ' + p +
+        '%,#dde5e6 ' + p + '%,#dde5e6 100%)';
+    }
+    function n1(x){ return (Math.round(x*10)/10).toLocaleString('zh-CN'); }
+    function n0(x){ return Math.round(x).toLocaleString('zh-CN'); }
+
+    function recalc(){
+      var Q = +cQ.value, e = +cE.value, f = +cF.value / 100;
+      var m = Q / e;
+      var chem = m * LHV;
+      var elec = chem * f;
+      var km = elec * KM_PER_KWH;
+      var eff = elec / Q * 100;
+
+      cQo.textContent = n0(Q) + ' kWh';
+      cEo.textContent = e.toFixed(1) + ' kWh/kg';
+      cFo.textContent = Math.round(f * 100) + ' %';
+
+      oH2.innerHTML = n1(m) + '<small>kg</small>';
+      oEl.innerHTML = n0(elec) + '<small>kWh</small>';
+      oKm.innerHTML = n1(km) + '<small>km</small>';
+      oEff.innerHTML = n1(eff) + '<small>%</small>';
+
+      var u = eff;
+      var l1 = (Q - chem) / Q * 100;
+      var l2 = (chem - elec) / Q * 100;
+      if (l2 < 0) l2 = 0;
+      bUse.style.width = u + '%';  bUse.textContent = Math.round(u) + '%';
+      bL1.style.width = l1 + '%';
+      bL2.style.width = l2 + '%';
+      tUse.textContent = Math.round(u) + '%';
+      tL1.textContent = Math.round(l1) + '%';
+      tL2.textContent = Math.round(l2) + '%';
+
+      [cQ, cE, cF].forEach(fillRange);
+    }
+    [cQ, cE, cF].forEach(function(el){ el.addEventListener('input', recalc); });
+    recalc();
+  }
+
+  /* ---------- pH 腐蚀机理 ---------- */
+  var phR = document.getElementById('phR');
+  if (phR) {
+    var phO = document.getElementById('phO');
+    var phMark = document.getElementById('phMark');
+    var phType = document.getElementById('phType');
+    function phUpdate(){
+      var v = +phR.value;
+      phO.textContent = v.toFixed(1);
+      phMark.style.left = 'calc(' + (v / 14 * 100) + '% - 1.5px)';
+      var p = (v - 0) / 14 * 100;
+      phR.style.background = 'linear-gradient(90deg,#dc2626 0%,#f59e0b 22%,#84cc16 45%,' +
+        '#10b981 62%,#0ea5e9 80%,#6366f1 100%)';
+      if (v < 4.3) {
+        phType.innerHTML =
+          '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">' +
+            '<span class="pill r">析氢腐蚀</span><span class="small muted">较强酸性环境</span></div>' +
+          '<div class="half" style="margin-top:0">' +
+            '<div class="half-card neg" style="border-left-color:#b91c1c;padding:10px 13px">' +
+              '<h4 style="font-size:12.5px;color:#b91c1c">负极（铁）</h4>' +
+              '<div class="eq" style="font-size:12px">Fe − 2e⁻ = Fe²⁺</div></div>' +
+            '<div class="half-card pos" style="border-left-color:#0e7490;padding:10px 13px">' +
+              '<h4 style="font-size:12.5px;color:#0b5b73">正极（杂质碳）</h4>' +
+              '<div class="eq" style="font-size:12px">2H⁺ + 2e⁻ = H₂↑</div></div>' +
+          '</div>' +
+          '<p class="small muted" style="margin:9px 0 0">特征：金属周围<b>有气泡冒出</b>，气体是氢气。</p>';
+      } else {
+        phType.innerHTML =
+          '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">' +
+            '<span class="pill a">吸氧腐蚀</span><span class="small muted">中性 / 弱酸性 / 碱性环境</span></div>' +
+          '<div class="half" style="margin-top:0">' +
+            '<div class="half-card neg" style="border-left-color:#b91c1c;padding:10px 13px">' +
+              '<h4 style="font-size:12.5px;color:#b91c1c">负极（铁）</h4>' +
+              '<div class="eq" style="font-size:12px">2Fe − 4e⁻ = 2Fe²⁺</div></div>' +
+            '<div class="half-card pos" style="border-left-color:#0e7490;padding:10px 13px">' +
+              '<h4 style="font-size:12.5px;color:#0b5b73">正极（杂质碳）</h4>' +
+              '<div class="eq" style="font-size:12px">O₂ + 2H₂O + 4e⁻ = 4OH⁻</div></div>' +
+          '</div>' +
+          '<p class="small muted" style="margin:9px 0 0">特征：<b>没有气泡</b>，但溶液碱性增强。自然界绝大多数腐蚀属于此类。</p>';
+      }
+    }
+    phR.addEventListener('input', phUpdate);
+    phUpdate();
+  }
+
+  /* ---------- 实验直播窗 ---------- */
+  var dock = document.getElementById('liveDock');
+  var stage = document.getElementById('ldStage');
+  var urlIn = document.getElementById('ldUrl');
+  var modeSel = document.getElementById('ldMode');
+  var ldGo = document.getElementById('ldGo');
+  var ldDot = document.getElementById('ldDot');
+  var ldSrc = document.getElementById('ldSrc');
+  var emptyHTML = stage.innerHTML;
+  var LOCAL_KEY = 'hz_live_url_v3';
+  var MODE_KEY = 'hz_live_mode_v3';
+
+  function openDock(){ dock.classList.add('open'); }
+  function closeDock(){ dock.classList.remove('open'); }
+
+  document.getElementById('btnLive').addEventListener('click', function(){
+    openDock();
+    if (!urlIn.value) urlIn.focus();
+  });
+  document.querySelectorAll('[data-live]').forEach(function(b){
+    b.addEventListener('click', function(){
+      openDock();
+      if (!urlIn.value) urlIn.focus();
+    });
+  });
+  document.getElementById('ldClose').addEventListener('click', closeDock);
+
+  try {
+    var sv = localStorage.getItem(LOCAL_KEY);
+    if (sv) urlIn.value = sv;
+    var sm = localStorage.getItem(MODE_KEY);
+    if (sm) modeSel.value = sm;
+  } catch(e){}
+
+  function clearStage(){ stage.innerHTML = ''; }
+
+  function connect(){
+    var url = (urlIn.value || '').trim();
+    if (!url) { urlIn.focus(); return; }
+    try { localStorage.setItem(LOCAL_KEY, url); localStorage.setItem(MODE_KEY, modeSel.value); } catch(e){}
+    var mode = modeSel.value;
+    clearStage();
+    if (mode === 'img') {
+      var im = document.createElement('img');
+      im.src = url;
+      im.alt = '实验直播画面';
+      im.onerror = function(){
+        clearStage();
+        stage.innerHTML = '<div class="ld-empty"><b>连不上这个地址</b>' +
+          '检查：手机与电脑是否同一 WiFi？<br>App 是否已启动服务？地址端口是否正确？</div>';
+        ldDot.classList.remove('on');
+        document.getElementById('btnLive').classList.remove('on');
+        ldSrc.textContent = '连接失败';
+      };
+      stage.appendChild(im);
+    } else if (mode === 'iframe') {
+      var fr = document.createElement('iframe');
+      fr.src = url;
+      fr.setAttribute('allow', 'camera; microphone; fullscreen');
+      stage.appendChild(fr);
+    } else {
+      var vd = document.createElement('video');
+      vd.src = url;
+      vd.controls = true;
+      vd.autoplay = true;
+      vd.muted = true;
+      vd.playsInline = true;
+      stage.appendChild(vd);
+    }
+    ldDot.classList.add('on');
+    document.getElementById('btnLive').classList.add('on');
+    ldSrc.textContent = url.replace(/^https?:\/\//, '');
+  }
+  ldGo.addEventListener('click', connect);
+  urlIn.addEventListener('keydown', function(e){ if (e.key === 'Enter') connect(); });
+
+  /* 拖动 */
+  var dragging = false, dx0 = 0, dy0 = 0, ox = 0, oy = 0;
+  var head = document.getElementById('ldHead');
+  head.addEventListener('mousedown', function(e){
+    if (e.target.id === 'ldClose') return;
+    dragging = true;
+    var r = dock.getBoundingClientRect();
+    dock.style.left = r.left + 'px';
+    dock.style.top = r.top + 'px';
+    dock.style.right = 'auto';
+    dock.style.bottom = 'auto';
+    dx0 = e.clientX; dy0 = e.clientY; ox = r.left; oy = r.top;
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', function(e){
+    if (!dragging) return;
+    var nx = ox + (e.clientX - dx0);
+    var ny = oy + (e.clientY - dy0);
+    nx = Math.max(4, Math.min(window.innerWidth - dock.offsetWidth - 4, nx));
+    ny = Math.max(4, Math.min(window.innerHeight - dock.offsetHeight - 4, ny));
+    dock.style.left = nx + 'px';
+    dock.style.top = ny + 'px';
+  });
+  document.addEventListener('mouseup', function(){ dragging = false; });
+
+  /* ---------- 初始化 ---------- */
+  go(fromHash(), true);
+  refreshScore();
+})();
+</script>
+</body>
+</html>
+

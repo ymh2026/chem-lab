@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/>
+    </marker>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffb74d"/>
+      <stop offset="0.55" stop-color="#ffd54f"/>
+      <stop offset="1" stop-color="#fff3b0"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.35" stop-color="#eaf6fd" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#cfe8f6" stop-opacity="0.6"/>
+    </linearGradient>
+    <style>
+      .title { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 40px; font-weight: 700; fill: #16324a; }
+      .sub   { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 19px; fill: #5b7185; }
+      .lbl   { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 22px; font-weight: 700; fill: #16324a; }
+      .note  { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 18px; fill: #4b6275; }
+      .small { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 16px; fill: #3d5568; }
+      .glass { fill: url(#glass); stroke: #2f6f9f; stroke-width: 4; }
+      .tube  { fill: none; stroke: #2f6f9f; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .rubber { fill: #5f6a72; stroke: #3f4850; stroke-width: 2.5; }
+      .metal  { fill: #6c757d; stroke: #444c53; stroke-width: 2.5; }
+      .leader { stroke: #8aa2b4; stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1050" fill="#ffffff"/>
+
+  <text class="title" x="60" y="82">实验室制备氯气装置图</text>
+  <text class="sub" x="62" y="118">MnO₂ 与浓盐酸共热法　·　固 + 液 —△→ 气，经除杂、干燥、收集与尾气处理后得到干燥纯净的氯气</text>
+
+  <!-- 流程条 -->
+  <g>
+    <rect x="210" y="196" width="250" height="58" rx="29" fill="#f4f8fb" stroke="#d3dfe8" stroke-width="2"/>
+    <text class="small" x="335" y="232" text-anchor="middle" font-size="18" fill="#16324a">① 发生：MnO₂ + 浓盐酸，△</text>
+    <path d="M468,225 L492,225" stroke="#9fb4c4" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="500" y="196" width="250" height="58" rx="29" fill="#f4f8fb" stroke="#d3dfe8" stroke-width="2"/>
+    <text class="small" x="625" y="232" text-anchor="middle" font-size="18" fill="#16324a">② 除 HCl：饱和食盐水</text>
+    <path d="M758,225 L782,225" stroke="#9fb4c4" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="790" y="196" width="210" height="58" rx="29" fill="#f4f8fb" stroke="#d3dfe8" stroke-width="2"/>
+    <text class="small" x="895" y="232" text-anchor="middle" font-size="18" fill="#16324a">③ 干燥：浓硫酸</text>
+    <path d="M1008,225 L1032,225" stroke="#9fb4c4" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="1040" y="196" width="270" height="58" rx="29" fill="#f4f8fb" stroke="#d3dfe8" stroke-width="2"/>
+    <text class="small" x="1175" y="232" text-anchor="middle" font-size="18" fill="#16324a">④ 收集：向上排空气法</text>
+    <path d="M1318,225 L1342,225" stroke="#9fb4c4" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="1350" y="196" width="240" height="58" rx="29" fill="#f4f8fb" stroke="#d3dfe8" stroke-width="2"/>
+    <text class="small" x="1470" y="232" text-anchor="middle" font-size="18" fill="#16324a">⑤ 尾气：NaOH 吸收</text>
+  </g>
+
+  <!-- ============ 实验台 ============ -->
+  <rect x="40" y="900" width="1720" height="16" rx="5" fill="#e7edf2"/>
+  <rect x="40" y="916" width="1720" height="5" fill="#cfd9e2"/>
+
+  <!-- ============ 1. 发生装置 ============ -->
+  <g id="station1">
+    <rect x="118" y="884" width="128" height="16" rx="6" class="metal"/>
+    <rect x="168" y="520" width="11" height="368" rx="4" class="metal"/>
+    <rect x="178" y="582" width="70" height="9" rx="4" class="metal"/>
+    <path d="M248,576 q15,9 0,19" fill="none" stroke="#444c53" stroke-width="7" stroke-linecap="round"/>
+    <path d="M248,607 q15,-9 0,-19" fill="none" stroke="#444c53" stroke-width="7" stroke-linecap="round"/>
+
+    <circle cx="272" cy="668" r="66" class="glass"/>
+    <path d="M249,606 L249,578 L295,578 L295,606" class="glass"/>
+    <path d="M212,690 a66,66 0 0 0 120,0 z" fill="#cfe6f7" opacity="0.75"/>
+    <line x1="213" y1="690" x2="331" y2="690" stroke="#7fb4d4" stroke-width="3"/>
+    <g fill="#5c6b78" opacity="0.85">
+      <circle cx="238" cy="716" r="4"/><circle cx="258" cy="730" r="5"/>
+      <circle cx="286" cy="720" r="4"/><circle cx="304" cy="734" r="3.5"/>
+      <circle cx="268" cy="704" r="3"/><circle cx="316" cy="710" r="3"/>
+    </g>
+
+    <path d="M240,552 L304,552 L298,580 L246,580 Z" class="rubber"/>
+
+    <g>
+      <path d="M256,512 C222,512 222,452 256,452 C290,452 290,512 256,512 Z" class="glass"/>
+      <rect x="244" y="428" width="24" height="26" rx="4" class="glass"/>
+      <rect x="240" y="418" width="32" height="12" rx="4" class="rubber"/>
+      <circle cx="256" cy="521" r="9" fill="#eaf6fd" stroke="#2f6f9f" stroke-width="3"/>
+      <rect x="264" y="516" width="22" height="8" rx="3" fill="#4a90b8"/>
+      <path class="tube" d="M256,530 L256,626"/>
+    </g>
+
+    <path class="tube" d="M288,552 L288,455 L632,455"/>
+
+    <g>
+      <path d="M242,836 L302,836 L314,884 L230,884 Z" fill="#dbe6ee" stroke="#7f93a3" stroke-width="3"/>
+      <rect x="262" y="822" width="20" height="16" rx="3" fill="#8d9aa6" stroke="#5d6a75" stroke-width="2"/>
+      <ellipse cx="272" cy="804" rx="13" ry="26" fill="url(#flame)"/>
+      <ellipse cx="272" cy="812" rx="6" ry="15" fill="#fffbe6" opacity="0.95"/>
+    </g>
+  </g>
+
+  <!-- ============ 2. 除杂：饱和食盐水 ============ -->
+  <g id="station2">
+    <rect x="584" y="560" width="132" height="342" rx="22" class="glass"/>
+    <rect x="622" y="500" width="56" height="62" class="glass"/>
+    <path d="M588,620 L712,620 L712,878 a22,22 0 0 1 -22,22 L610,900 a22,22 0 0 1 -22,-22 Z" fill="#cfe6f7" opacity="0.75"/>
+    <line x1="588" y1="620" x2="712" y2="620" stroke="#7fb4d4" stroke-width="3"/>
+    <path d="M614,498 L686,498 L680,528 L620,528 Z" class="rubber"/>
+    <path class="tube" d="M632,455 L632,866"/>
+    <path class="tube" d="M668,548 L668,455 L962,455"/>
+    <circle cx="632" cy="866" r="5" fill="none" stroke="#2f6f9f" stroke-width="3"/>
+    <circle cx="668" cy="551" r="5" fill="none" stroke="#2f6f9f" stroke-width="3"/>
+  </g>
+
+  <!-- ============ 3. 干燥：浓硫酸 ============ -->
+  <g id="station3">
+    <rect x="914" y="560" width="132" height="342" rx="22" class="glass"/>
+    <rect x="952" y="500" width="56" height="62" class="glass"/>
+    <path d="M918,630 L1042,630 L1042,878 a22,22 0 0 1 -22,22 L940,900 a22,22 0 0 1 -22,-22 Z" fill="#f2edd2" opacity="0.85"/>
+    <line x1="918" y1="630" x2="1042" y2="630" stroke="#c9b86a" stroke-width="3"/>
+    <path d="M944,498 L1016,498 L1010,528 L950,528 Z" class="rubber"/>
+    <path class="tube" d="M962,455 L962,866"/>
+    <path class="tube" d="M998,548 L998,455 L1228,455"/>
+    <circle cx="962" cy="866" r="5" fill="none" stroke="#2f6f9f" stroke-width="3"/>
+    <circle cx="998" cy="551" r="5" fill="none" stroke="#2f6f9f" stroke-width="3"/>
+  </g>
+
+  <!-- ============ 4. 收集：向上排空气法 ============ -->
+  <g id="station4">
+    <rect x="1200" y="540" width="120" height="362" rx="12" class="glass"/>
+    <path d="M1206,516 L1314,516 L1308,542 L1212,542 Z" class="rubber"/>
+    <rect x="1204" y="700" width="112" height="200" rx="10" fill="#dcefc0" opacity="0.9"/>
+    <line x1="1204" y1="700" x2="1316" y2="700" stroke="#a8c777" stroke-width="3" stroke-dasharray="9 6"/>
+    <text class="small" x="1260" y="800" text-anchor="middle" fill="#5d7a2e" font-weight="700" font-size="20">Cl₂</text>
+    <path class="tube" d="M1228,455 L1228,860"/>
+    <path class="tube" d="M1292,548 L1292,455"/>
+    <circle cx="1292" cy="551" r="5" fill="none" stroke="#2f6f9f" stroke-width="3"/>
+    <circle cx="1228" cy="860" r="5" fill="none" stroke="#2f6f9f" stroke-width="3"/>
+    <path d="M1292,452 L1292,424" stroke="#8aa2b4" stroke-width="2.5" marker-end="url(#arrow)" fill="none"/>
+    <text class="small" x="1302" y="424" fill="#6b8296">空气被排出</text>
+  </g>
+
+  <!-- ============ 5. 尾气吸收：NaOH + 倒置漏斗 ============ -->
+  <g id="station5">
+    <path d="M1452,596 L1452,890 Q1452,900 1462,900 L1580,900 Q1590,900 1590,890 L1590,596" fill="url(#glass)" stroke="#2f6f9f" stroke-width="4"/>
+    <path d="M1456,660 L1586,660 L1586,890 Q1586,896 1580,896 L1462,896 Q1456,896 1456,890 Z" fill="#cfe6f7" opacity="0.78"/>
+    <line x1="1456" y1="660" x2="1586" y2="660" stroke="#7fb4d4" stroke-width="3"/>
+    <path class="tube" d="M1520,455 L1520,690"/>
+    <path d="M1520,690 L1478,742" fill="none" stroke="#2f6f9f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1520,690 L1562,742" fill="none" stroke="#2f6f9f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1478,742 L1562,742" fill="none" stroke="#2f6f9f" stroke-width="3" stroke-dasharray="4 6" opacity="0.55"/>
+    <g fill="none" stroke="#7fb4d4" stroke-width="2.5">
+      <circle cx="1498" cy="782" r="5"/><circle cx="1530" cy="806" r="4"/>
+      <circle cx="1556" cy="776" r="5"/><circle cx="1514" cy="832" r="3.5"/>
+      <circle cx="1546" cy="850" r="3"/>
+    </g>
+  </g>
+
+  <!-- ============ 标注 ============ -->
+  <g>
+    <rect x="24" y="330" width="252" height="76" rx="8" fill="#ffffff" opacity="0.94" stroke="#d5e0e8"/>
+    <text class="lbl" x="40" y="360">分液漏斗</text>
+    <text class="note" x="40" y="388">滴加浓盐酸，控制反应速率</text>
+    <path class="leader" d="M252,372 L262,440"/>
+  </g>
+  <g>
+    <rect x="24" y="452" width="244" height="76" rx="8" fill="#ffffff" opacity="0.94" stroke="#d5e0e8"/>
+    <text class="lbl" x="40" y="482">圆底烧瓶</text>
+    <text class="note" x="40" y="510">MnO₂ 与浓盐酸，加热</text>
+    <path class="leader" d="M236,492 L248,600"/>
+  </g>
+  <g>
+    <rect x="332" y="844" width="104" height="40" rx="8" fill="#ffffff" opacity="0.94" stroke="#d5e0e8"/>
+    <text class="lbl" x="348" y="872">酒精灯</text>
+    <path class="leader" d="M332,866 L314,866"/>
+  </g>
+  <g>
+    <rect x="40" y="800" width="112" height="40" rx="8" fill="#ffffff" opacity="0.94" stroke="#d5e0e8"/>
+    <text class="lbl" x="56" y="828">铁架台</text>
+    <path class="leader" d="M152,820 L170,812"/>
+  </g>
+
+  <g>
+    <text class="lbl" x="650" y="336" text-anchor="middle">饱和食盐水</text>
+    <text class="note" x="650" y="366" text-anchor="middle">除去挥发出的 HCl</text>
+    <path class="leader" d="M650,378 L650,492"/>
+  </g>
+  <g>
+    <text class="lbl" x="980" y="336" text-anchor="middle">浓硫酸</text>
+    <text class="note" x="980" y="366" text-anchor="middle">干燥氯气（除水蒸气）</text>
+    <path class="leader" d="M980,378 L980,492"/>
+  </g>
+  <g>
+    <text class="lbl" x="1260" y="336" text-anchor="middle">集气瓶</text>
+    <text class="note" x="1260" y="366" text-anchor="middle">向上排空气法（Cl₂ 比空气重）</text>
+    <path class="leader" d="M1260,378 L1260,492"/>
+  </g>
+  <g>
+    <text class="lbl" x="1520" y="336" text-anchor="middle">NaOH 溶液</text>
+    <text class="note" x="1520" y="366" text-anchor="middle">吸收尾气，倒置漏斗防倒吸</text>
+    <path class="leader" d="M1520,378 L1542,470"/>
+  </g>
+
+  <g fill="#2f6f9f">
+    <text class="small" x="470" y="440" fill="#2f6f9f" font-weight="700">Cl₂ →</text>
+    <text class="small" x="800" y="440" fill="#2f6f9f" font-weight="700">→</text>
+    <text class="small" x="1100" y="440" fill="#2f6f9f" font-weight="700">→</text>
+    <text class="small" x="1380" y="440" fill="#2f6f9f" font-weight="700">→ 尾气</text>
+  </g>
+
+  <!-- ============ 底部说明 ============ -->
+  <line x1="60" y1="944" x2="1740" y2="944" stroke="#e1e8ee" stroke-width="2"/>
+  <text x="60" y="980" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#16324a">
+    <tspan font-weight="700">MnO₂ + 4HCl(浓)</tspan>
+    <tspan dx="8" fill="#5b7185">—△→</tspan>
+    <tspan dx="8" font-weight="700">MnCl₂ + Cl₂↑ + 2H₂O</tspan>
+  </text>
+  <text class="small" x="60" y="1014" font-size="17">
+    ① 饱和食盐水除 HCl　② 浓硫酸干燥　③ 向上排空气法收集，导管伸到瓶底　④ 尾气用 NaOH 溶液吸收，倒置漏斗防倒吸
+  </text>
+  <text class="small" x="60" y="1040" font-size="17">
+    ⑤ 洗气瓶一律「长进短出」　⑥ 实验结束先撤导管、再停止加热，防止倒吸
+  </text>
+</svg>

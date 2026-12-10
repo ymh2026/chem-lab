@@ -1,0 +1,3340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arduino UNO R3 · 3D Exploded View</title>
+<style>
+  :root{
+    --ink:#e6eaf2; --ink-dim:#8f9cb1; --line:rgba(255,255,255,.14);
+    --glass:rgba(13,20,31,.62); --accent:#7fb2ff;
+  }
+  *{box-sizing:border-box}
+  html,body{
+    margin:0;height:100%;background:#0b0f14;color:var(--ink);overflow:hidden;
+    font-family:Inter,"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  #scene{position:fixed;inset:0}
+  #scene canvas{display:block}
+  #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  #vignette{
+    position:fixed;inset:0;pointer-events:none;z-index:4;
+    background:radial-gradient(120% 90% at 50% 42%,rgba(0,0,0,0) 40%,rgba(0,0,0,.42) 100%);
+  }
+
+  /* ---------- labels ---------- */
+  .lbl{
+    padding:5px 9px;border-radius:8px;
+    background:rgba(15,23,42,.72);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.18);
+    color:#e5e7eb;font-size:12px;line-height:1.15;letter-spacing:.01em;
+    white-space:nowrap;pointer-events:none;user-select:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);
+    transition:opacity .28s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+    display:flex;align-items:center;gap:6px;
+  }
+  .lbl::before{
+    content:"";width:5px;height:5px;border-radius:50%;
+    background:rgba(127,178,255,.9);box-shadow:0 0 8px rgba(127,178,255,.8);flex:0 0 auto;
+  }
+  .lbl.hot{border-color:rgba(127,178,255,.8);color:#fff;
+    box-shadow:0 0 0 1px rgba(127,178,255,.28),0 10px 24px rgba(0,0,0,.4);}
+
+  /* ---------- hud ---------- */
+  #hud{position:fixed;inset:0;z-index:10;pointer-events:none;
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:22px 24px 24px}
+  #hud button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  #top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  h1{margin:0;font-size:19px;font-weight:600;letter-spacing:-.015em}
+  #sub{margin:5px 0 0;font-size:11.5px;font-weight:400;color:var(--ink-dim);letter-spacing:.06em;text-transform:uppercase}
+  .seg{
+    pointer-events:auto;display:flex;gap:2px;padding:3px;border-radius:999px;
+    background:var(--glass);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 8px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .seg button{
+    padding:7px 15px;border-radius:999px;font-size:12.5px;color:var(--ink-dim);
+    transition:background .22s ease,color .22s ease,box-shadow .22s ease;white-space:nowrap;
+  }
+  .seg button:hover{color:#cfd8e6}
+  .seg button.on{
+    color:#fff;background:rgba(255,255,255,.09);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 1px 6px rgba(0,0,0,.3);
+  }
+  #bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  #sliderWrap{
+    pointer-events:auto;display:flex;align-items:center;gap:14px;
+    flex:1 1 380px;max-width:620px;padding:11px 16px;border-radius:14px;
+    background:var(--glass);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 10px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05);
+    transition:opacity .25s ease;
+  }
+  #sliderWrap.disabled{opacity:.42}
+  #pct{width:44px;text-align:right;font-size:12px;color:#cfd8e6;
+    font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;flex:1;height:3px;border-radius:99px;
+    background:linear-gradient(90deg,rgba(127,178,255,.85),rgba(127,178,255,.2));
+    outline:none;cursor:pointer;
+  }
+  input[type=range]:disabled{cursor:not-allowed}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+    background:#eaf1ff;border:1px solid rgba(0,0,0,.35);
+    box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 0 3px rgba(127,178,255,.16);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:14px;height:14px;border-radius:50%;background:#eaf1ff;border:1px solid rgba(0,0,0,.35);
+    box-shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  .btnrow{pointer-events:auto;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+  .btnrow button{
+    padding:10px 15px;border-radius:11px;font-size:12.5px;color:#d5deec;
+    background:var(--glass);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05);
+    transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .btnrow button:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.22)}
+  .btnrow button:active{transform:translateY(1px)}
+  .btnrow button.on{color:#fff;border-color:rgba(127,178,255,.55);
+    box-shadow:0 0 0 1px rgba(127,178,255,.2),0 8px 24px rgba(0,0,0,.32)}
+
+  #boot{position:fixed;inset:0;z-index:30;background:#0b0f14;display:grid;place-items:center;
+    transition:opacity .7s ease;pointer-events:none}
+  #boot span{font-size:11.5px;letter-spacing:.18em;color:#54627a;text-transform:uppercase}
+  #boot.gone{opacity:0}
+
+  @media (max-width:760px){
+    #hud{padding:16px 15px 16px}
+    h1{font-size:16.5px}
+    #sub{font-size:10px}
+    .seg button{padding:6px 11px;font-size:11.5px}
+    #bottom{gap:10px}
+    #sliderWrap{flex-basis:100%;max-width:none}
+    .btnrow button{padding:9px 12px;font-size:12px}
+    .lbl{font-size:11px;padding:4px 7px}
+  }
+
+    /* ---- model switcher ---- */
+    #models{position:fixed;left:18px;top:150px;z-index:20;
+      display:flex;flex-direction:column;gap:3px;padding:7px;border-radius:14px;
+      background:rgba(10,15,22,.62);backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.09);box-shadow:0 12px 34px rgba(0,0,0,.4)}
+    #models button{all:unset;cursor:pointer;font-size:12.5px;color:#93a4bb;
+      padding:8px 14px;border-radius:9px;transition:color .18s,background .18s,box-shadow .18s;
+      white-space:nowrap;text-align:left}
+    #models button:hover{color:#e8f0fb}
+    #models button.on{color:#ecf3ff;background:rgba(120,168,255,.17);
+      box-shadow:inset 0 0 0 1px rgba(140,180,255,.42)}
+    /* ---- legend ---- */
+    #legend{position:fixed;left:26px;bottom:120px;z-index:15;display:none;gap:14px;
+      font-size:11px;color:#a8b7cc;padding:8px 12px;border-radius:10px;
+      background:rgba(13,19,28,.6);backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,.09)}
+    #legend span{display:flex;align-items:center;gap:6px}
+    #legend i{width:8px;height:8px;border-radius:2px;display:block}
+    #demoBtn.hidden{display:none}
+    #demoBtn.on{color:#eaf6ff;box-shadow:inset 0 0 0 1px rgba(255,190,120,.55);background:rgba(200,130,50,.2)}
+    #circuit.hidden{display:none}
+    #circuit.on{color:#eaf6ff;box-shadow:inset 0 0 0 1px rgba(140,190,255,.5);background:rgba(64,120,200,.18)}
+    #circuitPanel{position:fixed;right:24px;top:92px;z-index:17;width:360px;
+      min-width:250px;min-height:170px;resize:both;overflow:hidden;padding:14px 16px 10px;
+      border-radius:12px;background:rgba(11,16,24,.82);backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.11);box-shadow:0 18px 50px rgba(0,0,0,.5);
+      opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .3s,transform .3s}
+    #circuitPanel.on{opacity:1;transform:translateY(0)}
+    #circuitPanel .ttl{font-size:12px;color:#dbe6f5;letter-spacing:.02em;margin-bottom:6px}
+    #circuitPanel svg{width:100%;height:auto;display:block}
+    #circuitPanel rect{fill:rgba(255,255,255,.04);stroke:rgba(140,175,220,.5);stroke-width:1.2}
+    #circuitPanel text{fill:#cfe0f4;font-size:11px;text-anchor:middle;font-family:Inter,system-ui,sans-serif}
+    #circuitPanel text.sm{fill:#8ea3bd;font-size:9.5px}
+    #circuitPanel path{fill:none;stroke-width:1.6;stroke-linecap:round}
+    #circuitPanel path.sig{stroke:#7fb4ff}
+    #circuitPanel path.y{stroke:#d7a72c}
+    #circuitPanel path.r{stroke:#c0392b}
+    #circuitPanel path.k{stroke:#5a626d}
+    #toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(8px);z-index:18;
+      padding:7px 14px;border-radius:999px;font-size:12px;letter-spacing:.02em;color:#dce7f6;
+      background:rgba(12,18,27,.78);backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,.12);opacity:0;pointer-events:none;
+      transition:opacity .3s ease,transform .3s ease}
+    #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+    #toast small{color:#8fa2ba;margin-left:8px;font-size:11px}
+    #closeup.hidden{display:none}
+    #boom.accent{color:#dbe8ff;box-shadow:inset 0 0 0 1px rgba(120,168,255,.38);
+      background:rgba(74,124,214,.16)}
+    #boom.on{background:rgba(120,168,255,.26);color:#f0f6ff}
+    #boom.hidden{display:none}
+    #quality.on{color:#eaf6ff;box-shadow:inset 0 0 0 1px rgba(120,220,190,.5);
+      background:rgba(52,180,150,.16)}
+    #closeup.on{color:#eaf2ff;box-shadow:inset 0 0 0 1px rgba(140,180,255,.45)}
+    #callout{position:fixed;right:30px;top:46%;z-index:16;display:flex;flex-direction:column;gap:5px;
+      padding:13px 16px;border-radius:11px;opacity:0;pointer-events:none;
+      transform:translateY(-50%) translateX(10px);
+      background:rgba(12,18,27,.72);backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.11);box-shadow:0 14px 40px rgba(0,0,0,.45);
+      transition:opacity .45s ease,transform .45s ease;max-width:240px}
+    #callout.on{opacity:1;transform:translateY(-50%) translateX(0)}
+    #callout b{font-size:12.5px;font-weight:600;color:#eaf2ff;letter-spacing:.01em}
+    #callout span{font-size:11px;color:#93a4bb;line-height:1.55;position:relative;padding-left:11px}
+    #callout span::before{content:"";position:absolute;left:0;top:6px;width:3px;height:3px;
+      border-radius:50%;background:#5b8fd6}
+    @media (max-width:820px){
+      #models{top:66px;gap:3px;padding:4px}
+      #models button{padding:6px 10px;font-size:11px}
+      #legend{left:14px;bottom:104px;font-size:10px;gap:10px}
+    }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="vignette"></div>
+<div id="labels"></div>
+
+<div id="models" role="tablist" aria-label="模型">
+  <button data-i="0" class="on">UNO R4</button>
+  <button data-i="1">pH 模块</button>
+  <button data-i="2">pH 电极</button>
+  <button data-i="3">pH 传感器</button>
+  <button data-i="4">系统组合</button>
+</div>
+
+<div id="legend">
+  <span><i style="background:#5b8fd6"></i>电极输入</span>
+  <span><i style="background:#4fbf8f"></i>信号输出</span>
+  <span><i style="background:#e0a355"></i>校准元件</span>
+</div>
+
+
+<div id="hud">
+  <header id="top">
+    <div>
+      <h1 id="title">Arduino UNO R3</h1>
+      <p id="sub">Single Part / Assembly Exploded View</p>
+    </div>
+    <div class="seg" id="seg" role="group" aria-label="视图模式">
+      <button data-mode="single" class="on">单件模式</button>
+      <button data-mode="assembly">组装模式</button>
+    </div>
+  </header>
+
+  <div id="bottom">
+    <div id="sliderWrap">
+      <input id="explode" type="range" min="0" max="100" value="0" step="0.5" aria-label="爆炸拆解程度">
+      <span id="pct">0%</span>
+    </div>
+    <div class="btnrow">
+      <button id="boom" class="accent">一键拆解</button>
+      <button id="closeup" class="hidden">接线特写</button>
+      <button id="reset">重置视角</button>
+      <button id="spin">自动旋转</button>
+      <button id="demoBtn" class="hidden">接线演示</button>
+      <button id="circuit" class="hidden">电路图</button>
+      <button id="quality">高级渲染</button>
+    </div>
+  </div>
+</div>
+
+<div id="circuitPanel">
+  <div class="ttl">接线原理 · pH 传感器系统</div>
+  <svg viewBox="0 0 340 208" role="img" aria-label="pH 传感器接线原理图">
+    <rect x="10" y="52" width="74" height="82" rx="7" />
+    <text x="47" y="74">pH 电极</text>
+    <text x="47" y="90" class="sm">BNC 同轴</text>
+    <text x="47" y="106" class="sm">玻璃球泡</text>
+    <text x="47" y="122" class="sm">Ag/AgCl</text>
+
+    <rect x="122" y="34" width="96" height="118" rx="7" />
+    <text x="170" y="56">pH meter V1.1</text>
+    <text x="170" y="74" class="sm">高阻缓冲</text>
+    <text x="170" y="90" class="sm">502 校准</text>
+    <text x="170" y="106" class="sm">3P 输出</text>
+    <text x="170" y="122" class="sm">VCC / GND / AOUT</text>
+
+    <rect x="256" y="34" width="74" height="118" rx="7" />
+    <text x="293" y="56">UNO R4</text>
+    <text x="293" y="74" class="sm">A0</text>
+    <text x="293" y="90" class="sm">5V</text>
+    <text x="293" y="106" class="sm">GND</text>
+
+    <path d="M84 93 H122" class="sig" />
+    <path d="M218 78 C232 78 240 74 256 74" class="y" />
+    <path d="M218 90 C230 90 244 90 256 90" class="r" />
+    <path d="M218 106 C230 106 244 106 256 106" class="k" />
+
+    <text x="170" y="170" class="sm">AOUT → A0 ／ VCC → 5V ／ GND → GND</text>
+    <text x="170" y="186" class="sm">屏蔽层随外壳接地，与信号地单点相连</text>
+    <text x="170" y="200" class="sm">滴数传感器 OUT → A1：N 滴 × 每滴体积 = 累计体积</text>
+  </svg>
+</div>
+
+<div id="toast"></div>
+
+<div id="callout">
+  <b>BNC 同轴接线</b>
+  <span>中心针 → 缓冲运放输入</span>
+  <span>屏蔽层随外壳接地</span>
+  <span>旋紧锁套　50 Ω 阻抗匹配</span>
+</div>
+
+<div id="boot"><span>Loading</span></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls }           from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment }         from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry }      from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { EffectComposer }          from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass }              from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass }         from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { SMAAPass }                from 'three/addons/postprocessing/SMAAPass.js';
+import { OutputPass }              from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass }              from 'three/addons/postprocessing/ShaderPass.js';
+import { BokehPass }               from 'three/addons/postprocessing/BokehPass.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+
+/* diagnostics — lets a page be health-checked without a console */
+window.__DIAG = { ready:false, errors:[], parts:0, webgl:'' };
+addEventListener('error',  e => window.__DIAG.errors.push(String(e.message || e)));
+addEventListener('unhandledrejection', e => window.__DIAG.errors.push(String(e.reason)));
+
+/* ============================ 0. helpers ============================ */
+const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || innerWidth < 760;
+const DPR = Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 2);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+function rbox(w, h, d, radius = 0.5, seg = 2) {
+  const r = Math.min(radius, Math.min(w, h, d) * 0.45);
+  return new RoundedBoxGeometry(w, h, d, seg, r);
+}
+/* silkscreen is baked at 2x texel density so it stays crisp when you zoom in */
+const SILK_SCALE = 2;
+const SILK_CACHE = new Map();
+function silkTexture(w, h, paint, key) {
+  if (key && SILK_CACHE.has(key)) return SILK_CACHE.get(key);
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * SILK_SCALE);
+  c.height = Math.round(h * SILK_SCALE);
+  const g = c.getContext('2d');
+  g.scale(SILK_SCALE, SILK_SCALE);
+  paint(g, w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 16;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.generateMipmaps = true;
+  if (key) { t.__keep = true; SILK_CACHE.set(key, t); }
+  return t;
+}
+const shadowy = o => { o.castShadow = true; o.receiveShadow = true; return o; };
+
+/* ============================ 1. renderer ============================ */
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(DPR);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.sortObjects = true;
+RectAreaLightUniformsLib.init();
+document.getElementById('scene').appendChild(renderer.domElement);
+window.__DIAG.webgl = renderer.capabilities.isWebGL2 ? 'webgl2' : 'webgl1';
+
+/* ============================ 2. scene ============================ */
+const scene = new THREE.Scene();
+/* studio backdrop: soft radial falloff instead of flat black */
+function backdropTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  const rg = g.createRadialGradient(256, 196, 12, 256, 256, 340);
+  rg.addColorStop(0.0, '#1a2432');
+  rg.addColorStop(0.42, '#111924');
+  rg.addColorStop(0.75, '#0a0f16');
+  rg.addColorStop(1.0, '#04060a');
+  g.fillStyle = rg;
+  g.fillRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  return t;
+}
+scene.background = backdropTexture();
+scene.fog = new THREE.Fog(0x0b0f14, 320, 900);
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 2000);
+camera.position.set(80, 100, 96);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.target.set(0, 9, 0);
+controls.minDistance = 42;
+controls.maxDistance = 340;
+controls.maxPolarAngle = Math.PI * 0.545;
+controls.autoRotateSpeed = 0.85;
+controls.saveState();
+
+/* ---------- environment ---------- */
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envRT = pmrem.fromScene(new RoomEnvironment(), 0.055);
+scene.environment = envRT.texture;
+
+/* ---------- lights ---------- */
+const key = new THREE.DirectionalLight(0xf3f7ff, 2.0);
+key.position.set(58, 96, 62);
+key.castShadow = true;
+key.shadow.mapSize.set(isMobile ? 1024 : 3072, isMobile ? 1024 : 3072);
+key.shadow.radius = 6;
+key.shadow.bias = -0.0004;
+key.shadow.normalBias = 0.35;
+Object.assign(key.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 10, far: 380 });
+scene.add(key);
+
+const fill = new THREE.DirectionalLight(0xdfe9ff, 0.55);
+fill.position.set(-72, 44, 52);
+scene.add(fill);
+
+const rim = new THREE.DirectionalLight(0xcfe0ff, 1.1);
+rim.position.set(-34, 26, -86);
+scene.add(rim);
+
+/* ---------- ground: contact shadow only ---------- */
+/* studio softboxes — no shadows, just long specular streaks on glass/metal */
+const softA = new THREE.RectAreaLight(0xd6e6ff, 4.4, 100, 160);
+const softB = new THREE.RectAreaLight(0xbfd6ff, 2.6, 60, 200);
+softB.position.set(-60, 80, -120);
+scene.add(softA, softB);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(2400, 2400),
+  new THREE.ShadowMaterial({ opacity: 0.22 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -26;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* ============================ 4. explode bookkeeping ============================ */
+const root = new THREE.Group();
+scene.add(root);
+
+/* sub-assemblies mount here; reset to root before building a flat model */
+let MOUNT = root;
+
+const parts = [];
+const pickables = [];
+
+function addPart(obj, pos, offset, opt = {}) {
+  obj.position.set(pos[0], pos[1], pos[2]);
+  MOUNT.add(obj);
+  obj.updateWorldMatrix(true, true);
+
+  const data = {
+    obj,
+    from: obj.position.clone(),
+    to: obj.position.clone().add(V(offset[0], offset[1], offset[2])),
+    internal: !!opt.internal,
+    minT: opt.minT ?? 0,
+    label: opt.label || '',
+    el: null,
+    mats: []
+  };
+
+  const mats = new Set();
+  obj.traverse(o => {
+    if (!o.isMesh) return;
+    o.userData.part = data;
+    pickables.push(o);
+    const list = Array.isArray(o.material) ? o.material : [o.material];
+    list.forEach(m => { if (m && m.emissive) mats.add(m); });
+  });
+  data.mats = [...mats].map(m => ({ m, base: m.emissive.clone(), lit: m.emissive.getHex() !== 0x000000 }));
+
+  if (data.label) {
+    const box = new THREE.Box3().setFromObject(obj);
+    const el = document.createElement('div');
+    el.className = 'lbl';
+    el.textContent = data.label;
+    el.style.opacity = '0';
+    const label = new CSS2DObject(el);
+    label.position.set(
+      (box.min.x + box.max.x) * 0.5 - obj.position.x,
+      box.max.y - obj.position.y + 2.4,
+      (box.min.z + box.max.z) * 0.5 - obj.position.z
+    );
+    obj.add(label);
+    data.el = el;
+  }
+
+  parts.push(data);
+  return data;
+}
+
+function updateExplode(t) {
+  const s = t * t * (3 - 2 * t);           /* smoothstep */
+  for (const p of parts) p.obj.position.lerpVectors(p.from, p.to, s);
+}
+
+
+/* ============================ 3. models ============================ */
+/* ---- A. Arduino UNO R3 ---- */
+function makeUNO() {
+/* ============================ 3. materials ============================ */
+const M = {
+  soldermask: () => new THREE.MeshPhysicalMaterial({
+    color: 0x0e6f43, roughness: 0.45, metalness: 0.06,
+    clearcoat: 0.6, clearcoatRoughness: 0.25, envMapIntensity: 0.9
+  }),
+  gold: () => new THREE.MeshStandardMaterial({ color: 0xd8b46b, metalness: 1.0, roughness: 0.27, envMapIntensity: 1.25 }),
+  silver: () => new THREE.MeshStandardMaterial({ color: 0xc9d3dd, metalness: 0.95, roughness: 0.18, envMapIntensity: 1.3 }),
+  darkMetal: () => new THREE.MeshStandardMaterial({ color: 0x6d747d, metalness: 0.9, roughness: 0.42, envMapIntensity: 1.0 }),
+  blackPlastic: () => new THREE.MeshPhysicalMaterial({
+    color: 0x15181d, roughness: 0.62, metalness: 0.04,
+    clearcoat: 0.2, clearcoatRoughness: 0.5, envMapIntensity: 0.8
+  }),
+  chip: () => new THREE.MeshPhysicalMaterial({
+    color: 0x0d0f12, roughness: 0.65, metalness: 0.02,
+    clearcoat: 0.25, clearcoatRoughness: 0.45, envMapIntensity: 0.75
+  }),
+  bluePlastic: () => new THREE.MeshPhysicalMaterial({ color: 0x2c6db4, roughness: 0.5, metalness: 0.02, clearcoat: 0.3, clearcoatRoughness: 0.4 }),
+  ceramic: () => new THREE.MeshStandardMaterial({ color: 0xb9a68c, roughness: 0.72, metalness: 0.05 }),
+  ledRed: () => new THREE.MeshPhysicalMaterial({ color: 0x4a0d0d, roughness: 0.28, metalness: 0, clearcoat: 1, emissive: 0xff3b30, emissiveIntensity: 0.9 }),
+  ledGreen: () => new THREE.MeshPhysicalMaterial({ color: 0x0d3a1a, roughness: 0.3, metalness: 0, clearcoat: 1, emissive: 0x35e08a, emissiveIntensity: 0.55 })
+};
+
+/* ============================ 5. PCB ============================ */
+const BW = 68.6, BH = 1.6, BD = 53.4;
+const TOP = BH / 2;              /* local top surface of the board */
+
+const pcb = shadowy(new THREE.Mesh(rbox(BW, BH, BD, 1.4, 3), M.soldermask()));
+pcb.position.y = 0;
+MOUNT.add(pcb)
+
+/* silkscreen ------------------------------------------------------- */
+function paintSilk() {
+  return (g, W, H) => {
+    const SX = W / BW, SZ = H / BD;
+    const px = x => (x + BW / 2) * SX;
+    const pz = z => (z + BD / 2) * SZ;
+    const F = (mm, weight = 600) => weight + ' ' + Math.round(mm * SZ) + 'px Inter, "Segoe UI", system-ui, sans-serif';
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = 'rgba(240,246,255,.93)';
+    g.strokeStyle = 'rgba(238,244,255,.68)';
+    g.textBaseline = 'middle';
+
+    /* board outline */
+    g.lineWidth = 2.4;
+    g.strokeRect(px(-32.4), pz(-25.2), 64.8 * SX, 50.4 * SZ);
+
+    /* ---- title block: between the DIP pins and the digital header ---- */
+    g.textAlign = 'left';
+    g.font = F(3.0, 700);
+    g.fillText('ARDUINO UNO R3', px(-22), pz(-15.4));
+    g.globalAlpha = 0.72;
+    g.font = F(1.32, 500);
+    g.fillText('REV 3  ·  ATMEGA328P  ·  16.000MHz', px(-22), pz(-13.0));
+    g.globalAlpha = 1;
+
+    /* ---- section captions, printed outside each header row ---- */
+    g.font = F(1.8, 600);
+    g.textAlign = 'left';
+    g.fillText('DIGITAL (PWM~)', px(-26.8), pz(-24.35));
+    g.textAlign = 'center';
+    g.fillText('POWER', px(-10), pz(24.35));
+    g.fillText('ANALOG IN', px(-26), pz(24.35));
+
+    /* ---- digital pin numbers (horizontal) ---- */
+    g.textAlign = 'center';
+    g.font = F(1.9, 500);
+    for (let i = 0; i < 10; i++) g.fillText(String(i), px(-13 + (i - 4.5) * 2.54), pz(-19.0));
+    for (let i = 0; i < 8; i++) g.fillText(String(8 + i), px(20 + (i - 3.5) * 2.54), pz(-19.0));
+
+    /* ---- bottom headers: names rotated, like the real board ---- */
+    g.font = F(1.5, 500);
+    for (let i = 0; i < 6; i++) {
+      g.save();
+      g.translate(px(-26 + (i - 2.5) * 2.54), pz(19.9));
+      g.rotate(-Math.PI / 2);
+      g.fillText('A' + i, 0, 0);
+      g.restore();
+    }
+    const powerNames = ['IOREF', 'RESET', '3V3', '5V', 'GND', 'GND', 'VIN'];
+    g.font = F(1.3, 500);
+    for (let i = 0; i < powerNames.length; i++) {
+      g.save();
+      g.translate(px(-10 + (i - 3.2) * 2.54), pz(19.9));
+      g.rotate(-Math.PI / 2);
+      g.fillText(powerNames[i], 0, 0);
+      g.restore();
+    }
+
+    /* ---- dividers ---- */
+    g.globalAlpha = 0.4;
+    g.lineWidth = 1.4;
+    g.beginPath(); g.moveTo(px(-32.4), pz(-15.9)); g.lineTo(px(32.4), pz(-15.9)); g.stroke();
+    g.beginPath(); g.moveTo(px(-32.4), pz(15.4)); g.lineTo(px(32.4), pz(15.4)); g.stroke();
+    g.globalAlpha = 1;
+
+    /* ---- reference designators ---- */
+    g.textAlign = 'left';
+    g.font = F(1.7, 500);
+    g.globalAlpha = 0.78;
+    g.fillText('U1', px(-8.0), pz(12.6));
+    g.fillText('U3', px(5.0), pz(13.6));
+    g.fillText('X1', px(21.5), pz(4.5));
+    g.fillText('R1', px(12.5), pz(-6.0));
+    g.globalAlpha = 1;
+
+    /* ---- infinity badge ---- */
+    g.save();
+    g.translate(px(25.5), pz(8.6));
+    g.strokeStyle = 'rgba(240,246,255,.85)';
+    g.lineWidth = 2.6;
+    g.beginPath(); g.ellipse(-5.6, 0, 6.0, 4.2, 0, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.ellipse(5.6, 0, 6.0, 4.2, 0, 0, Math.PI * 2); g.stroke();
+    g.font = F(2.2, 700);
+    g.textAlign = 'center';
+    g.fillText('UNO', 0, 10.4);
+    g.restore();
+  };
+}
+
+const silkMat = new THREE.MeshStandardMaterial({
+  map: silkTexture(1024, 800, paintSilk()),
+  transparent: true, depthWrite: false, roughness: 0.55, metalness: 0,
+  polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
+});
+const silk = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD), silkMat);
+silk.rotation.x = -Math.PI / 2;
+silk.position.y = TOP + 0.012;
+silk.renderOrder = 1;
+MOUNT.add(silk)
+
+/* mounting holes ---------------------------------------------------- */
+{
+  const mat = new THREE.MeshStandardMaterial({ color: 0x07090c, roughness: 0.8, metalness: 0.2 });
+  const geo = new THREE.CylinderGeometry(1.55, 1.55, BH + 0.06, 20);
+  [[-30.6, -21.4], [30.6, -21.4], [-30.6, 21.4], [30.6, 21.4]].forEach(([x, z]) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, 0, z);
+    MOUNT.add(m)
+  });
+}
+
+/* ============================ 6. components ============================ */
+const P = { y: TOP };   /* every part group sits on the board's top face */
+
+/* ---- 6.1 ATmega328P (DIP-28) ---- */
+function buildMCU() {
+  const g = new THREE.Group();
+  const mat = M.chip();
+
+  const body = shadowy(new THREE.Mesh(rbox(35.2, 4.2, 13.6, 0.45, 2), mat));
+  body.position.y = 2.1 + P.y;
+  g.add(body);
+
+  /* pin-1 notch */
+  const notch = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.9, 1.9, 4.35, 18, 1, false, 0, Math.PI),
+    new THREE.MeshStandardMaterial({ color: 0x05070a, roughness: 0.9 })
+  );
+  notch.rotation.y = Math.PI / 2;
+  notch.position.set(-15.2, 2.1 + P.y, 0);
+  g.add(notch);
+
+  /* 28 pins: 14 per long side, bent outward over the board */
+  const pinMat = M.silver();
+  const pinGeo = new THREE.BoxGeometry(0.62, 0.34, 4.6);
+  const pins = new THREE.InstancedMesh(pinGeo, pinMat, 28);
+  pins.castShadow = true;
+  const mtx = new THREE.Matrix4();
+  for (let i = 0; i < 14; i++) {
+    const x = -16.5 + i * 2.54;
+    mtx.makeTranslation(x, 1.15, 6.8 + 2.3);
+    pins.setMatrixAt(i, mtx);
+    mtx.makeTranslation(x, 1.15, -(6.8 + 2.3));
+    pins.setMatrixAt(i + 14, mtx);
+  }
+  pins.instanceMatrix.needsUpdate = true;
+  g.add(pins);
+
+  /* laser marking */
+  const tex = silkTexture(1024, 260, (c, W, H) => {
+    c.clearRect(0, 0, W, H);
+    c.fillStyle = 'rgba(206,213,224,.92)';
+    c.textBaseline = 'middle';
+    c.font = '600 76px Inter, "Segoe UI", system-ui, sans-serif';
+    c.fillText('ATMEGA328P', 70, 92);
+    c.font = '600 60px Inter, sans-serif';
+    c.fillText('AU 1730', 70, 176);
+    c.beginPath(); c.arc(40, 40, 15, 0, Math.PI * 2); c.fill();
+  });
+  const mark = new THREE.Mesh(
+    new THREE.PlaneGeometry(22, 5.6),
+    new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.7, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })
+  );
+  mark.rotation.x = -Math.PI / 2;
+  mark.position.set(2.5, 4.32 + P.y, 0.4);
+  g.add(mark);
+
+  return g;
+}
+addPart(buildMCU(), [-6, 0, 3.5], [0, 12, 0], { label: 'ATmega328P' });
+
+/* ---- 6.2 USB Type-B ---- */
+function buildUSB() {
+  const g = new THREE.Group();
+
+  /* metal shell */
+  const shell = shadowy(new THREE.Mesh(rbox(11.8, 10.8, 13.6, 0.55, 3), M.silver()));
+  shell.position.y = 5.4 + P.y;
+  g.add(shell);
+
+  /* front bezel */
+  const bezel = new THREE.Mesh(
+    rbox(9.6, 8.8, 1.2, 0.3, 2),
+    new THREE.MeshStandardMaterial({ color: 0x9ea8b3, metalness: 0.9, roughness: 0.3, envMapIntensity: 1.2 })
+  );
+  bezel.position.set(0, 5.4 + P.y, -7.1);
+  g.add(bezel);
+
+  /* dark cavity */
+  const cavity = new THREE.Mesh(
+    new THREE.BoxGeometry(7.6, 6.8, 2.4),
+    new THREE.MeshStandardMaterial({ color: 0x05070a, roughness: 0.95, metalness: 0.0 })
+  );
+  cavity.position.set(0, 5.4 + P.y, -6.5);
+  g.add(cavity);
+
+  /* tongue */
+  const tongue = new THREE.Mesh(
+    rbox(6.6, 1.5, 6.2, 0.12, 2),
+    new THREE.MeshStandardMaterial({ color: 0xb8c0c9, metalness: 0.88, roughness: 0.32, envMapIntensity: 1.25 })
+  );
+  tongue.position.set(0, 4.05 + P.y, -3.6);
+  g.add(tongue);
+
+  /* rear solder tabs */
+  const tabGeo = new THREE.BoxGeometry(0.9, 0.5, 2.6);
+  const tabs = new THREE.InstancedMesh(tabGeo, M.silver(), 4);
+  const mtx = new THREE.Matrix4();
+  [[-4.4, 6.9], [4.4, 6.9], [-4.4, -7.0], [4.4, -7.0]].forEach(([x, z], i) => {
+    mtx.makeTranslation(x, 0.25 + P.y, z);
+    tabs.setMatrixAt(i, mtx);
+  });
+  tabs.instanceMatrix.needsUpdate = true;
+  g.add(tabs);
+
+  return g;
+}
+
+addPart(buildUSB(), [-28.6, 0, -13.6], [-18, 0, 0], { label: 'USB Type-B' });
+
+/* ---- 6.3 DC barrel jack ---- */
+function buildDC() {
+  const g = new THREE.Group();
+  const body = shadowy(new THREE.Mesh(rbox(9.4, 10.4, 10.6, 0.6, 3), M.blackPlastic()));
+  body.position.y = 5.2 + P.y;
+  g.add(body);
+
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 5.2, 26), M.blackPlastic());
+  barrel.rotation.x = Math.PI / 2;
+  barrel.position.set(0, 5.2 + P.y, -6.6);
+  g.add(barrel);
+
+  const hole = new THREE.Mesh(
+    new THREE.CylinderGeometry(2.5, 2.5, 5.5, 22),
+    new THREE.MeshStandardMaterial({ color: 0x030508, roughness: 0.95, metalness: 0.1 })
+  );
+  hole.rotation.x = Math.PI / 2;
+  hole.position.set(0, 5.2 + P.y, -6.7);
+  g.add(hole);
+
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 2.6, 10), M.gold());
+  pin.position.set(0, 5.2 + P.y, -6.7);
+  g.add(pin);
+
+  return g;
+}
+addPart(buildDC(), [-23.6, 0, 13.8], [-15, 0, 8], { label: 'DC Jack' });
+
+/* ---- 6.4 pin headers ---- */
+function buildHeader(count) {
+  const g = new THREE.Group();
+  const pitch = 2.54;
+  const len = (count - 1) * pitch + 2.6;
+
+  const base = shadowy(new THREE.Mesh(rbox(len, 2.5, 2.6, 0.22, 2), M.blackPlastic()));
+  base.position.y = 1.25 + P.y;
+  g.add(base);
+
+  const pins = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.33, 0.33, 6.2, 8), M.gold(), count);
+  pins.castShadow = true;
+  const mtx = new THREE.Matrix4();
+  for (let i = 0; i < count; i++) {
+    mtx.makeTranslation(-len / 2 + 1.3 + i * pitch, 3.2 + P.y, 0);
+    pins.setMatrixAt(i, mtx);
+  }
+  pins.instanceMatrix.needsUpdate = true;
+  g.add(pins);
+
+  return g;
+}
+addPart(buildHeader(10), [-13, 0, -21.6], [0, 10, 0], { label: 'Digital I/O' });
+addPart(buildHeader(8), [20, 0, -21.6], [0, 10, 0], { label: '' });
+addPart(buildHeader(6), [-26, 0, 21.6], [12, 0, 0], { label: 'Analog In' });
+addPart(buildHeader(8), [-10, 0, 21.6], [0, 0, 10], { label: 'Power Pins' });
+
+/* ---- 6.5 16 MHz crystal ---- */
+function buildCrystal() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 3.6, 34), M.silver());
+  body.scale.z = 0.56;
+  body.position.y = 1.8 + P.y;
+  body.castShadow = body.receiveShadow = true;
+  g.add(body);
+
+  const top = new THREE.Mesh(
+    new THREE.PlaneGeometry(7.6, 3.4),
+    new THREE.MeshStandardMaterial({ map: silkTexture(512, 220, (c, W, H) => {
+      c.clearRect(0, 0, W, H);
+      c.fillStyle = 'rgba(24,28,34,.85)';
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = '600 96px Inter, system-ui, sans-serif';
+      c.fillText('16.000', W / 2, H / 2);
+    }), transparent: true, roughness: 0.4, metalness: 0.3, depthWrite: false })
+  );
+  top.rotation.x = -Math.PI / 2;
+  top.position.y = 3.62 + P.y;
+  g.add(top);
+  return g;
+}
+addPart(buildCrystal(), [16, 0, 2], [0, 7, 0], { label: '16MHz Crystal' });
+
+/* ---- 6.6 reset button ---- */
+function buildReset() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.7, 3.4, 24), M.bluePlastic());
+  body.position.y = 1.7 + P.y;
+  body.castShadow = body.receiveShadow = true;
+  g.add(body);
+
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.05, 1.4, 24), new THREE.MeshPhysicalMaterial({ color: 0xd7dde6, roughness: 0.42, metalness: 0.05, clearcoat: 0.5 }));
+  cap.position.y = 3.95 + P.y;
+  cap.castShadow = true;
+  g.add(cap);
+  return g;
+}
+addPart(buildReset(), [-30.2, 0, 1], [0, 6, 0], { label: 'Reset' });
+
+/* ---- 6.7 AMS1117 (SOT-223) ---- */
+function buildRegulator() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(rbox(6.6, 1.7, 3.6, 0.16, 2), M.chip());
+  body.position.y = 0.85 + P.y;
+  body.castShadow = body.receiveShadow = true;
+  g.add(body);
+
+  const tab = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.5, 3.4), M.silver());
+  tab.position.y = 0.28 + P.y;
+  g.add(tab);
+
+  const legGeo = new THREE.BoxGeometry(0.7, 0.6, 2.2);
+  const legs = new THREE.InstancedMesh(legGeo, M.silver(), 3);
+  const mtx = new THREE.Matrix4();
+  [-2.2, 0, 2.2].forEach((x, i) => { mtx.makeTranslation(x, 0.32 + P.y, 3.0); legs.setMatrixAt(i, mtx); });
+  legs.instanceMatrix.needsUpdate = true;
+  g.add(legs);
+  return g;
+}
+addPart(buildRegulator(), [-14.4, 0, 12.6], [0, 7, 0], { label: 'AMS1117' });
+
+/* ---- 6.8 ICSP 2×3 ---- */
+function buildICSP() {
+  const g = new THREE.Group();
+  const base = shadowy(new THREE.Mesh(rbox(7.2, 2.5, 4.2, 0.22, 2), M.blackPlastic()));
+  base.position.y = 1.25 + P.y;
+  g.add(base);
+
+  const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.5, 5.2, 0.5), M.gold(), 6);
+  const mtx = new THREE.Matrix4();
+  let i = 0;
+  [-1.6, 1.6].forEach(x => [-1.27, 1.27].forEach(() => {}));
+  for (const x of [-1.27, 1.27]) {
+    for (const z of [-1.27, 0, 1.27]) {
+      mtx.makeTranslation(x, 2.6 + P.y, z);
+      pins.setMatrixAt(i++, mtx);
+    }
+  }
+  pins.instanceMatrix.needsUpdate = true;
+  pins.castShadow = true;
+  g.add(pins);
+  return g;
+}
+addPart(buildICSP(), [7.4, 0, -13.4], [0, 8, 0], { label: 'ICSP' });
+
+/* ---- 6.9 SMD passives + LEDs ---- */
+function buildSMD() {
+  const g = new THREE.Group();
+
+  let seed = 20240607;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+
+  const spots = [];
+  let guard = 0;
+  while (spots.length < 34 && guard++ < 600) {
+    const x = -25 + rnd() * 50;
+    const z = -12 + rnd() * 24;
+    /* keep clear of the big packages */
+    if (x > -25 && x < 12 && z > -5 && z < 11) continue;    /* MCU */
+    if (x > 0 && x < 16 && z > -18 && z < -8) continue;      /* ICSP */
+    if (x > -20 && x < -8 && z > 8 && z < 17) continue;      /* regulator */
+    if (x > -24 && x < 7 && z > -18.5 && z < -11.4) continue; /* silkscreen title */
+    if (x > 18 && x < 32 && z > 2 && z < 14) continue;       /* UNO badge */
+    spots.push([x, z]);
+  }
+
+  const geo = new THREE.BoxGeometry(1.7, 0.62, 0.95);
+  const inst = new THREE.InstancedMesh(geo, M.blackPlastic(), spots.length);
+  const mtx = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const s = new THREE.Vector3(1, 1, 1);
+  spots.forEach(([x, z], i) => {
+    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() > 0.5 ? 0 : Math.PI / 2);
+    mtx.compose(new THREE.Vector3(x, 0.31 + P.y, z), q, s);
+    inst.setMatrixAt(i, mtx);
+  });
+  inst.instanceMatrix.needsUpdate = true;
+  inst.castShadow = true;
+  g.add(inst);
+
+  /* a few ceramic caps in tan for colour balance */
+  const capInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.2, 0.7, 1.2), M.ceramic(), 9);
+  for (let i = 0; i < 9; i++) {
+    const [x, z] = spots[(i * 3 + 5) % spots.length] || [0, 0];
+    mtx.makeTranslation(x + 1.9, 0.35 + P.y, z);
+    capInst.setMatrixAt(i, mtx);
+  }
+  capInst.instanceMatrix.needsUpdate = true;
+  g.add(capInst);
+
+  /* power / TX / RX indicators */
+  const ledGeo = new THREE.CylinderGeometry(0.95, 0.95, 1.10, 16);
+  [['ledGreen', -20.5, 5.4], ['ledRed', -20.5, 8.0], ['ledRed', 4.6, -17.4]].forEach(([k, x, z]) => {
+    const led = new THREE.Mesh(ledGeo, M[k]());
+    led.position.set(x, 0.55 + P.y, z);
+    g.add(led);
+  });
+
+  return g;
+}
+addPart(buildSMD(), [0, 0, 0], [0, 4.5, 0], { label: 'SMD Passives', internal: true });
+
+}
+
+/* ---- B. pH signal module ---- */
+function makePHM() {
+/* ============================ 3. materials ============================ */
+const M = {
+  soldermask: () => new THREE.MeshPhysicalMaterial({
+    color: 0x0f3f7a, roughness: 0.42, metalness: 0.06,
+    clearcoat: 0.65, clearcoatRoughness: 0.22, envMapIntensity: 0.95
+  }),
+  gold: () => new THREE.MeshStandardMaterial({ color: 0xd8b46b, metalness: 1.0, roughness: 0.27, envMapIntensity: 1.25 }),
+  silver: () => new THREE.MeshStandardMaterial({ color: 0xc9d3dd, metalness: 0.95, roughness: 0.18, envMapIntensity: 1.3 }),
+  chrome: () => new THREE.MeshStandardMaterial({ color: 0xb6c0cb, metalness: 0.82, roughness: 0.27, envMapIntensity: 1.5 }),
+  blackPlastic: () => new THREE.MeshPhysicalMaterial({
+    color: 0x15181d, roughness: 0.6, metalness: 0.04,
+    clearcoat: 0.25, clearcoatRoughness: 0.45, envMapIntensity: 0.8
+  }),
+  whitePlastic: () => new THREE.MeshPhysicalMaterial({
+    color: 0xd9dde3, roughness: 0.5, metalness: 0.02,
+    clearcoat: 0.3, clearcoatRoughness: 0.4, envMapIntensity: 0.9
+  }),
+  chip: () => new THREE.MeshPhysicalMaterial({
+    color: 0x0d0f12, roughness: 0.65, metalness: 0.02,
+    clearcoat: 0.25, clearcoatRoughness: 0.45, envMapIntensity: 0.75
+  }),
+  bluePot: () => new THREE.MeshPhysicalMaterial({ color: 0x1f5fbf, roughness: 0.52, metalness: 0.03, clearcoat: 0.3, clearcoatRoughness: 0.4 }),
+  ceramic: () => new THREE.MeshStandardMaterial({ color: 0xb9a68c, roughness: 0.72, metalness: 0.05 }),
+  ledRed: () => new THREE.MeshPhysicalMaterial({ color: 0x4a0d0d, roughness: 0.28, metalness: 0, clearcoat: 1, emissive: 0xff3b30, emissiveIntensity: 1.0 })
+};
+
+/* ============================ 5. PCB ============================ */
+const BW = 37, BH = 1.6, BD = 50;
+const TOP = BH / 2;
+
+const pcb = shadowy(new THREE.Mesh(rbox(BW, BH, BD, 1.2, 3), M.soldermask()));
+MOUNT.add(pcb)
+
+function paintSilk() {
+  return (g, W, H) => {
+    const SX = W / BW, SZ = H / BD;
+    const px = x => (x + BW / 2) * SX;
+    const pz = z => (z + BD / 2) * SZ;
+    const F = (mm, weight = 600) => weight + ' ' + Math.round(mm * SZ) + 'px Inter, "Segoe UI", system-ui, sans-serif';
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = 'rgba(240,246,255,.94)';
+    g.strokeStyle = 'rgba(238,244,255,.7)';
+    g.textBaseline = 'middle';
+
+    g.lineWidth = 2.2;
+    g.strokeRect(px(-16.6), pz(-23.4), 33.2 * SX, 46.8 * SZ);
+
+    /* title */
+    g.textAlign = 'left';
+    g.font = F(3.0, 700);
+    g.fillText('pH Module', px(-11.5), pz(-4.6));
+    g.globalAlpha = 0.72;
+    g.font = F(1.4, 500);
+    g.fillText('SIGNAL CONDITIONING  ·  REV 1.0', px(-11.5), pz(-2.0));
+    g.globalAlpha = 1;
+
+    /* BNC caption, beside the connector */
+    g.save();
+    g.translate(px(9.6), pz(-17));
+    g.rotate(-Math.PI / 2);
+    g.textAlign = 'center';
+    g.font = F(1.9, 600);
+    g.fillText('BNC', 0, 0);
+    g.restore();
+
+    /* PH2.0 pin names + caption */
+    const names = ['VCC', 'GND', 'AOUT'];
+    g.font = F(1.35, 500);
+    for (let i = 0; i < 3; i++) {
+      g.save();
+      g.translate(px((i - 1) * 2.54), pz(15.4));
+      g.rotate(-Math.PI / 2);
+      g.textAlign = 'center';
+      g.fillText(names[i], 0, 0);
+      g.restore();
+    }
+    g.save();
+    g.translate(px(10.2), pz(20.6));
+    g.rotate(-Math.PI / 2);
+    g.textAlign = 'center';
+    g.font = F(1.9, 600);
+    g.fillText('PH2.0-3P', 0, 0);
+    g.restore();
+
+    /* calibration note */
+    g.textAlign = 'left';
+    g.font = F(1.5, 500);
+    g.globalAlpha = 0.8;
+    g.fillText('CAL', px(-15.2), pz(4.2));
+    g.fillText('GAIN', px(4.6), pz(8.2));
+    g.globalAlpha = 1;
+
+    /* divider */
+    g.globalAlpha = 0.38;
+    g.lineWidth = 1.3;
+    g.beginPath(); g.moveTo(px(-16.6), pz(12.2)); g.lineTo(px(16.6), pz(12.2)); g.stroke();
+    g.globalAlpha = 1;
+
+    /* part designators */
+    g.font = F(1.6, 500);
+    g.globalAlpha = 0.78;
+    g.fillText('U2', px(5.4), pz(1.4));
+    g.fillText('C1', px(-13.3), pz(-4.6));
+    g.fillText('C2', px(8.4), pz(-7.2));
+    g.fillText('RV1', px(-13.6), pz(9.6));
+    g.fillText('D1', px(-14.4), pz(-0.4));
+    g.globalAlpha = 1;
+  };
+}
+
+const silkMat = new THREE.MeshStandardMaterial({
+  map: silkTexture(740, 1000, paintSilk()),
+  transparent: true, depthWrite: false, roughness: 0.55, metalness: 0,
+  polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
+});
+const silk = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD), silkMat);
+silk.rotation.x = -Math.PI / 2;
+silk.position.y = TOP + 0.012;
+silk.renderOrder = 1;
+MOUNT.add(silk)
+
+/* mounting holes */
+{
+  const mat = new THREE.MeshStandardMaterial({ color: 0x07090c, roughness: 0.8, metalness: 0.2 });
+  const geo = new THREE.CylinderGeometry(1.3, 1.3, BH + 0.06, 18);
+  [[-15.2, -21.8], [15.2, -21.8], [-15.2, 21.8], [15.2, 21.8]].forEach(([x, z]) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, 0, z);
+    MOUNT.add(m)
+  });
+}
+
+const P = { y: TOP };
+
+/* ============================ 6. components ============================ */
+
+/* ---- 6.1 BNC socket ---- */
+function buildBNC() {
+  const g = new THREE.Group();
+
+  /* base flange */
+  const flange = shadowy(new THREE.Mesh(rbox(13.4, 1.4, 13.4, 0.35, 2), M.chrome()));
+  flange.position.y = 0.7 + P.y;
+  g.add(flange);
+
+  /* barrel */
+  const barrel = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.7, 7.2, 40), M.chrome()));
+  barrel.position.y = 4.6 + P.y;
+  g.add(barrel);
+
+  /* bayonet ring */
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(4.72, 0.5, 12, 44), M.chrome());
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 8.2 + P.y;
+  g.add(ring);
+
+  /* dielectric + centre pin */
+  const diel = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.0, 1.2, 28), new THREE.MeshStandardMaterial({ color: 0x1b1f26, roughness: 0.85 }));
+  diel.position.y = 8.28 + P.y;
+  g.add(diel);
+
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 2.4, 16), M.gold());
+  pin.position.y = 9.1 + P.y;
+  g.add(pin);
+
+  /* mounting studs */
+  const studGeo = new THREE.CylinderGeometry(0.65, 0.65, 1.6, 12);
+  const studs = new THREE.InstancedMesh(studGeo, M.chrome(), 4);
+  const mtx = new THREE.Matrix4();
+  [[-5.4, -5.4], [5.4, -5.4], [-5.4, 5.4], [5.4, 5.4]].forEach(([x, z], i) => {
+    mtx.makeTranslation(x, 1.0 + P.y, z);
+    studs.setMatrixAt(i, mtx);
+  });
+  studs.instanceMatrix.needsUpdate = true;
+  g.add(studs);
+
+  return g;
+}
+addPart(buildBNC(), [0, 0, -16.6], [0, 14, -4], { label: 'BNC Socket' });
+
+/* ---- 6.2 PH2.0-3P output ---- */
+function buildPH20() {
+  const g = new THREE.Group();
+
+  const body = shadowy(new THREE.Mesh(rbox(8.2, 5.6, 6.6, 0.35, 2), M.whitePlastic()));
+  body.position.y = 3.0 + P.y;
+  g.add(body);
+
+  /* keying latch on the outer face */
+  const notch = new THREE.Mesh(
+    rbox(3.0, 2.2, 1.2, 0.15, 2),
+    new THREE.MeshPhysicalMaterial({ color: 0xc6cbd2, roughness: 0.55, clearcoat: 0.2 })
+  );
+  notch.position.set(0, 2.4 + P.y, 3.7);
+  g.add(notch);
+
+  /* contact wells */
+  const wellGeo = new THREE.BoxGeometry(0.95, 1.7, 0.6);
+  const wellMat = new THREE.MeshStandardMaterial({ color: 0x0a0d11, roughness: 0.95 });
+  const wells = new THREE.InstancedMesh(wellGeo, wellMat, 3);
+  const mtx = new THREE.Matrix4();
+  [-2.54, 0, 2.54].forEach((x, i) => { mtx.makeTranslation(x, 3.0 + P.y, 3.55); wells.setMatrixAt(i, mtx); });
+  wells.instanceMatrix.needsUpdate = true;
+  g.add(wells);
+
+  /* pins exiting toward the board edge */
+  const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.55, 0.55, 3.0), M.gold(), 3);
+  [-2.54, 0, 2.54].forEach((x, i) => { mtx.makeTranslation(x, 0.75 + P.y, 4.4); pins.setMatrixAt(i, mtx); });
+  pins.instanceMatrix.needsUpdate = true;
+  g.add(pins);
+
+  return g;
+}
+
+addPart(buildPH20(), [0, 0, 20.4], [4, 12, 0], { label: 'PH2.0-3P Output' });
+
+/* ---- 6.3 calibration trimmer ---- */
+function buildPot() {
+  const g = new THREE.Group();
+
+  const body = shadowy(new THREE.Mesh(rbox(4.6, 2.6, 4.6, 0.22, 2), M.bluePot()));
+  body.position.y = 1.3 + P.y;
+  g.add(body);
+
+  const screw = new THREE.Mesh(new THREE.CylinderGeometry(1.95, 1.95, 1.1, 24), M.whitePlastic());
+  screw.position.y = 3.0 + P.y;
+  g.add(screw);
+
+  /* cross slot */
+  const slot = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 0.42), new THREE.MeshStandardMaterial({ color: 0x2a3038, roughness: 0.9 }));
+  slot.position.y = 3.56 + P.y;
+  g.add(slot);
+  const slot2 = slot.clone();
+  slot2.rotation.y = Math.PI / 2;
+  g.add(slot2);
+
+  return g;
+}
+addPart(buildPot(), [-10.4, 0, 7.4], [0, 10, 0], { label: 'Calibration Pot' });
+
+/* ---- 6.4 buffer op-amp (SOT-23-5) ---- */
+function buildOpAmp() {
+  const g = new THREE.Group();
+
+  const body = shadowy(new THREE.Mesh(rbox(3.2, 1.3, 1.8, 0.12, 2), M.chip()));
+  body.position.y = 0.65 + P.y;
+  g.add(body);
+
+  const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.35, 0.4, 0.9), M.silver(), 5);
+  const mtx = new THREE.Matrix4();
+  [-1.3, -0.65, 0, 0.65, 1.3].forEach((x, i) => {
+    mtx.makeTranslation(x, 0.25 + P.y, i < 3 ? 1.25 : -1.25);
+    legs.setMatrixAt(i, mtx);
+  });
+  legs.instanceMatrix.needsUpdate = true;
+  g.add(legs);
+
+  return g;
+}
+addPart(buildOpAmp(), [3.4, 0, 1.2], [0, 8, 0], { label: 'Buffer IC' });
+
+/* ---- 6.5 power LED ---- */
+function buildLED() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 2.4, 20), M.ledRed());
+  body.position.y = 1.2 + P.y;
+  body.castShadow = true;
+  g.add(body);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1.5, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.ledRed());
+  dome.position.y = 2.4 + P.y;
+  g.add(dome);
+  return g;
+}
+addPart(buildLED(), [-13.4, 0, -0.6], [0, 7, 0], { label: 'Power LED' });
+
+/* ---- 6.6 electrolytic capacitors ---- */
+function buildCap(radius, height) {
+  const g = new THREE.Group();
+
+  const can = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 30), M.silver()));
+  can.position.y = height / 2 + P.y;
+  g.add(can);
+
+  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(radius + 0.02, radius + 0.02, height * 0.42, 30, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x2c4b74, roughness: 0.58, metalness: 0.12, side: THREE.DoubleSide }));
+  sleeve.position.y = height * 0.30 + P.y;
+  g.add(sleeve);
+
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(radius - 0.15, radius - 0.15, 0.16, 30), new THREE.MeshStandardMaterial({ color: 0x11151b, roughness: 0.55, metalness: 0.4 }));
+  top.position.y = height + P.y;
+  g.add(top);
+
+  /* vent cross */
+  const ventA = new THREE.Mesh(new THREE.BoxGeometry(radius * 1.3, 0.06, 0.28), new THREE.MeshStandardMaterial({ color: 0x05070a, roughness: 0.9 }));
+  ventA.position.y = height + 0.1 + P.y;
+  g.add(ventA);
+  const ventB = ventA.clone();
+  ventB.rotation.y = Math.PI / 2;
+  g.add(ventB);
+
+  return g;
+}
+addPart(buildCap(2.8, 6.4), [8.6, 0, -7.0], [0, 9, 0], { label: 'Electrolytic Cap' });
+addPart(buildCap(2.3, 5.2), [-13.6, 0, -12.2], [0, 8, 0], { label: '' });
+
+/* ---- 6.7 SMD passives ---- */
+function buildSMD() {
+  const g = new THREE.Group();
+
+  let seed = 771309;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+
+  const spots = [];
+  let guard = 0;
+  while (spots.length < 26 && guard++ < 600) {
+    const x = -15 + rnd() * 30;
+    const z = -14 + rnd() * 30;
+    if (x > -4.5 && x < 4.5 && z > -22 && z < -11) continue;   /* BNC */
+    if (x > -6 && x < 6 && z > 14 && z < 23) continue;         /* PH2.0 */
+    if (x > -13 && x < -7.6 && z > 4.4 && z < 10.4) continue;  /* trimmer */
+    if (x > 1.4 && x < 5.4 && z > -0.2 && z < 2.6) continue;   /* op-amp */
+    if (x > 5.2 && x < 12 && z > -10.4 && z < -3.6) continue;  /* cap C2 */
+    if (x > -16.4 && x < -10.8 && z > -15 && z < -9.4) continue;
+    if (x > -12.5 && x < 3.5 && z > -7.2 && z < -0.8) continue; /* title */
+    spots.push([x, z]);
+  }
+
+  const geo = new THREE.BoxGeometry(1.6, 0.6, 0.9);
+  const inst = new THREE.InstancedMesh(geo, M.chip(), spots.length);
+  const mtx = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const s = new THREE.Vector3(1, 1, 1);
+  spots.forEach(([x, z], i) => {
+    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() > 0.5 ? 0 : Math.PI / 2);
+    mtx.compose(new THREE.Vector3(x, 0.30 + P.y, z), q, s);
+    inst.setMatrixAt(i, mtx);
+  });
+  inst.instanceMatrix.needsUpdate = true;
+  inst.castShadow = true;
+  g.add(inst);
+
+  const capInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.66, 1.1), M.ceramic(), 8);
+  for (let i = 0; i < 8; i++) {
+    const [x, z] = spots[(i * 3 + 2) % spots.length] || [0, 0];
+    mtx.makeTranslation(x + 1.7, 0.33 + P.y, z);
+    capInst.setMatrixAt(i, mtx);
+  }
+  capInst.instanceMatrix.needsUpdate = true;
+  g.add(capInst);
+
+  return g;
+}
+addPart(buildSMD(), [0, 0, 0], [0, 5.5, 0], { label: 'SMD Passives', internal: true });
+
+}
+
+/* ---- C. pH composite electrode ---- */
+function makePHE(opt = {}) {
+  const WITH_CABLE = opt.cable !== false;
+  const WITH_PROTECTOR = opt.protector !== false;
+/* ============================ 3. materials ============================ */
+const GLASS = () => new THREE.MeshPhysicalMaterial({
+  color: 0x5c839a, metalness: 0, roughness: 0.05,
+  transparent: true, opacity: 0.10, side: THREE.DoubleSide,
+  depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02,
+  envMapIntensity: 1.5
+});
+
+/* true refractive glass for the outer casing — the shell is open-ended, so
+   the front wall is all we need to see through */
+const CASING = () => new THREE.MeshPhysicalMaterial({
+  color: 0x93bdd8, metalness: 0, roughness: 0.035, side: THREE.DoubleSide,
+  transparent: true, opacity: 0.095, depthWrite: false,
+  clearcoat: 1, clearcoatRoughness: 0.015, envMapIntensity: 2.1
+});
+
+const M = {
+  glass: GLASS,
+  bulb: () => new THREE.MeshPhysicalMaterial({
+    color: 0xc2efdd, metalness: 0, roughness: 0.05,
+    transparent: true, opacity: 0.26, side: THREE.DoubleSide,
+    depthWrite: false, clearcoat: 1, clearcoatRoughness: 0.02,
+    envMapIntensity: 1.0
+  }),
+  liquidOuter: () => new THREE.MeshPhysicalMaterial({
+    color: 0xd8c78e, metalness: 0, roughness: 0.2,
+    transparent: true, opacity: 0.2, side: THREE.DoubleSide,
+    depthWrite: false, envMapIntensity: 0.45
+  }),
+  liquidInner: () => new THREE.MeshPhysicalMaterial({
+    color: 0x9ccdf5, metalness: 0, roughness: 0.18,
+    transparent: true, opacity: 0.26, side: THREE.DoubleSide,
+    depthWrite: false, envMapIntensity: 0.45
+  }),
+  silver: () => new THREE.MeshStandardMaterial({ color: 0xc9d3dd, metalness: 0.95, roughness: 0.18, envMapIntensity: 1.35 }),
+  agcl: () => new THREE.MeshStandardMaterial({ color: 0xb9bec6, metalness: 0.9, roughness: 0.3, envMapIntensity: 1.2 }),
+  blackPlastic: () => new THREE.MeshPhysicalMaterial({
+    color: 0x14171c, roughness: 0.58, metalness: 0.05,
+    clearcoat: 0.3, clearcoatRoughness: 0.42, envMapIntensity: 0.85
+  }),
+  graphite: () => new THREE.MeshPhysicalMaterial({
+    color: 0x23272e, roughness: 0.46, metalness: 0.18,
+    clearcoat: 0.4, clearcoatRoughness: 0.35, envMapIntensity: 0.95
+  }),
+  ceramic: () => new THREE.MeshStandardMaterial({ color: 0xc4b9a6, roughness: 0.88, metalness: 0.02 }),
+  brass: () => new THREE.MeshStandardMaterial({ color: 0xc9a85f, metalness: 1.0, roughness: 0.32, envMapIntensity: 1.3 })
+};
+
+/* ============================ 5. assembly ============================ */
+const R = 6;            /* outer radius, mm  */
+
+/* ---- 5.1 electrode cap + cable ---- */
+function buildCap() {
+  const g = new THREE.Group();
+
+  const cap = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(R + 1.3, R + 1.1, 13, 44), M.graphite()));
+  cap.position.y = 0;
+  g.add(cap);
+
+  /* knurling */
+  const ribs = new THREE.InstancedMesh(new THREE.BoxGeometry(1.0, 10.5, 1.6), M.graphite(), 16);
+  const mtx = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const s = new THREE.Vector3(1, 1, 1);
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -a);
+    mtx.compose(new THREE.Vector3(Math.cos(a) * (R + 1.25), 0, Math.sin(a) * (R + 1.25)), q, s);
+    ribs.setMatrixAt(i, mtx);
+  }
+  ribs.instanceMatrix.needsUpdate = true;
+  g.add(ribs);
+
+  /* strain relief + cable */
+  const boot = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 4.2, 7, 26), M.blackPlastic());
+  boot.position.y = 9.5;
+  g.add(boot);
+
+  if (WITH_CABLE) {
+    const curve = new THREE.CatmullRomCurve3([
+      V(0, 12, 0), V(1.2, 20, 1.0), V(5, 29, 3.0), V(12, 35, 6), V(18, 37, 9)
+    ]);
+    const cable = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 1.7, 12, false), M.blackPlastic());
+    cable.castShadow = true;
+    g.add(cable);
+
+    /* connector shell at the end of the cable */
+    const plug = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.2, 9, 20), M.silver());
+    plug.position.set(20.2, 36.8, 10.2);
+    plug.rotation.z = Math.PI / 2.1;
+    plug.rotation.y = -0.5;
+    g.add(plug);
+  }
+
+  return g;
+}
+addPart(buildCap(), [0, 51, 0], [0, 16, 0], { label: 'Cable & Connector' });
+
+/* ---- 5.2 outer casing ---- */
+function buildCasing() {
+  const g = new THREE.Group();
+
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 92, 64, 1, true), CASING());
+  shell.renderOrder = 4;
+  g.add(shell);
+
+  /* polished rims define the glass edge */
+  const rimMat = new THREE.MeshPhysicalMaterial({ color: 0xbfe0f5, metalness: 0, roughness: 0.1, transparent: true, opacity: 0.4, clearcoat: 1, envMapIntensity: 1.9 });
+  [46, -46].forEach(y => {
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(R - 0.05, 0.13, 8, 64), rimMat);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = y;
+    rim.renderOrder = 5;
+    g.add(rim);
+  });
+
+  return g;
+}
+addPart(buildCasing(), [0, 0, 0], [28, 8, 0], { label: 'Outer Casing' });
+
+/* ---- 5.3 outer reference solution ---- */
+function buildOuterLiquid() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.7, R - 0.7, 70, 48, 1, true), M.liquidOuter());
+  body.renderOrder = 2;
+  g.add(body);
+
+  /* meniscus */
+  const men = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.7, R - 0.7, 0.5, 48), M.liquidOuter());
+  men.position.y = 35;
+  men.renderOrder = 2;
+  g.add(men);
+
+  return g;
+}
+addPart(buildOuterLiquid(), [0, -4, 0], [54, 2, 0], { label: 'Outer Reference Solution', internal: true, minT: 0.18 });
+
+/* ---- 5.4 internal assembly (glass tube + Ag/AgCl + inner solution + bulb) ---- */
+function buildInternal() {
+  const g = new THREE.Group();
+
+  /* inner glass support tube */
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(2.45, 2.45, 74, 40, 1, true), M.glass());
+  tube.position.y = 6;
+  tube.renderOrder = 3;
+  g.add(tube);
+
+  /* inner filling solution */
+  const sol = new THREE.Mesh(new THREE.CylinderGeometry(1.95, 1.95, 62, 32, 1, true), M.liquidInner());
+  sol.position.y = 2;
+  sol.renderOrder = 2;
+  g.add(sol);
+
+  /* Ag/AgCl element */
+  const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 66, 14), M.agcl());
+  wire.position.y = 2;
+  g.add(wire);
+
+  const coil = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.3, 8, 22), M.agcl());
+  coil.rotation.x = Math.PI / 2;
+  coil.position.y = -31;
+  g.add(coil);
+
+  /* silver contact at the top */
+  const contact = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 4, 18), M.silver());
+  contact.position.y = 37;
+  g.add(contact);
+
+  /* pH sensitive glass bulb */
+  const bulb = new THREE.Mesh(
+    new THREE.SphereGeometry(R, 44, 26, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+    M.bulb()
+  );
+  bulb.position.y = -32;
+  bulb.renderOrder = 3;
+  bulb.castShadow = false;
+  g.add(bulb);
+
+  return g;
+}
+addPart(buildInternal(), [0, -16, 0], [-30, -8, 0], { label: 'Internal Assembly', internal: true, minT: 0.3 });
+
+/* ---- 5.5 Ag/AgCl callout ring (separate, so it can be labelled) ---- */
+/* the wire lives inside the internal group; label it via a dedicated marker */
+(function labelAgCl() {
+  const internal = parts[parts.length - 1];
+  const box = new THREE.Box3().setFromObject(internal.obj);
+  const el = document.createElement('div');
+  el.className = 'lbl';
+  el.textContent = 'Ag/AgCl Wire';
+  el.style.opacity = '0';
+  const label = new CSS2DObject(el);
+  label.position.set(0, (box.min.y + box.max.y) * 0.5 - internal.obj.position.y + 6, R + 3);
+  internal.obj.add(label);
+  parts.push({
+    obj: new THREE.Group(),
+    from: new THREE.Vector3(),
+    to: new THREE.Vector3(),
+    internal: true, minT: 0.42, label: 'Ag/AgCl Wire', el,
+    mats: [], ghost: true
+  });
+})();
+
+/* ---- 5.6 liquid junction ---- */
+function buildJunction() {
+  const g = new THREE.Group();
+  const plug = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 3.4, 20), M.ceramic());
+  plug.rotation.z = Math.PI / 2;
+  g.add(plug);
+
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 1.0, 24), M.graphite());
+  collar.rotation.z = Math.PI / 2;
+  collar.position.x = 1.4;
+  g.add(collar);
+
+  return g;
+}
+addPart(buildJunction(), [R - 0.4, -34, 0], [10, -20, -14], { label: 'Liquid Junction' });
+
+/* ---- 5.7 protective cap ---- */
+function buildProtector() {
+  const g = new THREE.Group();
+
+  const cup = new THREE.Mesh(
+    new THREE.CylinderGeometry(R + 0.8, R + 0.8, 20, 44, 1, false),
+    new THREE.MeshPhysicalMaterial({
+      color: 0xbfe6ff, metalness: 0, roughness: 0.22,
+      transparent: true, opacity: 0.14, side: THREE.DoubleSide,
+      depthWrite: false, clearcoat: 1, envMapIntensity: 1.2
+    })
+  );
+  cup.renderOrder = 5;
+  g.add(cup);
+
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(R + 0.85, 0.22, 8, 44), M.silver());
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 9.9;
+  g.add(ring);
+
+  return g;
+}
+if (WITH_PROTECTOR) addPart(buildProtector(), [0, -56, 0], [0, -34, 0], { label: 'Protective Cap' });
+
+}
+
+/* ============================ 7. labels renderer ============================ */
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(innerWidth, innerHeight);
+const labelDom = labelRenderer.domElement;
+labelDom.style.position = 'absolute';
+labelDom.style.top = '0';
+labelDom.style.left = '0';
+labelDom.style.pointerEvents = 'none';
+document.getElementById('labels').appendChild(labelDom);
+
+/* ============================ 8. post processing ============================ */
+const composer = new EffectComposer(renderer);
+composer.setPixelRatio(DPR);
+composer.setSize(innerWidth, innerHeight);
+composer.addPass(new RenderPass(scene, camera));
+
+/* shallow depth of field — focus rides the orbit target, so it stays on the part */
+const bokehPass = new BokehPass(scene, camera, { focus: 100, aperture: 0.00016, maxblur: 0.008 });
+bokehPass.enabled = false;
+composer.addPass(bokehPass);
+
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.24, 0.42, 0.82);
+composer.addPass(bloomPass);
+if (isMobile) bloomPass.enabled = false;
+
+composer.addPass(new SMAAPass(innerWidth * DPR, innerHeight * DPR));
+composer.addPass(new OutputPass());
+
+/* subtle filmic grade: contrast + split tone + vignette + dither (display space) */
+const GradeShader = {
+  uniforms: { tDiffuse: { value: null }, uRes: { value: new THREE.Vector2(innerWidth, innerHeight) } },
+  vertexShader: /* glsl */`
+    varying vec2 vUv;
+    void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+  `,
+  fragmentShader: /* glsl */`
+    uniform sampler2D tDiffuse;
+    uniform vec2 uRes;
+    varying vec2 vUv;
+    void main() {
+      vec4 src = texture2D(tDiffuse, vUv);
+      vec3 col = src.rgb;
+      col = (col - 0.5) * 1.055 + 0.5;                        /* gentle contrast */
+      float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col += vec3(-0.014, 0.002, 0.022) * (1.0 - smoothstep(0.0, 0.5, l));  /* cool shadows */
+      col += vec3( 0.020, 0.010, -0.014) * smoothstep(0.42, 1.0, l);        /* warm highs  */
+      vec2 p = (vUv - 0.5) * vec2(1.0, 0.92);
+      float d = clamp(length(p) * 2.0, 0.0, 1.6);
+      col *= mix(0.84, 1.0, smoothstep(1.18, 0.30, d));       /* vignette */
+      float n = fract(sin(dot(vUv * uRes, vec2(12.9898, 78.233))) * 43758.5453);
+      col += (n - 0.5) * 0.007;                               /* dither, kills banding */
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), src.a);
+    }
+  `
+};
+const gradePass = new ShaderPass(GradeShader);
+composer.addPass(gradePass);
+
+/* ============================ 8b. render quality ============================ */
+const _glctx = renderer.getContext();
+const _dbgExt = _glctx.getExtension('WEBGL_debug_renderer_info');
+const GPU_NAME = _dbgExt ? String(_glctx.getParameter(_dbgExt.UNMASKED_RENDERER_WEBGL)) : '';
+const SOFT_GPU = /swiftshader|llvmpipe|softwarerasterizer|basic render/i.test(GPU_NAME);
+window.__DIAG.gpu = GPU_NAME || 'unknown';
+const HI_DPR = Math.min(devicePixelRatio || 1, isMobile ? 1.6 : (SOFT_GPU ? 1.25 : 2.6));
+const LO_DPR = Math.min(devicePixelRatio || 1, isMobile ? 1.35 : 2);
+let hiQ = !isMobile && localStorage.getItem('exq') !== '0';
+
+const qBtn = document.getElementById('quality');
+
+function setQuality(on) {
+  hiQ = on;
+
+  const dpr = on ? HI_DPR : LO_DPR;
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setPixelRatio(dpr);
+  composer.setSize(innerWidth, innerHeight);
+
+  /* shadow resolution can only change by rebuilding the map */
+  const sRes = on ? (isMobile || SOFT_GPU ? 2048 : 3072) : (isMobile ? 1024 : 2048);
+  key.shadow.mapSize.set(sRes, sRes);
+  key.shadow.radius = on ? 8 : 6;
+  if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; }
+
+  bokehPass.enabled = false;   /* DoF blurs every off-focus part — turned off on purpose */
+  bokehPass.setSize(innerWidth, innerHeight);
+  bloomPass.enabled = on || !isMobile;
+  bloomPass.strength = on ? 0.26 : 0.24;
+  bloomPass.threshold = on ? 0.90 : 0.86;
+
+  qBtn.classList.toggle('on', on);
+  qBtn.textContent = on ? '高级渲染 开' : '高级渲染 关';
+  localStorage.setItem('exq', on ? '1' : '0');
+}
+
+qBtn.addEventListener('click', () => setQuality(!hiQ));
+
+/* ============================ 9. interaction ============================ */
+const pointer = new THREE.Vector2(-10, -10);
+const raycaster = new THREE.Raycaster();
+let hovered = null;
+
+addEventListener('pointermove', e => {
+  pointer.x = (e.clientX / innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / innerHeight) * 2 + 1;
+});
+addEventListener('pointerleave', () => pointer.set(-10, -10));
+
+function setHover(part) {
+  if (part === hovered) return;
+  if (hovered) {
+    hovered.el?.classList.remove('hot');
+    hovered.mats.forEach(({ m, base, lit }) => { if (!lit) m.emissive.copy(base); });
+  }
+  hovered = part;
+  if (hovered) {
+    hovered.el?.classList.add('hot');
+    hovered.mats.forEach(({ m, lit }) => { if (!lit) { m.emissive.setHex(0x2a4a78); m.emissiveIntensity = 0.30; } });
+  }
+  document.body.style.cursor = hovered ? 'pointer' : '';
+}
+
+let targetT = 0;
+let currentT = 0;
+let mode = 'single';
+
+const slider = document.getElementById('explode');
+const pct = document.getElementById('pct');
+const wrap = document.getElementById('sliderWrap');
+const seg = document.getElementById('seg');
+
+slider.addEventListener('input', () => {
+  if (mode === 'single') return;
+  targetT = Number(slider.value) / 100;
+});
+
+function applyMode(next) {
+  mode = next;
+  [...seg.querySelectorAll('button')].forEach(b => b.classList.toggle('on', b.dataset.mode === next));
+  if (next === 'single') {
+    targetT = 0;
+    slider.disabled = true;
+    slider.value = '0';
+    wrap.classList.add('disabled');
+  } else {
+    slider.disabled = false;
+    wrap.classList.remove('disabled');
+    targetT = Number(slider.value) / 100;
+  }
+}
+seg.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b && b.dataset.mode !== mode) applyMode(b.dataset.mode);
+});
+applyMode('single');
+
+document.getElementById('reset').addEventListener('click', () => {
+  const cfg = MODELS[modelIndex];
+  closeActive = false;
+  closeBtn.classList.remove('on');
+  closeBtn.textContent = '接线特写';
+  calloutEl.classList.remove('on');
+  flyTo(cfg.cam, cfg.target, 0.8);
+});
+
+const spinBtn = document.getElementById('spin');
+spinBtn.addEventListener('click', () => {
+  controls.autoRotate = !controls.autoRotate;
+  spinBtn.classList.toggle('on', controls.autoRotate);
+});
+
+/* ============================ 10. loop ============================ */
+const clock = new THREE.Clock();
+let paused = false;
+document.addEventListener('visibilitychange', () => { paused = document.hidden; });
+
+function frame() {
+  requestAnimationFrame(frame);
+  if (paused) return;
+
+  const dt = Math.min(clock.getDelta(), 0.05);
+  currentT += (targetT - currentT) * Math.min(1, dt * 9);
+  if (Math.abs(targetT - currentT) < 0.0005) currentT = targetT;
+
+  updateExplode(currentT);
+  pct.textContent = Math.round(currentT * 100) + '%';
+
+  /* hover */
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickables, false)[0];
+  setHover(hit ? hit.object.userData.part : null);
+
+  /* labels: hidden while assembled (unless hovered), internal ones fade in later */
+  for (const p of parts) {
+    if (!p.el) continue;
+    const revealed = currentT > Math.max(0.06, p.minT);
+    const isHot = hovered === p;
+    const show = revealed || isHot;
+    p.el.style.opacity = show ? '1' : '0';
+    p.el.style.visibility = show ? 'visible' : 'hidden';
+  }
+
+  if (fly.k < 1) {
+    fly.k = Math.min(1, fly.k + dt / fly.dur);
+    const e = fly.k * fly.k * (3 - 2 * fly.k);
+    camera.position.lerpVectors(fly.a, fly.b, e);
+    controls.target.lerpVectors(fly.c, fly.d, e);
+    if (fly.k >= 1) controls.enabled = true;
+  }
+
+  tickDemo(dt);
+
+  if (bokehPass.enabled) {
+    bokehPass.uniforms.focus.value = camera.position.distanceTo(controls.target);
+    bokehPass.uniforms.aperture.value = 0.00016;
+  }
+
+  controls.update();
+  composer.render();
+  labelRenderer.render(scene, camera);
+
+  if (!window.__DIAG.ready) {
+    window.__DIAG.ready = true;
+    window.__DIAG.parts = parts.length;
+    document.getElementById('boot').classList.add('gone');
+    setTimeout(() => document.getElementById('boot').remove(), 900);
+  }
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(DPR);
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setPixelRatio(DPR);
+  composer.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+  bokehPass.setSize(innerWidth, innerHeight);
+  gradePass.uniforms.uRes.value.set(innerWidth, innerHeight);
+});
+
+/* debug/verification hook (harmless in production) */
+window.__APP = {
+  scene, camera, controls, parts,
+  get t() { return currentT; },
+  get mode() { return mode; },
+  setCamera(p, target) { camera.position.set(p[0], p[1], p[2]); if (target) controls.target.set(target[0], target[1], target[2]); controls.update(); }
+};
+
+
+/* ---- D. assembled pH sensor: pH meter V1.1 + coax + electrode ---- */
+function makeSENSOR() {
+  const gBoard = new THREE.Group();
+  const gEl = new THREE.Group();
+
+  MOUNT = gBoard;
+  makePHMETER();
+
+  MOUNT = gEl;
+  makePHE({ cable: false, protector: false });
+
+  gBoard.position.set(0, 0, 0);
+  gEl.position.set(-52, 60.8, -6);
+
+  MOUNT = root;
+  root.add(gBoard, gEl);
+
+  /* the BNC on this board is a right-angle jack: its face points -X */
+  const FACE_X = -27.4, FACE_Y = 8.8, FACE_Z = 0;
+
+  const link = new THREE.Group();
+  const matBlack = new THREE.MeshPhysicalMaterial({
+    color: 0x15181d, roughness: 0.62, metalness: 0.04,
+    clearcoat: 0.2, clearcoatRoughness: 0.5, envMapIntensity: 0.8
+  });
+  const matSilver = new THREE.MeshStandardMaterial({
+    color: 0xc9d3dd, metalness: 0.95, roughness: 0.18, envMapIntensity: 1.3
+  });
+  const matDark = new THREE.MeshStandardMaterial({
+    color: 0x6d747d, metalness: 0.9, roughness: 0.42, envMapIntensity: 1.0
+  });
+  const matGold = new THREE.MeshStandardMaterial({
+    color: 0xd8b46b, metalness: 1.0, roughness: 0.27, envMapIntensity: 1.25
+  });
+
+  const curve = new THREE.CatmullRomCurve3([
+    V(-52.0, 126.0, -6.0), V(-53.6, 122.4, -1.5), V(-50.5, 112.0, 5.0),
+    V(-43.0, 90.0, 7.5), V(-37.0, 54.0, 3.0), V(-36.4, 23.0, 0.6),
+    V(-35.0, 11.2, 0.0)
+  ]);
+  const cable = new THREE.Mesh(new THREE.TubeGeometry(curve, 220, 1.35, 14, false), matBlack);
+  cable.castShadow = true;
+  link.add(cable);
+
+  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.6, 6.4, 24), matBlack);
+  sleeve.position.set(-52, 127.4, -6);
+  link.add(sleeve);
+
+  /* BNC plug entering along -X */
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(4.55, 4.3, 8.6, 40), matSilver);
+  shell.rotation.z = Math.PI / 2;
+  shell.position.set(-31.4, FACE_Y, FACE_Z);
+  shell.castShadow = true;
+  link.add(shell);
+
+  const knurl = new THREE.Mesh(new THREE.CylinderGeometry(5.05, 5.05, 3.2, 56), matDark);
+  knurl.rotation.z = Math.PI / 2;
+  knurl.position.set(-30.2, FACE_Y, FACE_Z);
+  link.add(knurl);
+
+  const boot = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 3.5, 6.0, 26), matBlack);
+  boot.rotation.z = Math.PI / 2;
+  boot.position.set(-36.4, FACE_Y, FACE_Z);
+  link.add(boot);
+
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 6, 12), matGold);
+  pin.rotation.z = Math.PI / 2;
+  pin.position.set(-26.8, FACE_Y, FACE_Z);
+  link.add(pin);
+
+  addPart(link, [0, 0, 0], [0, 0, 0], { label: 'BNC Coax Link', internal: true });
+}
+
+/* =====================================================================
+   4. reference boards — rebuilt from the supplied photos / schematic
+   ===================================================================== */
+
+/* ------------------------------ A. Arduino UNO R4 WiFi --------------- */
+function makeUNOR4() {
+  const BW = 68.85, BD = 53.34, BH = 1.6, TOP = BH / 2;
+  const S = shadowy;
+
+  const M = {
+    mask: () => new THREE.MeshPhysicalMaterial({ color: 0x12406e, roughness: 0.40, metalness: 0.05, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 1.05 }),
+    gold: () => new THREE.MeshStandardMaterial({ color: 0xd9b672, metalness: 1, roughness: 0.26, envMapIntensity: 1.3 }),
+    silver: () => new THREE.MeshStandardMaterial({ color: 0xccd5de, metalness: 0.95, roughness: 0.2, envMapIntensity: 1.35 }),
+    can: () => new THREE.MeshStandardMaterial({ color: 0xb9b2a2, metalness: 0.82, roughness: 0.45, envMapIntensity: 1.05 }),
+    black: () => new THREE.MeshPhysicalMaterial({ color: 0x15181c, roughness: 0.62, metalness: 0.04, clearcoat: 0.2, clearcoatRoughness: 0.5 }),
+    chip: () => new THREE.MeshPhysicalMaterial({ color: 0x0c0e11, roughness: 0.6, metalness: 0.03, clearcoat: 0.3, clearcoatRoughness: 0.4 }),
+    white: () => new THREE.MeshPhysicalMaterial({ color: 0xc2cad4, roughness: 0.6, metalness: 0.02, clearcoat: 0.2, envMapIntensity: 0.55 }),
+    matrix: () => new THREE.MeshPhysicalMaterial({ color: 0x8d97a4, roughness: 0.62, metalness: 0.02, clearcoat: 0.2, clearcoatRoughness: 0.45, envMapIntensity: 0.2 }),
+    socket: () => new THREE.MeshPhysicalMaterial({ color: 0x33383f, roughness: 0.55, metalness: 0.05, clearcoat: 0.45, clearcoatRoughness: 0.35, envMapIntensity: 0.8 }),
+    ledCell: () => new THREE.MeshPhysicalMaterial({ color: 0xd9d3c6, roughness: 0.42, metalness: 0.05, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.7 }),
+    led: (c, i) => new THREE.MeshPhysicalMaterial({ color: 0x1a1d22, roughness: 0.3, metalness: 0, clearcoat: 1, emissive: c, emissiveIntensity: i })
+  };
+
+  /* --- PCB --- */
+  const pcb = S(new THREE.Mesh(rbox(BW, BH, BD, 1.0, 3), M.mask()));
+  MOUNT.add(pcb);
+
+  /* --- silkscreen --- */
+  const SXm = BW, SZm = BD;
+  const silkTex = silkTexture(1377, 1067, (g, W, H) => {
+    const SX = W / SXm, SZ = H / SZm;
+    const px = x => (x + SXm / 2) * SX;
+    const pz = z => (z + SZm / 2) * SZ;
+    g.fillStyle = 'rgba(226,238,250,0.94)';
+    const T = (txt, x, z, mm, align) => {
+      g.font = `600 ${mm * SX}px Inter, system-ui, sans-serif`;
+      g.textAlign = align || 'center';
+      g.textBaseline = 'middle';
+      g.fillText(txt, px(x), pz(z));
+    };
+    /* digital header row (top) */
+    T('DIGITAL (PWM~)', -7, -20.0, 2.4);
+    for (let i = 0; i < 14; i++) T(String(i), -29.7 + i * 2.54, -17.6, 1.8);
+    /* analog + power row (bottom) */
+    T('POWER', -21.2, 18.4, 2.1);
+    const pw = ['3V3', '5V', 'GND', 'GND', 'VIN'];
+    pw.forEach((s, i) => T(s, -29.7 + i * 2.54, 20.9, 1.45));
+    T('ANALOG IN', -1.6, 18.4, 2.1);
+    for (let i = 0; i < 6; i++) T('A' + i, -7.95 + i * 2.54, 20.9, 1.5);
+    /* arrows */
+    g.strokeStyle = 'rgba(226,238,250,0.8)';
+    g.lineWidth = 0.5 * SX;
+    g.beginPath(); g.moveTo(px(-22), pz(17.4)); g.lineTo(px(-27.3), pz(17.4)); g.stroke();
+    /* logo block */
+    g.strokeStyle = 'rgba(226,238,250,0.95)';
+    g.lineWidth = 0.62 * SX;
+    g.save();
+    g.translate(3.0 * SX, -3.4 * SZ);
+    const cx = px(-2.2), cz = pz(-2.2);
+    g.beginPath(); g.arc(cx - 2.0 * SX, cz, 2.3 * SX, 0, Math.PI * 2); g.stroke();
+    g.beginPath(); g.arc(cx + 2.0 * SX, cz, 2.3 * SX, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = 'rgba(226,238,250,0.95)';
+    T('ARDUINO', -2.2, 0.9, 2.8);
+    g.strokeStyle = 'rgba(226,238,250,0.55)';
+    g.lineWidth = 0.35 * SX;
+    g.strokeRect(px(-8.4), pz(2.3), 12.4 * SX, 2.9 * SZ);
+    T('UNO', -6.6, 3.75, 2.2, 'left');
+    T('R4', -1.9, 3.75, 2.2, 'left');
+    g.strokeRect(px(-8.4), pz(5.5), 12.4 * SX, 2.9 * SZ);
+    T('WiFi', -2.2, 6.95, 2.0);
+    g.restore();
+    /* daughter labels */
+    T('RESET', -22, -16.6, 1.9);
+    T('SCL', 30.6, -8.0, 1.5); T('SDA', 30.6, -6.0, 1.5);
+    T('ICSP', 22.2, 11.0, 1.9);
+    T('MADE IN ITALY', 27, 15.5, 1.4);
+    /* matrix outline */
+    g.strokeStyle = 'rgba(214,228,244,0.5)';
+    g.lineWidth = 0.34 * SX;
+    g.strokeRect(px(-10.9), pz(6.6), 23.0 * SX, 16.2 * SZ);
+    /* IC reference marks */
+    T('U1', -14.2, -2.0, 1.5, 'left');
+    T('U2', 6.6, -13.2, 1.6);
+  }, 'uno');
+  const silk = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD), new THREE.MeshStandardMaterial({
+    map: silkTex, transparent: true, roughness: 0.62, metalness: 0, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
+  }));
+  silk.rotation.x = -Math.PI / 2;
+  silk.position.y = TOP + 0.02;
+  MOUNT.add(silk);
+
+  /* --- mounting holes --- */
+  const holePos = [[-31.6, -23.4], [31.6, -23.4], [-31.6, 23.4], [31.6, 23.4]];
+  for (const [hx, hz] of holePos) {
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.55, 0.35, 24), M.gold());
+    ring.position.set(hx, TOP + 0.1, hz);
+    MOUNT.add(ring);
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, BH + 0.4, 24), M.chip());
+    hole.position.set(hx, 0, hz);
+    MOUNT.add(hole);
+  }
+
+  /* --- RA4M1 (LQFP-64) --- */
+  function buildRA4M1() {
+    const g = new THREE.Group();
+    const body = S(new THREE.Mesh(rbox(10, 1.4, 10, 0.22, 1), M.chip()));
+    body.position.y = 0.7;
+    g.add(body);
+    const pinGeo = new THREE.BoxGeometry(0.34, 0.34, 1.2);
+    const pins = new THREE.InstancedMesh(pinGeo, M.silver(), 64);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+    let n = 0;
+    for (let side = 0; side < 4; side++) {
+      for (let i = 0; i < 16; i++) {
+        const o = -5.9 + i * (11.8 / 15);
+        const rot = side * Math.PI / 2;
+        q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rot);
+        const base = new THREE.Vector3(o, 0.3, 5.5).applyQuaternion(q);
+        m4.compose(base, q, new THREE.Vector3(1, 1, 1));
+        pins.setMatrixAt(n++, m4);
+      }
+    }
+    pins.instanceMatrix.needsUpdate = true;
+    g.add(pins);
+    const mark = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.12, 16), M.silver());
+    mark.position.set(-4.0, 1.45, -4.0);
+    g.add(mark);
+    return g;
+  }
+  addPart(buildRA4M1(), [-8.6, TOP, -7.2], [0, 24, 0], { label: 'RA4M1 · Cortex-M4' });
+
+  /* --- ESP32-S3-MINI-1 --- */
+  function buildESP32() {
+    const g = new THREE.Group();
+    const sub = S(new THREE.Mesh(rbox(15.4, 1.0, 25.4, 0.3, 2), M.black()));
+    sub.position.y = 0.5;
+    g.add(sub);
+    const can = S(new THREE.Mesh(rbox(13.4, 3.0, 23.4, 0.45, 1), M.can()));
+    can.position.y = 2.5;
+    g.add(can);
+    const notch = new THREE.Mesh(rbox(2.6, 3.2, 2.6, 0.2, 1), M.can());
+    notch.position.set(0, 2.5, -12.4);
+    g.add(notch);
+    const padGeo = new THREE.BoxGeometry(1.2, 0.4, 0.9);
+    const pads = new THREE.InstancedMesh(padGeo, M.gold(), 40);
+    const mm = new THREE.Matrix4();
+    let k = 0;
+    for (let i = 0; i < 20; i++) {
+      const z = -11.4 + i * 1.2;
+      mm.setPosition(-7.6, 0.25, z); pads.setMatrixAt(k++, mm);
+      mm.setPosition(7.6, 0.25, z); pads.setMatrixAt(k++, mm);
+    }
+    pads.instanceMatrix.needsUpdate = true;
+    g.add(pads);
+    return g;
+  }
+  addPart(buildESP32(), [17.0, TOP, -6.5], [0, 32, 0], { label: 'ESP32-S3 · WiFi/BLE' });
+
+  /* --- 12×8 LED matrix --- */
+  function buildMatrix() {
+    const g = new THREE.Group();
+    /* 96 bare LEDs in a 12 x 8 grid, sitting directly on the solder mask */
+    const cell = new THREE.BoxGeometry(1.24, 0.42, 1.0);
+    const body = new THREE.InstancedMesh(cell, M.ledCell(), 96);
+    const pad = new THREE.BoxGeometry(0.44, 0.18, 1.02);
+    const pads = new THREE.InstancedMesh(pad, M.gold(), 192);
+    const m = new THREE.Matrix4();
+    let i = 0, pi = 0;
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 12; c++) {
+        const x = -11.0 + c * 2.0;
+        const z = -7.0 + r * 2.0;
+        m.makeRotationY(0);
+        m.setPosition(x, 0.21, z);
+        body.setMatrixAt(i++, m);
+        m.setPosition(x - 0.86, 0.12, z); pads.setMatrixAt(pi++, m);
+        m.setPosition(x + 0.86, 0.12, z); pads.setMatrixAt(pi++, m);
+      }
+    }
+    body.instanceMatrix.needsUpdate = true;
+    pads.instanceMatrix.needsUpdate = true;
+    g.add(body, pads);
+    return g;
+  }
+  addPart(buildMatrix(), [1.4, TOP, 14.4], [0, 6, 0], { label: '12 × 8 LED Matrix' });
+
+  /* --- USB-C --- */
+  function buildUSBC() {
+    const g = new THREE.Group();
+    const shell = S(new THREE.Mesh(rbox(8.9, 3.4, 7.4, 0.5, 2), M.silver()));
+    shell.position.y = 1.7;
+    g.add(shell);
+    const mouth = new THREE.Mesh(rbox(8.1, 2.4, 0.7, 0.25, 1), M.chip());
+    mouth.position.set(0, 1.7, -3.5);
+    g.add(mouth);
+    const tongue = new THREE.Mesh(rbox(6.6, 1.0, 5.4, 0.2, 1), M.white());
+    tongue.position.set(0, 1.55, -0.6);
+    g.add(tongue);
+    return g;
+  }
+  addPart(buildUSBC(), [-31.6, TOP, -14.6], [-23, 0, 0], { label: 'USB-C' });
+
+  /* --- barrel jack --- */
+  function buildJack() {
+    const g = new THREE.Group();
+    const body = S(new THREE.Mesh(rbox(9.6, 11.0, 11.0, 0.7, 2), M.black()));
+    body.position.y = 5.5;
+    g.add(body);
+    const bore = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 3.4, 40, 1, true), M.chip());
+    bore.rotation.z = Math.PI / 2;
+    bore.position.set(-4.6, 5.5, 0);
+    g.add(bore);
+    const boreBack = new THREE.Mesh(new THREE.CircleGeometry(3.4, 40), M.chip());
+    boreBack.rotation.y = Math.PI / 2;
+    boreBack.position.set(-2.95, 5.5, 0);
+    g.add(boreBack);
+    /* spring leaf + centre pin */
+    const spring = new THREE.Mesh(rbox(3.2, 0.9, 1.8, 0.3, 1), M.silver());
+    spring.position.set(-4.2, 8.2, 0);
+    g.add(spring);
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 3.4, 20), M.gold());
+    pin.rotation.z = Math.PI / 2;
+    pin.position.set(-4.8, 5.5, 0);
+    g.add(pin);
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(3.7, 3.7, 0.7, 40), M.chip());
+    collar.rotation.z = Math.PI / 2;
+    collar.position.set(-6.1, 5.5, 0);
+    g.add(collar);
+    return g;
+  }
+  addPart(buildJack(), [-31.0, TOP, -2.4], [-21, 0, -8], { label: 'Barrel Jack' });
+
+  /* --- headers --- */
+  /* 2.54 mm female socket: black body + square openings, no pins */
+  function buildHeader(n, pitch) {
+    const g = new THREE.Group();
+    const len = (n - 1) * pitch + 2.7;
+    const base = S(new THREE.Mesh(rbox(len, 4.6, 2.7, 0.28, 1), M.socket()));
+    base.position.y = 2.3;
+    g.add(base);
+
+    const holeGeo = new THREE.BoxGeometry(1.42, 0.12, 1.42);
+    const holes = new THREE.InstancedMesh(holeGeo, M.chip(), n);
+    const pm = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) {
+      const x = -(len - 2.7) / 2 + i * pitch;
+      pm.setPosition(x, 4.62, 0); holes.setMatrixAt(i, pm);
+    }
+    holes.instanceMatrix.needsUpdate = true;
+    g.add(holes);
+    return g;
+  }
+  addPart(buildHeader(14, 2.54), [-7.6, TOP, -23.2], [0, 21, 0], { label: 'Digital I/O × 14' });
+  addPart(buildHeader(8, 2.54), [-21.2, TOP, 23.2], [0, 23, 0], { label: 'Power' });
+  addPart(buildHeader(6, 2.54), [-1.6, TOP, 23.2], [0, 21, 0], { label: 'Analog In × 6' });
+
+  /* --- ICSP 2×3 --- */
+  function buildICSP() {
+    const g = new THREE.Group();
+    const base = S(new THREE.Mesh(rbox(7.6, 2.4, 5.0, 0.22, 1), M.black()));
+    base.position.y = 1.2;
+    g.add(base);
+    const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.62, 6.0, 0.62), M.gold(), 6);
+    const pm = new THREE.Matrix4();
+    let i = 0;
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 3; b++) {
+      pm.setPosition(-1.27 + a * 2.54, 3.4, -2.54 + b * 2.54);
+      pins.setMatrixAt(i++, pm);
+    }
+    pins.instanceMatrix.needsUpdate = true;
+    g.add(pins);
+    return g;
+  }
+  addPart(buildICSP(), [22.4, TOP, 14.2], [0, 18, 0], { label: 'ICSP 2×3' });
+
+  /* --- reset button --- */
+  function buildReset() {
+    const g = new THREE.Group();
+    const base = S(new THREE.Mesh(rbox(6.0, 3.4, 6.0, 0.35, 1), M.silver()));
+    base.position.y = 1.7;
+    g.add(base);
+    const act = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 1.4, 20), M.white());
+    act.position.y = 3.9;
+    g.add(act);
+    return g;
+  }
+  addPart(buildReset(), [-22.4, TOP, -19.6], [0, 15, 0], { label: 'Reset' });
+
+  /* --- Qwiic / I2C --- */
+  function buildQwiic() {
+    const g = new THREE.Group();
+    const body = S(new THREE.Mesh(rbox(4.4, 3.0, 6.0, 0.3, 1), M.white()));
+    body.position.y = 1.5;
+    g.add(body);
+    const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.42, 4.4, 0.42), M.gold(), 4);
+    const pm = new THREE.Matrix4();
+    for (let i = 0; i < 4; i++) { pm.setPosition(0, 1.6, -1.5 + i * 1.0); pins.setMatrixAt(i, pm); }
+    pins.instanceMatrix.needsUpdate = true;
+    g.add(pins);
+    return g;
+  }
+  addPart(buildQwiic(), [32.2, TOP, -6.6], [17, 0, 0], { label: 'Qwiic / I²C' });
+
+  /* --- electrolytics + small ICs + passives --- */
+  function buildCap(r, h) {
+    const g = new THREE.Group();
+    const can = S(new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 48), M.silver()));
+    can.position.y = h / 2;
+    g.add(can);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.98, r * 0.98, 0.3, 48), M.black());
+    top.position.y = h - 0.1;
+    g.add(top);
+    return g;
+  }
+  addPart(buildCap(3.0, 5.6), [-19.4, TOP, 8.2], [0, 14, 0], { label: 'Electrolytic × 3', internal: true });
+  addPart(buildCap(2.4, 4.6), [-14.2, TOP, 11.6], [0, 7, 0], { label: '', internal: true });
+
+  function buildSmallIC(w, d, label) {
+    const g = new THREE.Group();
+    const body = S(new THREE.Mesh(rbox(w, 1.0, d, 0.1, 1), M.chip()));
+    body.position.y = 0.5;
+    g.add(body);
+    const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.4, 0.25, 0.8), M.silver(), 8);
+    const lm = new THREE.Matrix4();
+    let i = 0;
+    for (let a = 0; a < 4; a++) {
+      lm.setPosition(-w / 2 + 0.7 + a * ((w - 1.4) / 3), 0.12, -d / 2 - 0.4); legs.setMatrixAt(i++, lm);
+      lm.setPosition(-w / 2 + 0.7 + a * ((w - 1.4) / 3), 0.12, d / 2 + 0.4); legs.setMatrixAt(i++, lm);
+    }
+    legs.instanceMatrix.needsUpdate = true;
+    g.add(legs);
+    return g;
+  }
+  addPart(buildSmallIC(5.0, 4.0), [-19.0, TOP, 0.6], [0, 9, 0], { label: 'Level shifter', internal: true });
+  addPart(buildSmallIC(4.0, 3.4), [20.6, TOP, 6.2], [0, 5.0, 0], { label: '', internal: true });
+  addPart(buildSmallIC(3.0, 3.0), [26.4, TOP, -12.0], [0, 5.0, 0], { label: '', internal: true });
+  addPart(buildSmallIC(3.4, 3.0), [16.4, TOP, 8.2], [0, 5.0, 0], { label: '', internal: true });
+  addPart(buildSmallIC(2.6, 2.6), [-24.0, TOP, 16.4], [0, 5.0, 0], { label: '', internal: true });
+
+  /* --- SMD passives --- */
+  function buildSMD() {
+    const g = new THREE.Group();
+    /* tidy rows: 2.6 mm pitch, alternating 0 / 90 deg */
+    const rows = [
+      [-21.6, -16.8, 7, 2.6],
+      [-18.8, -14.0, 5, 2.6],
+      [-1.8, -13.2, 4, 2.6],
+      [3.0, -14.6, 3, 2.6],
+      [-26.4, 18.4, 5, 2.6],
+      [-6.6, 18.4, 4, 2.6],
+      [26.2, -18.2, 3, 2.6],
+      [24.4, 1.6, 3, 2.8],
+      [-12.4, 7.8, 4, 2.8]
+    ];
+    const spots = [];
+    rows.forEach(([x0, z, n, dx]) => {
+      for (let i = 0; i < n; i++) spots.push([x0 + i * dx, z]);
+    });
+
+    const geo = new THREE.BoxGeometry(1.6, 0.42, 0.85);
+    const inst = new THREE.InstancedMesh(geo, M.chip(), spots.length);
+    const mat = new THREE.Matrix4();
+    spots.forEach(([x, z], i) => {
+      mat.makeRotationY(i % 2 ? Math.PI / 2 : 0);
+      mat.setPosition(x, 0.22, z);
+      inst.setMatrixAt(i, mat);
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    g.add(inst);
+
+    /* tinned end caps — this is what makes the rows read as populated */
+    const capGeo = new THREE.BoxGeometry(0.36, 0.44, 0.88);
+    const caps = new THREE.InstancedMesh(capGeo, M.silver(), spots.length * 2);
+    let ci = 0;
+    spots.forEach(([x, z], i) => {
+      const rot = i % 2 ? Math.PI / 2 : 0;
+      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rot);
+      [-0.62, 0.62].forEach(dx => {
+        const p = new THREE.Vector3(dx, 0, 0).applyQuaternion(q);
+        mat.compose(new THREE.Vector3(x + p.x, 0.24, z + p.z), q, new THREE.Vector3(1, 1, 1));
+        caps.setMatrixAt(ci++, mat);
+      });
+    });
+    caps.instanceMatrix.needsUpdate = true;
+    g.add(caps);
+
+    /* gold passives as a clean 4 x 3 block */
+    const geo2 = new THREE.BoxGeometry(1.0, 0.34, 0.6);
+    const inst2 = new THREE.InstancedMesh(geo2, M.gold(), 12);
+    for (let i = 0; i < 12; i++) {
+      mat.makeRotationY(0);
+      mat.setPosition(-25.2 + (i % 4) * 3.0, 0.18, 15.2 + Math.floor(i / 4) * 2.6);
+      inst2.setMatrixAt(i, mat);
+    }
+    inst2.instanceMatrix.needsUpdate = true;
+    g.add(inst2);
+    return g;
+  }
+  addPart(buildSMD(), [0, TOP, 0], [0, 7, 0], { label: 'SMD Passives', internal: true });
+
+  /* --- status LEDs --- */
+  function buildLEDs() {
+    const g = new THREE.Group();
+    const cols = [[0xff8a3c, 1.0], [0x35e08a, 0.7], [0x4aa3ff, 0.7]];
+    cols.forEach(([c, i], k) => {
+      const l = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.7, 0.7), M.led(c, i));
+      l.position.set(-27.4, 0.35, -9.4 + k * 2.0);
+      g.add(l);
+    });
+    return g;
+  }
+  addPart(buildLEDs(), [0, TOP, 0], [0, 5, 0], { label: '', internal: true });
+}
+
+/* ------------------------------ B. Arduino Nano RP2040 Connect ------ */
+function makeNANO() {
+  const BW = 45, BD = 18, BH = 1.6, TOP = BH / 2;
+  const S = shadowy;
+
+  const M = {
+    mask: () => new THREE.MeshPhysicalMaterial({ color: 0x0b2b3a, roughness: 0.42, metalness: 0.05, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 1.05 }),
+    gold: () => new THREE.MeshStandardMaterial({ color: 0xd9b672, metalness: 1, roughness: 0.26, envMapIntensity: 1.3 }),
+    silver: () => new THREE.MeshStandardMaterial({ color: 0xccd5de, metalness: 0.95, roughness: 0.2, envMapIntensity: 1.3 }),
+    can: () => new THREE.MeshStandardMaterial({ color: 0xbcc6d1, metalness: 0.92, roughness: 0.34, envMapIntensity: 1.2 }),
+    black: () => new THREE.MeshPhysicalMaterial({ color: 0x15181c, roughness: 0.62, metalness: 0.04, clearcoat: 0.2 }),
+    chip: () => new THREE.MeshPhysicalMaterial({ color: 0x0c0e11, roughness: 0.6, metalness: 0.03, clearcoat: 0.3 }),
+    white: () => new THREE.MeshPhysicalMaterial({ color: 0xe7eaef, roughness: 0.48, metalness: 0.02, clearcoat: 0.35 }),
+    led: (c, i) => new THREE.MeshPhysicalMaterial({ color: 0x1a1d22, roughness: 0.3, clearcoat: 1, emissive: c, emissiveIntensity: i })
+  };
+
+  const pcb = S(new THREE.Mesh(rbox(BW, BH, BD, 0.8, 3), M.mask()));
+  MOUNT.add(pcb);
+
+  const silkTex = silkTexture(900, 360, (g, W, H) => {
+    const SX = W / BW, SZ = H / BD;
+    const px = x => (x + BW / 2) * SX;
+    const pz = z => (z + BD / 2) * SZ;
+    g.fillStyle = 'rgba(228,240,250,0.95)';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    const T = (t, x, z, mm, a) => {
+      g.font = `600 ${mm * SX}px Inter, system-ui, sans-serif`;
+      g.textAlign = a || 'center';
+      g.fillText(t, px(x), pz(z));
+    };
+    T('ARDUINO', -13.6, -6.0, 2.2);
+    T('NANO RP2040', -13.6, -3.4, 1.7);
+    T('CONNECT', -13.6, -1.4, 1.5);
+    T('WiFi', 13.0, -6.6, 1.4);
+    T('RESET', -8.4, 6.4, 1.3);
+    T('RGB', -1.6, 6.6, 1.2);
+    g.strokeStyle = 'rgba(228,240,250,0.5)'; g.lineWidth = 0.3 * SX;
+    g.strokeRect(px(12.4), pz(-7.2), 12.4 * SX, 3.4 * SZ);
+    T('SWD', -17.4, 4.4, 1.1);
+    T('USB', -21.4, 4.6, 1.1);
+  });
+  const silk = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD), new THREE.MeshStandardMaterial({
+    map: silkTex, transparent: true, roughness: 0.62, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
+  }));
+  silk.rotation.x = -Math.PI / 2;
+  silk.position.y = TOP + 0.02;
+  MOUNT.add(silk);
+
+  /* --- RP2040 (QFN-56, 7×7) --- */
+  function buildRP2040() {
+    const g = new THREE.Group();
+    const body = S(new THREE.Mesh(rbox(7, 0.9, 7, 0.12, 1), M.chip()));
+    body.position.y = 0.45;
+    g.add(body);
+    const pads = new THREE.InstancedMesh(new THREE.BoxGeometry(0.42, 0.2, 0.7), M.silver(), 56);
+    const m = new THREE.Matrix4();
+    let i = 0;
+    for (let s = 0; s < 4; s++) {
+      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), s * Math.PI / 2);
+      for (let k = 0; k < 14; k++) {
+        const o = -3.4 + k * (6.8 / 13);
+        const p = new THREE.Vector3(o, 0.1, 3.7).applyQuaternion(q);
+        m.compose(p, q, new THREE.Vector3(1, 1, 1));
+        pads.setMatrixAt(i++, m);
+      }
+    }
+    pads.instanceMatrix.needsUpdate = true;
+    g.add(pads);
+    return g;
+  }
+  addPart(buildRP2040(), [-1.0, TOP, 1.0], [0, 11, 0], { label: 'RP2040 · Dual M0+' });
+
+  /* --- W25Q128 flash --- */
+  function buildFlash() {
+    const g = new THREE.Group();
+    const b = S(new THREE.Mesh(rbox(5.0, 0.9, 4.0, 0.1, 1), M.chip()));
+    b.position.y = 0.45;
+    g.add(b);
+    const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.55, 0.3, 0.7), M.silver(), 8);
+    const m = new THREE.Matrix4();
+    let i = 0;
+    for (let k = 0; k < 4; k++) {
+      m.setPosition(-1.5 + k * 1.0, 0.15, -2.4); legs.setMatrixAt(i++, m);
+      m.setPosition(-1.5 + k * 1.0, 0.15, 2.4); legs.setMatrixAt(i++, m);
+    }
+    legs.instanceMatrix.needsUpdate = true;
+    g.add(legs);
+    return g;
+  }
+  addPart(buildFlash(), [-8.0, TOP, 1.4], [0, 8, 0], { label: '16 MB QSPI Flash' });
+
+  /* --- NINA-W102 module --- */
+  function buildNINA() {
+    const g = new THREE.Group();
+    const sub = S(new THREE.Mesh(rbox(10.0, 1.0, 14.0, 0.25, 1), M.black()));
+    sub.position.y = 0.5;
+    g.add(sub);
+    const can = S(new THREE.Mesh(rbox(8.6, 2.4, 12.4, 0.4, 1), M.can()));
+    can.position.y = 2.2;
+    g.add(can);
+    const pads = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 0.3, 0.6), M.gold(), 20);
+    const m = new THREE.Matrix4();
+    let i = 0;
+    for (let k = 0; k < 10; k++) {
+      const z = -6.2 + k * 1.35;
+      m.setPosition(-5.1, 0.2, z); pads.setMatrixAt(i++, m);
+      m.setPosition(5.1, 0.2, z); pads.setMatrixAt(i++, m);
+    }
+    pads.instanceMatrix.needsUpdate = true;
+    g.add(pads);
+    return g;
+  }
+  addPart(buildNINA(), [10.4, TOP, 0.4], [0, 10, 0], { label: 'NINA-W102 · WiFi/BLE' });
+
+  /* --- PCB antenna --- */
+  function buildAntenna() {
+    const g = new THREE.Group();
+    const geo = new THREE.BoxGeometry(0.5, 0.22, 1.1);
+    const inst = new THREE.InstancedMesh(geo, M.gold(), 12);
+    const m = new THREE.Matrix4();
+    for (let k = 0; k < 12; k++) {
+      const z = k % 2 === 0 ? -1.6 : 1.4;
+      m.setPosition(k * 0.9, 0.12, z);
+      inst.setMatrixAt(k, m);
+    }
+    inst.instanceMatrix.needsUpdate = true;
+    g.add(inst);
+
+    const capGeo = new THREE.BoxGeometry(0.34, 0.42, 0.82);
+    const caps = new THREE.InstancedMesh(capGeo, M.silver(), spots.length * 2);
+    let ci = 0;
+    spots.forEach(([x, z], i) => {
+      const rot = i % 2 ? Math.PI / 2 : 0;
+      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rot);
+      [-0.58, 0.58].forEach(dx => {
+        const p = new THREE.Vector3(dx, 0, 0).applyQuaternion(q);
+        m.compose(new THREE.Vector3(x + p.x, 0.23, z + p.z), q, new THREE.Vector3(1, 1, 1));
+        caps.setMatrixAt(ci++, m);
+      });
+    });
+    caps.instanceMatrix.needsUpdate = true;
+    g.add(caps);
+    return g;
+  }
+  addPart(buildAntenna(), [11.4, TOP, 0.4], [0, 5, 0], { label: '2.4 GHz Antenna', internal: true });
+
+  /* --- authenticator / IMU / mic / crystal / LDO --- */
+  function buildSmall(w, d, h) {
+    const g = new THREE.Group();
+    const b = S(new THREE.Mesh(rbox(w, h, d, 0.08, 1), M.chip()));
+    b.position.y = h / 2;
+    g.add(b);
+    const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.35, 0.2, 0.5), M.silver(), 6);
+    const m = new THREE.Matrix4();
+    let i = 0;
+    for (let k = 0; k < 3; k++) {
+      m.setPosition(-w / 2 + 0.5 + k * 1.0, 0.1, -d / 2 - 0.3); legs.setMatrixAt(i++, m);
+      m.setPosition(-w / 2 + 0.5 + k * 1.0, 0.1, d / 2 + 0.3); legs.setMatrixAt(i++, m);
+    }
+    legs.instanceMatrix.needsUpdate = true;
+    g.add(legs);
+    return g;
+  }
+  addPart(buildSmall(3.0, 3.0, 0.8), [-4.6, TOP, 5.4], [0, 7, 0], { label: 'ATECC608A', internal: true });
+  addPart(buildSmall(3.0, 3.0, 0.8), [1.0, TOP, 5.2], [0, 7, 0], { label: 'LSM6DSOX IMU', internal: true });
+  addPart(buildSmall(3.2, 2.5, 0.9), [-11.6, TOP, -5.2], [0, 6, 0], { label: '12 MHz XTAL', internal: true });
+  addPart(buildSmall(2.9, 2.9, 0.7), [-15.6, TOP, 4.8], [0, 6, 0], { label: 'LDO', internal: true });
+
+  /* --- microphone can --- */
+  function buildMic() {
+    const g = new THREE.Group();
+    const can = S(new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 1.4, 24), M.can()));
+    can.position.y = 0.7;
+    g.add(can);
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 12), M.chip());
+    hole.position.y = 1.42;
+    g.add(hole);
+    return g;
+  }
+  addPart(buildMic(), [7.4, TOP, 5.6], [0, 7, 0], { label: 'MP34DT05 Mic', internal: true });
+
+  /* --- RGB LED --- */
+  function buildRGB() {
+    const g = new THREE.Group();
+    const b = S(new THREE.Mesh(rbox(2.6, 0.8, 2.6, 0.15, 1), M.white()));
+    b.position.y = 0.4;
+    g.add(b);
+    const d = new THREE.Mesh(rbox(1.4, 0.4, 1.4, 0.1, 1), M.led(0x46a0ff, 0.9));
+    d.position.y = 0.9;
+    g.add(d);
+    return g;
+  }
+  addPart(buildRGB(), [3.6, TOP, 6.0], [0, 6, 0], { label: 'RGB LED', internal: true });
+
+  /* --- USB-C --- */
+  function buildUSBC() {
+    const g = new THREE.Group();
+    const shell = S(new THREE.Mesh(rbox(8.4, 6.6, 3.1, 0.6, 2), M.silver()));
+    shell.position.y = 3.3;
+    g.add(shell);
+    const tongue = new THREE.Mesh(rbox(6.8, 2.0, 1.3, 0.25, 1), M.black());
+    tongue.position.set(-0.5, 3.3, 0);
+    g.add(tongue);
+    return g;
+  }
+  addPart(buildUSBC(), [-20.6, TOP, 0], [-14, 0, 0], { label: 'USB-C' });
+
+  /* --- reset button --- */
+  function buildReset() {
+    const g = new THREE.Group();
+    const b = S(new THREE.Mesh(rbox(4.6, 2.6, 4.6, 0.3, 1), M.silver()));
+    b.position.y = 1.3;
+    g.add(b);
+    const a = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 1.0, 18), M.white());
+    a.position.y = 3.0;
+    g.add(a);
+    return g;
+  }
+  addPart(buildReset(), [-9.6, TOP, 6.4], [0, 7, 0], { label: 'Reset' });
+
+  /* --- 15 + 15 headers --- */
+  function buildRow(n) {
+    const g = new THREE.Group();
+    const len = (n - 1) * 2.54 + 2.2;
+    const base = S(new THREE.Mesh(rbox(len, 2.4, 2.4, 0.22, 1), M.black()));
+    base.position.y = 1.2;
+    g.add(base);
+    const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 6.0, 0.6), M.gold(), n);
+    const m = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) {
+      m.setPosition(-(len - 2.2) / 2 + i * 2.54, 3.4, 0);
+      pins.setMatrixAt(i, m);
+    }
+    pins.instanceMatrix.needsUpdate = true;
+    g.add(pins);
+    return g;
+  }
+  addPart(buildRow(15), [0, TOP, -7.4], [0, 7, 0], { label: 'Header × 15' });
+  addPart(buildRow(15), [0, TOP, 7.4], [0, 8, 0], { label: '', internal: true });
+
+  /* --- passives --- */
+  function buildPassives() {
+    const g = new THREE.Group();
+    /* Nano is 45 x 18 — rows kept inside the board edge */
+    const rows = [
+      [-6.8, -3.6, 3, 2.6],
+      [-3.4, -5.8, 2, 2.6],
+      [12.6, -5.4, 2, 2.6],
+      [12.2, 5.2, 2, 2.6],
+      [-2.2, 7.0, 3, 2.6],
+      [-14.8, 4.2, 2, 2.6],
+      [5.0, 6.6, 2, 2.6]
+    ];
+    const spots = [];
+    rows.forEach(([x0, z, n, dx]) => {
+      for (let i = 0; i < n; i++) spots.push([x0 + i * dx, z]);
+    });
+
+    const geo = new THREE.BoxGeometry(1.5, 0.4, 0.8);
+    const inst = new THREE.InstancedMesh(geo, M.chip(), spots.length);
+    const m = new THREE.Matrix4();
+    spots.forEach(([x, z], i) => {
+      m.makeRotationY(i % 2 ? Math.PI / 2 : 0);
+      m.setPosition(x, 0.22, z);
+      inst.setMatrixAt(i, m);
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    g.add(inst);
+    return g;
+  }
+  addPart(buildPassives(), [0, TOP, 0], [0, 4.5, 0], { label: 'SMD Passives', internal: true });
+
+  /* --- castellation + holes --- */
+  const cast = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55, 0.55, BH + 0.3, 14), M.gold(), 30);
+  const cm = new THREE.Matrix4();
+  let ci = 0;
+  for (let i = 0; i < 15; i++) {
+    cm.setPosition(-17.8 + i * 2.54, 0, -BD / 2);
+    cast.setMatrixAt(ci++, cm);
+    cm.setPosition(-17.8 + i * 2.54, 0, BD / 2);
+    cast.setMatrixAt(ci++, cm);
+  }
+  cast.instanceMatrix.needsUpdate = true;
+  MOUNT.add(cast);
+
+  for (const [hx, hz] of [[-18.6, 0], [18.6, 0]]) {
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.3, 20), M.gold());
+    ring.position.set(hx, TOP + 0.08, hz);
+    MOUNT.add(ring);
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, BH + 0.3, 20), M.chip());
+    hole.position.set(hx, 0, hz);
+    MOUNT.add(hole);
+  }
+}
+
+/* ------------------------------ C. DFRobot pH meter V1.1 ------------- */
+function makePHMETER() {
+  const BW = 43, BD = 32, BH = 1.6, TOP = BH / 2;
+  const S = shadowy;
+
+  const M = {
+    mask: () => new THREE.MeshPhysicalMaterial({ color: 0x0d0f12, roughness: 0.44, metalness: 0.06, clearcoat: 0.62, clearcoatRoughness: 0.24, envMapIntensity: 1.0 }),
+    gold: () => new THREE.MeshStandardMaterial({ color: 0xd9b672, metalness: 1, roughness: 0.25, envMapIntensity: 1.3 }),
+    silver: () => new THREE.MeshStandardMaterial({ color: 0xc4ced8, metalness: 0.93, roughness: 0.3, envMapIntensity: 1.1 }),
+    black: () => new THREE.MeshPhysicalMaterial({ color: 0x15181c, roughness: 0.6, metalness: 0.04, clearcoat: 0.25 }),
+    chip: () => new THREE.MeshPhysicalMaterial({ color: 0x0b0d10, roughness: 0.6, metalness: 0.03, clearcoat: 0.3 }),
+    icBody: () => new THREE.MeshPhysicalMaterial({ color: 0x1b1f26, roughness: 0.52, metalness: 0.05, clearcoat: 0.45, clearcoatRoughness: 0.35, envMapIntensity: 0.9 }),
+    white: () => new THREE.MeshPhysicalMaterial({ color: 0xd6dae1, roughness: 0.62, metalness: 0.02, clearcoat: 0.22, envMapIntensity: 0.6 }),
+    blue: () => new THREE.MeshPhysicalMaterial({ color: 0x2f5fd0, roughness: 0.4, metalness: 0.03, clearcoat: 0.45 }),
+    brass: () => new THREE.MeshStandardMaterial({ color: 0xc9a44f, metalness: 1, roughness: 0.32, envMapIntensity: 1.2 }),
+    tantal: () => new THREE.MeshPhysicalMaterial({ color: 0xd8a52a, roughness: 0.36, metalness: 0.08, clearcoat: 0.45, clearcoatRoughness: 0.3 })
+  };
+
+  const pcb = S(new THREE.Mesh(rbox(BW, BH, BD, 0.9, 3), M.mask()));
+  MOUNT.add(pcb);
+
+  const silkTex = silkTexture(860, 640, (g, W, H) => {
+    const SX = W / BW, SZ = H / BD;
+    const px = x => (x + BW / 2) * SX;
+    const pz = z => (z + BD / 2) * SZ;
+    g.fillStyle = 'rgba(206,214,224,0.96)';
+    g.textBaseline = 'middle';
+    const T = (t, x, z, mm, a) => {
+      g.font = `600 ${mm * SX}px Inter, system-ui, sans-serif`;
+      g.textAlign = a || 'center';
+      g.fillText(t, px(x), pz(z));
+    };
+    T('pH meter V1.1', 8.6, 10.6, 2.6);
+    T('BNC', -12.6, 6.4, 1.7);
+    T('VCC', 11.6, -8.6, 1.4);
+    T('GND', 11.6, -6.4, 1.4);
+    T('AOUT', 11.6, -4.2, 1.4);
+    T('502', -11.4, -8.6, 1.4);
+    T('PWR', 9.6, 4.4, 1.3);
+    g.strokeRect(px(17.0), pz(-11.6), 2.4 * SX, 2.4 * SZ);
+    T('A', 18.2, -10.4, 1.6);
+    /* DF logo */
+    g.fillStyle = 'rgba(226,232,240,0.9)';
+    g.beginPath(); g.arc(px(17.2), pz(6.2), 2.0 * SX, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(13,15,18,1)';
+    g.font = `700 ${2.4 * SX}px Inter, system-ui, sans-serif`;
+    g.textAlign = 'center';
+    g.fillText('D', px(17.2), pz(6.3));
+  }, 'phm');
+  const silk = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD), new THREE.MeshStandardMaterial({
+    map: silkTex, transparent: true, roughness: 0.62, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
+  }));
+  silk.rotation.x = -Math.PI / 2;
+  silk.position.y = TOP + 0.02;
+  MOUNT.add(silk);
+
+  /* --- BNC right-angle jack --- */
+  function buildBNC() {
+    const g = new THREE.Group();
+    /* white moulded housing, as in the photos */
+    const house = S(new THREE.Mesh(rbox(14.0, 12.0, 12.0, 1.2, 2), M.white()));
+    house.position.set(0, 6.0, 0);
+    g.add(house);
+    const shoulder = new THREE.Mesh(rbox(10.0, 3.0, 10.0, 0.8, 2), M.white());
+    shoulder.position.set(-7.6, 7.9, 0);
+    g.add(shoulder);
+    /* metal barrel: short, with a bayonet lug */
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 9.0, 40), M.silver());
+    barrel.rotation.z = Math.PI / 2;
+    barrel.position.set(-11.6, 8.0, 0);
+    g.add(barrel);
+    const lip = new THREE.Mesh(new THREE.CylinderGeometry(5.7, 5.7, 1.4, 40), M.silver());
+    lip.rotation.z = Math.PI / 2;
+    lip.position.set(-15.6, 8.0, 0);
+    g.add(lip);
+    const lug = new THREE.Mesh(rbox(2.2, 1.6, 1.6, 0.3, 1), M.silver());
+    lug.position.set(-13.6, 13.0, 0);
+    g.add(lug);
+    const dielect = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 3.6, 1.2, 44), M.white());
+    dielect.rotation.z = Math.PI / 2;
+    dielect.position.set(-16.0, 8.0, 0);
+    g.add(dielect);
+    const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 3.4, 14), M.gold());
+    pin.rotation.z = Math.PI / 2;
+    pin.position.set(-17.4, 8.0, 0);
+    g.add(pin);
+    return g;
+  }
+  addPart(buildBNC(), [-11.0, TOP, 0], [-4, 12, 0], { label: 'BNC Socket' });
+
+  /* --- 502 multi-turn trimmer --- */
+  function buildTrimmer() {
+    const g = new THREE.Group();
+    const body = S(new THREE.Mesh(rbox(7.2, 4.6, 7.2, 0.35, 1), M.blue()));
+    body.position.y = 2.3;
+    g.add(body);
+    const screw = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.9, 40), M.brass());
+    screw.position.y = 4.9;
+    g.add(screw);
+    const slot1 = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.28, 0.55), M.black());
+    slot1.position.y = 5.3;
+    g.add(slot1);
+    const slot2 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.28, 3.0), M.black());
+    slot2.position.y = 5.3;
+    g.add(slot2);
+    return g;
+  }
+  addPart(buildTrimmer(), [-1.4, TOP, -8.4], [0, 10, 0], { label: 'Calibration 502' });
+
+  /* --- JST connectors --- */
+  function buildJST(n) {
+    const g = new THREE.Group();
+    const len = (n - 1) * 2.0 + 3.4;
+    const body = S(new THREE.Mesh(rbox(4.6, 4.4, len, 0.4, 2), M.white()));
+    body.position.set(0, 2.2, 0);
+    g.add(body);
+    const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.45, 4.0, 0.45), M.gold(), n);
+    const m = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) {
+      m.setPosition(-2.5, 2.0, -(len - 3.4) / 2 + i * 2.0);
+      pins.setMatrixAt(i, m);
+    }
+    pins.instanceMatrix.needsUpdate = true;
+    g.add(pins);
+    const latch = new THREE.Mesh(rbox(1.6, 1.6, len * 0.6, 0.2, 1), M.white());
+    latch.position.set(2.4, 3.2, 0);
+    g.add(latch);
+    return g;
+  }
+  addPart(buildJST(3), [15.2, TOP, -8.8], [9, 0, 0], { label: 'Signal Output 3P' });
+  addPart(buildJST(2), [15.2, TOP, 0.6], [9, 0, 0], { label: 'Power 2P', internal: true });
+
+  /* --- op-amp + small ICs --- */
+  function buildSOIC(w, d) {
+    const g = new THREE.Group();
+    const b = S(new THREE.Mesh(rbox(w, 1.0, d, 0.1, 1), M.icBody()));
+    b.position.y = 0.5;
+    g.add(b);
+    const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.45, 0.28, 0.8), M.silver(), 8);
+    const m = new THREE.Matrix4();
+    let i = 0;
+    for (let k = 0; k < 4; k++) {
+      m.setPosition(-w / 2 + 0.7 + k * ((w - 1.4) / 3), 0.14, -d / 2 - 0.4); legs.setMatrixAt(i++, m);
+      m.setPosition(-w / 2 + 0.7 + k * ((w - 1.4) / 3), 0.14, d / 2 + 0.4); legs.setMatrixAt(i++, m);
+    }
+    legs.instanceMatrix.needsUpdate = true;
+    g.add(legs);
+    return g;
+  }
+  addPart(buildSOIC(5.0, 4.0), [0.4, TOP, 3.4], [0, 8, 0], { label: 'High-Z Buffer', internal: true });
+  addPart(buildSOIC(3.0, 2.6), [6.4, TOP, -3.0], [0, 6, 0], { label: '', internal: true });
+  addPart(buildSOIC(3.0, 2.6), [-3.2, TOP, 6.2], [0, 6, 0], { label: '', internal: true });
+
+  /* four yellow tantalums, exactly where they sit on the board */
+  function buildTantalum() {
+    const g = new THREE.Group();
+    const b = S(new THREE.Mesh(rbox(3.4, 1.7, 1.8, 0.15, 1), M.tantal()));
+    b.position.y = 0.85;
+    g.add(b);
+    const s1 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.28, 1.8), M.gold());
+    s1.position.set(-1.7, 0.5, 0);
+    g.add(s1);
+    const s2 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.28, 1.8), M.gold());
+    s2.position.set(1.7, 0.5, 0);
+    g.add(s2);
+    return g;
+  }
+  addPart(buildTantalum(), [-2.0, TOP, -3.0], [0, 5.5, 0], { label: '', internal: true });
+  addPart(buildTantalum(), [2.2, TOP, 1.0], [0, 5.5, 0], { label: '', internal: true });
+  addPart(buildTantalum(), [8.6, TOP, 4.2], [0, 5.5, 0], { label: '', internal: true });
+  addPart(buildTantalum(), [-1.0, TOP, -4.6], [0, 5.5, 0], { label: '', internal: true });
+
+  /* --- passives --- */
+  function buildPassives() {
+    const g = new THREE.Group();
+    /* tidy rows, clear of the BNC housing / trimmer / JST */
+    const rows = [
+      [-16.5, 8.6, 3, 2.6],
+      [-8.0, 9.2, 4, 2.6],
+      [0.4, 8.4, 3, 2.6],
+      [6.0, 6.6, 3, 2.6],
+      [7.6, 3.2, 3, 2.6],
+      [2.2, 4.6, 3, 2.6],
+      [-2.6, -3.2, 3, 2.6],
+      [3.6, -7.0, 3, 2.6]
+    ];
+    const spots = [];
+    rows.forEach(([x0, z, n, dx]) => {
+      for (let i = 0; i < n; i++) spots.push([x0 + i * dx, z]);
+    });
+
+    const geo = new THREE.BoxGeometry(1.5, 0.4, 0.8);
+    const inst = new THREE.InstancedMesh(geo, M.chip(), spots.length);
+    const m = new THREE.Matrix4();
+    spots.forEach(([x, z], i) => {
+      m.makeRotationY(i % 2 ? Math.PI / 2 : 0);
+      m.setPosition(x, 0.22, z);
+      inst.setMatrixAt(i, m);
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    g.add(inst);
+
+    /* tinned end caps so every row reads as a real, populated line */
+    const capGeo = new THREE.BoxGeometry(0.34, 0.42, 0.82);
+    const caps = new THREE.InstancedMesh(capGeo, M.silver(), spots.length * 2);
+    let ci = 0;
+    spots.forEach(([x, z], i) => {
+      const q = new THREE.Quaternion().setFromAxisAngle(
+        new THREE.Vector3(0, 1, 0), i % 2 ? Math.PI / 2 : 0);
+      [-0.58, 0.58].forEach(dx => {
+        const p = new THREE.Vector3(dx, 0, 0).applyQuaternion(q);
+        m.compose(new THREE.Vector3(x + p.x, 0.23, z + p.z), q, new THREE.Vector3(1, 1, 1));
+        caps.setMatrixAt(ci++, m);
+      });
+    });
+    caps.instanceMatrix.needsUpdate = true;
+    g.add(caps);
+    return g;
+  }
+  addPart(buildPassives(), [0, TOP, 0], [0, 4.5, 0], { label: 'SMD Passives', internal: true });
+
+  /* --- continuous internal signal run: BNC -> buffer -> JST AOUT --- */
+  (function internalRun() {
+    const pts = [
+      [-16.6, 0.95, 0.6], [-9.0, 0.95, 1.0], [-3.4, 0.95, 2.0],
+      [1.2, 0.95, 2.6], [4.6, 0.95, 0.4], [8.0, 0.95, -3.4],
+      [11.4, 0.95, -6.6], [13.4, 0.95, -8.0]
+    ].map(p => V(p[0], TOP + p[1], p[2]));
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const run = new THREE.Mesh(new THREE.TubeGeometry(curve, 120, 0.34, 8, false), M.gold());
+    MOUNT.add(run);
+    const stub = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.9, 10), M.gold());
+    stub.position.set(-16.6, TOP + 0.5, 0.6);
+    MOUNT.add(stub);
+  })();
+
+  /* --- gold pads + mounting holes --- */
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.16, 20), M.gold());
+  pad.position.set(12.0, TOP + 0.08, -10.6);
+  MOUNT.add(pad);
+  const pad2 = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.16, 16), M.gold());
+  pad2.position.set(9.4, TOP + 0.08, -11.4);
+  MOUNT.add(pad2);
+
+  for (const [hx, hz] of [[-18.6, -13.0], [18.6, -13.0], [-18.6, 13.0], [18.6, 13.0]]) {
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.26, 22), M.gold());
+    ring.position.set(hx, TOP + 0.08, hz);
+    MOUNT.add(ring);
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, BH + 0.3, 22), M.chip());
+    hole.position.set(hx, 0, hz);
+    MOUNT.add(hole);
+  }
+}
+
+/* ---- E. wired system: UNO R4 + pH meter V1.1 + electrode ---- */
+function makeSYSTEM() {
+  const gU = new THREE.Group();
+  const gP = new THREE.Group();
+  const gE = new THREE.Group();
+
+  MOUNT = gU; makeUNOR4();
+  MOUNT = gP; makePHMETER();
+  MOUNT = gE; makePHE({ cable: false, protector: false });
+
+  gU.position.set(-30, 0, 0);
+  gP.position.set(48, 0, 0);
+  gP.rotation.y = Math.PI;        /* BNC faces the electrode, JST faces the UNO */
+  gE.position.set(100, 60.8, 6);
+
+  MOUNT = root;
+  root.add(gU, gP, gE);
+  demo.wires = [];
+  demo.coax = null;
+
+  const matRed = new THREE.MeshPhysicalMaterial({ color: 0xc0392b, roughness: 0.55, metalness: 0.02, clearcoat: 0.25 });
+  const matBlk = new THREE.MeshPhysicalMaterial({ color: 0x1a1d22, roughness: 0.6, metalness: 0.02, clearcoat: 0.2 });
+  const matYel = new THREE.MeshPhysicalMaterial({ color: 0xd7a72c, roughness: 0.55, metalness: 0.02, clearcoat: 0.25 });
+  const matBlu = new THREE.MeshPhysicalMaterial({ color: 0x2f6fd0, roughness: 0.55, metalness: 0.02, clearcoat: 0.25 });
+  const matSilverD = new THREE.MeshStandardMaterial({ color: 0xc9d3dd, metalness: 0.9, roughness: 0.34, envMapIntensity: 1.0 });
+
+  /* three dupont jumpers: pH module 3-pin JST -> UNO power / analog header */
+  function jumper(pts, mat, r) {
+    const curve = new THREE.CatmullRomCurve3(pts.map(p => V(p[0], p[1], p[2])));
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 128, r || 0.55, 14, false), mat);
+    m.castShadow = true;
+    return m;
+  }
+
+  const wA = jumper([[32.8, 5.6, 10.9], [16, 9.5, 20], [-4, 8.0, 27], [-38.0, 5.4, 23.2]], matYel);
+  const wV = jumper([[32.8, 5.6, 8.9], [15, 10.5, 18.5], [-6, 9.0, 25.5], [-51.2, 5.4, 23.2]], matRed);
+  const wG = jumper([[32.8, 5.6, 6.9], [14, 11.5, 17], [-8, 10.0, 24], [-56.5, 5.4, 23.2]], matBlk);
+  const jumpers = new THREE.Group();
+  jumpers.add(wA, wV, wG);
+  addPart(jumpers, [0, 0, 0], [0, 0, 0], { label: 'VCC / GND / AOUT 杜邦线', internal: true });
+  demo.wires = [wV, wG, wA];
+
+
+  /* ---- photoelectric drip counter: 30 x 20 mm green board, U gate ---- */
+  const gDrip = new THREE.Group();
+  {
+    const mPcb = new THREE.MeshPhysicalMaterial({ color: 0x1d7a52, roughness: 0.42, metalness: 0.04, clearcoat: 0.62, clearcoatRoughness: 0.24 });
+    const mBlk = new THREE.MeshPhysicalMaterial({ color: 0x14161a, roughness: 0.58, metalness: 0.05, clearcoat: 0.3 });
+    const mIc = new THREE.MeshPhysicalMaterial({ color: 0x191d23, roughness: 0.5, metalness: 0.05, clearcoat: 0.4 });
+
+    gDrip.add(new THREE.Mesh(rbox(30, 1.6, 20, 0.8, 2), mPcb));
+
+    /* U-shaped optical gate */
+    const armL = new THREE.Mesh(rbox(4.2, 12.5, 14, 0.6, 1), mBlk);
+    armL.position.set(-4.4, -5.6, 0);
+    gDrip.add(armL);
+    const armR = armL.clone();
+    armR.position.x = 4.4;
+    gDrip.add(armR);
+    const yoke = new THREE.Mesh(rbox(13, 4.2, 14, 0.6, 1), mBlk);
+    yoke.position.set(0, 1.4, 0);
+    gDrip.add(yoke);
+
+    /* 3-pin header: +5V / GND / OUT */
+    const hdr = new THREE.Mesh(rbox(3.0, 5.8, 5.8, 0.3, 1), mBlk);
+    hdr.position.set(14.0, 0, 0);
+    gDrip.add(hdr);
+    for (let i = 0; i < 3; i++) {
+      const pin = new THREE.Mesh(new THREE.BoxGeometry(7, 0.6, 0.6), matSilverD);
+      pin.position.set(18.0, 0, 2 - i * 2);
+      gDrip.add(pin);
+    }
+
+    /* comparator + passives + two indicator LEDs */
+    const soic = new THREE.Mesh(rbox(5.0, 1.0, 4.0, 0.15, 1), mIc);
+    soic.position.set(0.5, 1.4, 2.5);
+    gDrip.add(soic);
+    for (let i = 0; i < 8; i++) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.8), matSilverD);
+      leg.position.set(-1.5 + (i % 4), 1.0, 2.5 + (i < 4 ? -2.4 : 2.4));
+      gDrip.add(leg);
+    }
+    [[-9, 4], [-6, 4], [-3, 4], [8, 4.5], [11, 4.5], [-9, -4], [8, -5], [11, -5]].forEach(([x, z], i) => {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.4, 0.9), i % 3 ? mIc : matSilverD);
+      p.position.set(x, 1.2, z);
+      gDrip.add(p);
+    });
+    const led1 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.6, 1.2),
+      new THREE.MeshPhysicalMaterial({ color: 0x2a1414, roughness: 0.3, clearcoat: 1, emissive: 0xff3b30, emissiveIntensity: 1.1 }));
+    led1.position.set(13.0, 1.3, 6.0);
+    gDrip.add(led1);
+    const led2 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.6, 1.2),
+      new THREE.MeshPhysicalMaterial({ color: 0x142a18, roughness: 0.3, clearcoat: 1, emissive: 0x39d98a, emissiveIntensity: 0.9 }));
+    led2.position.set(13.0, 1.3, -6.0);
+    gDrip.add(led2);
+  }
+  gDrip.rotation.x = -Math.PI / 2;
+  gDrip.position.set(-88, 26, 6);
+  root.add(gDrip);
+
+  /* drip tube passing through the gate */
+  const tubeGlass = new THREE.Mesh(
+    new THREE.CylinderGeometry(2.2, 2.2, 40, 32, 1, true),
+    new THREE.MeshPhysicalMaterial({
+      color: 0xa9c8dc, roughness: 0.08, transparent: true, opacity: 0.14,
+      side: THREE.DoubleSide, depthWrite: false, clearcoat: 1, envMapIntensity: 1.6
+    })
+  );
+  tubeGlass.position.set(-88, 26, 10.2);
+  tubeGlass.renderOrder = 3;
+  root.add(tubeGlass);
+
+  /* +5V / GND / OUT -> power header + A1 */
+  const wD5 = jumper([[-70.5, 28.0, 4.0], [-66, 20, 14], [-57, 9, 22], [-51.2, 5.4, 23.2]], matRed);
+  const wDG = jumper([[-70.5, 26.0, 4.0], [-64, 19, 13], [-52, 10, 21], [-46.2, 5.4, 23.2]], matBlk);
+  const wDO = jumper([[-70.5, 24.0, 4.0], [-62, 18, 12], [-46, 11, 20], [-35.6, 5.4, 23.2]], matBlu);
+  const dripWires = new THREE.Group();
+  dripWires.add(wD5, wDG, wDO);
+  addPart(dripWires, [0, 0, 0], [0, 0, 0], { label: '滴数传感器 +5V / GND / OUT→A1', internal: true });
+  demo.wires.push(wD5, wDG, wDO);
+
+  /* coax: electrode cap -> BNC socket on the pH module */
+  const FACE_X = 74.6, FACE_Y = 8.0;
+  const coax = new THREE.Group();
+  const coaxMat = new THREE.MeshPhysicalMaterial({ color: 0x1a1d22, roughness: 0.6, metalness: 0.04, clearcoat: 0.2 });
+  const cCurve = new THREE.CatmullRomCurve3([
+    V(100, 126.0, 6), V(102.4, 124.0, 2), V(101.0, 112.0, -2),
+    V(96.0, 88.0, 2), V(90.0, 52.0, 6), V(88.4, 22.0, 4), V(86.0, 9.4, 1.5)
+  ]);
+  const coaxTube = new THREE.Mesh(new THREE.TubeGeometry(cCurve, 200, 1.35, 14, false), coaxMat);
+  coaxTube.castShadow = true;
+  coax.add(coaxTube);
+
+  const matSilver = new THREE.MeshStandardMaterial({ color: 0xc2ccd6, metalness: 0.92, roughness: 0.33, envMapIntensity: 1.05 });
+  const matDark = new THREE.MeshStandardMaterial({ color: 0x6d747d, metalness: 0.86, roughness: 0.52, envMapIntensity: 0.85 });
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(4.55, 4.3, 8.6, 40), matSilver);
+  shell.rotation.z = Math.PI / 2;
+  shell.position.set(FACE_X + 4.4, FACE_Y, 1.5);
+  coax.add(shell);
+  const knurl = new THREE.Mesh(new THREE.CylinderGeometry(5.05, 5.05, 3.2, 56), matDark);
+  knurl.rotation.z = Math.PI / 2;
+  knurl.position.set(FACE_X + 2.0, FACE_Y, 1.5);
+  coax.add(knurl);
+  const boot = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 3.5, 6.0, 26), coaxMat);
+  boot.rotation.z = Math.PI / 2;
+  boot.position.set(FACE_X + 10.6, FACE_Y, 1.5);
+  coax.add(boot);
+
+  addPart(coax, [0, 0, 0], [0, 0, 0], { label: 'BNC 同轴 · 屏蔽层', internal: true });
+  demo.coax = coaxTube;
+}
+
+/* ============================ 11. model switching ============================ */
+const MODELS = [
+  {
+    name: 'Arduino UNO R4 WiFi', sub: 'Renésas RA4M1 · ESP32-S3 · 12×8 LED Matrix',
+    cam: [88, 112, 106], target: [0, 12, 0], groundY: -26, fog: [320, 900], exposure: 1.05,
+    key: [58, 96, 62], fill: [-72, 44, 52], rim: [-34, 26, -86],
+    shadow: [-115, 115, 120, -115], far: 400, dist: [50, 500], h: 110,
+    legend: false, make: makeUNOR4
+  },
+  {
+    name: 'DFRobot pH meter V1.1', sub: 'BNC Input · 502 Calibration · JST Output',
+    cam: [64, 78, 72], target: [0, 6, 0], groundY: -18, fog: [200, 620], exposure: 1.05,
+    key: [46, 74, 50], fill: [-58, 36, 42], rim: [-26, 22, -66],
+    shadow: [-80, 80, 80, -80], far: 340, dist: [30, 400], h: 80,
+    legend: true, make: makePHMETER
+  },
+  {
+    name: 'pH Composite Electrode', sub: 'Drag to Explode · Glass Bulb / Reference / Liquid Junction',
+    cam: [150, 70, 350], target: [12, 6, 0], groundY: -132, fog: [700, 1600], exposure: 1.06,
+    key: [150, 240, 190], fill: [-190, 110, 140], rim: [-90, 60, -220],
+    shadow: [-170, 170, 200, -200], far: 900, dist: [120, 1000], h: 210,
+    legend: false, make: makePHE
+  },
+  {
+    name: 'pH Sensor · Assembled', sub: 'pH meter V1.1 + 复合电极 · 接线特写',
+    cam: [126, 148, 238], target: [-12, 60, -4], groundY: -1.0, fog: [420, 1200], exposure: 1.06,
+    key: [150, 210, 130], fill: [-160, 100, 120], rim: [-90, 70, -190],
+    shadow: [-170, 170, 210, -40], far: 760, dist: [120, 700], h: 230,
+    legend: false, explodeable: false,
+    closeup: { cam: [-45, 25, 31], target: [-27, 10, 0] },
+    make: makeSENSOR
+  },
+  {
+    name: 'pH 传感器系统 · 接线', sub: 'UNO R4 ← 杜邦线 → pH 模块 ← BNC → 复合电极',
+    cam: [148, 186, 322], target: [30, 60, 2], groundY: -1.0, fog: [480, 1400], exposure: 1.06,
+    key: [130, 200, 130], fill: [-150, 90, 110], rim: [-80, 70, -180],
+    shadow: [-190, 190, 190, -150], far: 820, dist: [120, 820], h: 230,
+    legend: false, explodeable: false, circuit: true, demo: true,
+    make: makeSYSTEM
+  }
+];
+
+const titleEl = document.getElementById('title');
+const subEl = document.getElementById('sub');
+const legendEl = document.getElementById('legend');
+const modelsEl = document.getElementById('models');
+let modelIndex = -1;
+
+function applyFraming(cfg) {
+  camera.position.set(cfg.cam[0], cfg.cam[1], cfg.cam[2]);
+  controls.target.set(cfg.target[0], cfg.target[1], cfg.target[2]);
+  controls.minDistance = cfg.dist[0];
+  controls.maxDistance = cfg.dist[1];
+  controls.update();
+  controls.saveState();
+
+  scene.fog.near = cfg.fog[0];
+  scene.fog.far = cfg.fog[1];
+  ground.position.y = cfg.groundY;
+  renderer.toneMappingExposure = cfg.exposure;
+
+  key.position.set(cfg.key[0], cfg.key[1], cfg.key[2]);
+  fill.position.set(cfg.fill[0], cfg.fill[1], cfg.fill[2]);
+  rim.position.set(cfg.rim[0], cfg.rim[1], cfg.rim[2]);
+
+  softA.position.set(cfg.key[0] * 0.62, cfg.key[1] * 1.30, cfg.key[2] * 0.62);
+  softA.width = cfg.h * 0.85; softA.height = cfg.h * 1.55;
+  softA.lookAt(cfg.target[0], cfg.target[1], cfg.target[2]);
+  softB.position.set(cfg.fill[0] * 1.15, cfg.fill[1] * 1.45, cfg.fill[2] * 1.15);
+  softB.width = cfg.h * 0.5; softB.height = cfg.h * 1.9;
+  softB.lookAt(cfg.target[0], cfg.target[1], cfg.target[2]);
+
+  const sc = key.shadow.camera;
+  sc.left = cfg.shadow[0]; sc.right = cfg.shadow[1];
+  sc.top = cfg.shadow[2]; sc.bottom = cfg.shadow[3];
+  sc.near = 10; sc.far = cfg.far;
+  sc.updateProjectionMatrix();
+}
+
+function clearModel() {
+  MOUNT = root;
+  setHover(null);
+  hovered = null;
+  for (const p of parts) p.el?.remove();
+  parts.length = 0;
+  pickables.length = 0;
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    o.geometry?.dispose();
+    const list = Array.isArray(o.material) ? o.material : [o.material];
+    list.forEach(m => { if (!m) return; Object.values(m).forEach(v => { if (v && v.isTexture && !v.__keep) v.dispose(); }); m.dispose(); });
+  });
+  root.clear();
+  labelDom.replaceChildren();
+}
+
+function switchModel(i) {
+  if (i === modelIndex) return;
+  clearModel();
+  modelIndex = i;
+  const cfg = MODELS[i];
+
+  applyFraming(cfg);
+  MOUNT = root;
+  cfg.make();
+  updateExplode(0);
+
+  const canExplode = cfg.explodeable !== false;
+  [...seg.querySelectorAll('button')].forEach(b => {
+    b.disabled = !canExplode;
+    b.style.opacity = canExplode ? '' : '.38';
+  });
+  if (!canExplode) mode = 'single';
+
+  currentT = 0; targetT = 0;
+  slider.value = '0';
+  pct.textContent = '0%';
+  applyMode(mode);
+
+  titleEl.textContent = cfg.name;
+  subEl.textContent = cfg.sub;
+  legendEl.style.display = cfg.legend ? 'flex' : 'none';
+
+  [...modelsEl.querySelectorAll('button')].forEach(b => b.classList.toggle('on', Number(b.dataset.i) === i));
+
+  toastEl.classList.remove('on');
+  demo.active = false;
+  demo.seq.forEach(st => { if (st.mesh) setGrowth(st.mesh, 1); });
+  demoBtn.classList.toggle('hidden', !cfg.demo);
+  demoBtn.classList.remove('on');
+  demoBtn.textContent = '接线演示';
+  circuitPanel.classList.remove('on');
+  circuitBtn.classList.remove('on');
+  circuitBtn.classList.toggle('hidden', !cfg.circuit);
+  if (cfg.circuit) { circuitPanel.classList.add('on'); circuitBtn.classList.add('on'); }
+  boomBtn.textContent = '一键拆解';
+  boomBtn.classList.remove('on');
+  boomBtn.style.display = cfg.explodeable === false ? 'none' : '';
+
+  closeActive = false;
+  closeBtn.classList.remove('on');
+  closeBtn.textContent = '接线特写';
+  closeBtn.classList.toggle('hidden', !cfg.closeup);
+  calloutEl.classList.remove('on');
+  controls.enabled = true;
+  fly.k = 1;
+
+  window.__DIAG.parts = parts.length;
+  window.__DIAG.model = i;
+}
+
+const circuitBtn = document.getElementById('circuit');
+const circuitPanel = document.getElementById('circuitPanel');
+circuitBtn.addEventListener('click', () => {
+  const on = !circuitPanel.classList.contains('on');
+  circuitPanel.classList.toggle('on', on);
+  circuitBtn.classList.toggle('on', on);
+});
+
+const toastEl = document.getElementById('toast');
+let toastTimer = 0;
+function toast(text, zoomed) {
+  toastEl.innerHTML = zoomed ? `${text}<small>双击空白回到全景</small>` : text;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2200);
+}
+
+/* ---- wiring demo: grow each wire in turn, then the calibration step ---- */
+const demo = { active: false, step: 0, t: 0, seq: [], wires: [], coax: null };
+window.__DEMO = demo;
+
+function setGrowth(mesh, p) {
+  if (!mesh || !mesh.geometry) return;
+  const g = mesh.geometry;
+  if (!g.index) return;
+  g.setDrawRange(0, p >= 1 ? Infinity : Math.max(0, Math.round(g.index.count * p)));
+}
+
+function stopDemo(restore) {
+  demo.active = false;
+  demo.seq.forEach(st => { if (st.mesh) setGrowth(st.mesh, 1); });
+  if (restore) toastEl.classList.remove('on');
+  const b = document.getElementById('demoBtn');
+  if (b) { b.classList.remove('on'); b.textContent = '接线演示'; }
+}
+
+function demoStep(i) {
+  demo.step = i;
+  demo.t = 0;
+  if (i >= demo.seq.length) { stopDemo(true); const c = MODELS[modelIndex]; flyTo(c.cam, c.target, 0.9); return; }
+  const st = demo.seq[i];
+  flyTo(st.cam, st.target, 0.9);
+  toastEl.innerHTML = `${st.text}<small>${i + 1} / ${demo.seq.length}</small>`;
+  toastEl.classList.add('on');
+}
+
+function tickDemo(dt) {
+  if (!demo.active) return;
+  const st = demo.seq[demo.step];
+  if (!st) { stopDemo(true); return; }
+  demo.t += dt;
+  if (st.mesh) setGrowth(st.mesh, Math.min(1, demo.t / 0.95));
+  if (demo.t > 1.55) demoStep(demo.step + 1);
+}
+
+function startDemo() {
+  if (!demo.wires.length) return;
+  demo.seq = [
+    { mesh: demo.wires[0], text: '① VCC（红）→ UNO 的 5V', cam: [26, 44, 58], target: [14, 8, 12] },
+    { mesh: demo.wires[1], text: '② GND（黑）→ UNO 的 GND', cam: [26, 44, 58], target: [14, 8, 12] },
+    { mesh: demo.wires[2], text: '③ AOUT（黄）→ UNO 的 A0', cam: [26, 44, 58], target: [14, 8, 12] },
+    { mesh: demo.wires[3], text: '④ 滴数传感器 +5V → 5V', cam: [-50, 46, 48], target: [-58, 20, 12] },
+    { mesh: demo.wires[4], text: '⑤ 滴数传感器 GND → GND', cam: [-50, 46, 48], target: [-58, 20, 12] },
+    { mesh: demo.wires[5], text: '⑥ OUT → A1，每落一滴计一次数', cam: [-50, 46, 48], target: [-58, 20, 12] },
+    { mesh: demo.coax, text: '⑦ 同轴电缆 → BNC 座，旋紧锁套', cam: [92, 46, 40], target: [80, 16, 4] },
+    { mesh: null, text: '⑧ 校准：浸入 4.00 标准液，调 502 直到读数 4.00', cam: [60, 34, 26], target: [49, 8, 8] }
+  ];
+  demo.seq.forEach(st => { if (st.mesh) setGrowth(st.mesh, 0); });
+  demo.active = true;
+  const b = document.getElementById('demoBtn');
+  b.classList.add('on');
+  b.textContent = '停止演示';
+  demoStep(0);
+}
+
+const demoBtn = document.getElementById('demoBtn');
+demoBtn.addEventListener('click', () => {
+  if (demo.active) { stopDemo(true); const c = MODELS[modelIndex]; flyTo(c.cam, c.target, 0.8); }
+  else startDemo();
+});
+
+/* ---- camera fly + BNC close-up ---- */
+const closeBtn = document.getElementById('closeup');
+const calloutEl = document.getElementById('callout');
+const fly = {
+  k: 1, dur: 0.9,
+  a: new THREE.Vector3(), b: new THREE.Vector3(),
+  c: new THREE.Vector3(), d: new THREE.Vector3()
+};
+let closeActive = false;
+
+function flyTo(cam, target, dur) {
+  fly.a.copy(camera.position);
+  fly.c.copy(controls.target);
+  fly.b.set(cam[0], cam[1], cam[2]);
+  fly.d.set(target[0], target[1], target[2]);
+  fly.k = 0;
+  fly.dur = Math.max(0.2, dur || 0.9);
+  controls.enabled = false;
+}
+
+/* ---- one click = full explode ---- */
+const boomBtn = document.getElementById('boom');
+let boomTween = 0;
+
+function toggleExplode(force) {
+  const cfg = MODELS[modelIndex];
+  if (cfg.explodeable === false) return;
+  if (mode === 'single') applyMode('assembly');
+  const open = force === undefined ? targetT < 0.5 : force;
+  targetT = open ? 1 : 0;
+  slider.value = String(Math.round(targetT * 100));
+  boomBtn.textContent = open ? '合拢' : '一键拆解';
+  boomBtn.classList.toggle('on', open);
+}
+
+boomBtn.addEventListener('click', () => toggleExplode());
+
+/* double-click a component: fly in and frame just that part */
+function framePart(part) {
+  const box = new THREE.Box3().setFromObject(part.obj);
+  if (box.isEmpty()) return;
+  const c = box.getCenter(new THREE.Vector3());
+  const r = Math.max(box.getSize(new THREE.Vector3()).length() * 0.5, 1.5);
+  const half = THREE.MathUtils.degToRad(camera.fov * 0.5);
+  let dist = (r / Math.tan(half)) * 1.3;
+  const cfg = MODELS[modelIndex];
+  dist = THREE.MathUtils.clamp(dist, cfg.dist[0] * 1.05, cfg.dist[1] * 0.9);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  flyTo(
+    [c.x + dir.x * dist, c.y + dir.y * dist, c.z + dir.z * dist],
+    [c.x, c.y, c.z],
+    0.85
+  );
+  toast(part.label || '元件', true);
+}
+
+renderer.domElement.addEventListener('dblclick', e => {
+  pointer.x = (e.clientX / innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickables, false)[0];
+  if (hit && hit.object.userData.part) {
+    framePart(hit.object.userData.part);
+  } else {
+    const cfg = MODELS[modelIndex];
+    flyTo(cfg.cam, cfg.target, 0.8);
+    toast('全景', false);
+  }
+});
+
+/* click (not drag) on the model also explodes / collapses it */
+let downX = 0, downY = 0, downAt = 0;
+renderer.domElement.addEventListener('pointerdown', e => {
+  downX = e.clientX; downY = e.clientY; downAt = performance.now();
+});
+renderer.domElement.addEventListener('pointerup', e => {
+  if (e.detail > 1) return;
+  if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) return;
+  if (performance.now() - downAt > 420) return;
+  toggleExplode();
+});
+
+closeBtn.addEventListener('click', () => {
+  const cfg = MODELS[modelIndex];
+  if (!cfg.closeup) return;
+  closeActive = !closeActive;
+  if (closeActive) flyTo(cfg.closeup.cam, cfg.closeup.target, 1.15);
+  else flyTo(cfg.cam, cfg.target, 0.95);
+  closeBtn.classList.toggle('on', closeActive);
+  closeBtn.textContent = closeActive ? '回到全景' : '接线特写';
+  calloutEl.classList.toggle('on', closeActive);
+});
+
+modelsEl.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) switchModel(Number(b.dataset.i));
+});
+
+window.__APP.setModel = switchModel;
+window.__DIAG.total = MODELS.length;
+
+setQuality(hiQ);
+switchModel(0);
+frame();
+</script>
+</body>
+</html>

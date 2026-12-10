@@ -1,0 +1,4 @@
+# 构建产物由 build.py 以 LF 写出；固定行尾避免检出时被转成 CRLF 破坏可复现性
+* text=auto eol=lf
+*.png binary
+*.jpg binary

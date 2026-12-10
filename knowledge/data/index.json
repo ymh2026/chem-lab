@@ -1,0 +1,2559 @@
+{
+  "generatedAt": "2026-12-10T00:09:02.353Z",
+  "total": 74,
+  "sources": [
+    {
+      "file": "01-structure.json",
+      "count": 14
+    },
+    {
+      "file": "02-elements.json",
+      "count": 12
+    },
+    {
+      "file": "03-reaction.json",
+      "count": 16
+    },
+    {
+      "file": "04-electrochem.json",
+      "count": 6
+    },
+    {
+      "file": "05-organic.json",
+      "count": 12
+    },
+    {
+      "file": "06-lab-calc.json",
+      "count": 14
+    }
+  ],
+  "domains": [
+    {
+      "name": "化学反应原理",
+      "count": 16,
+      "subdomains": [
+        {
+          "name": "反应速率",
+          "count": 2
+        },
+        {
+          "name": "热化学",
+          "count": 3
+        },
+        {
+          "name": "化学平衡",
+          "count": 3
+        },
+        {
+          "name": "水溶液平衡",
+          "count": 4
+        },
+        {
+          "name": "离子反应",
+          "count": 1
+        },
+        {
+          "name": "化学计量",
+          "count": 2
+        },
+        {
+          "name": "氧化还原",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "物质结构",
+      "count": 14,
+      "subdomains": [
+        {
+          "name": "原子结构",
+          "count": 3
+        },
+        {
+          "name": "配合物",
+          "count": 1
+        },
+        {
+          "name": "化学键",
+          "count": 3
+        },
+        {
+          "name": "晶体",
+          "count": 1
+        },
+        {
+          "name": "分子构型",
+          "count": 2
+        },
+        {
+          "name": "分子间作用力",
+          "count": 1
+        },
+        {
+          "name": "金属键",
+          "count": 1
+        },
+        {
+          "name": "元素周期律",
+          "count": 1
+        },
+        {
+          "name": "溶解性",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "元素化合物",
+      "count": 12,
+      "subdomains": [
+        {
+          "name": "主族金属",
+          "count": 1
+        },
+        {
+          "name": "碳族元素",
+          "count": 2
+        },
+        {
+          "name": "卤族元素",
+          "count": 2
+        },
+        {
+          "name": "元素检验",
+          "count": 1
+        },
+        {
+          "name": "气体制备",
+          "count": 1
+        },
+        {
+          "name": "过渡金属",
+          "count": 1
+        },
+        {
+          "name": "金属通性",
+          "count": 1
+        },
+        {
+          "name": "氮族元素",
+          "count": 1
+        },
+        {
+          "name": "碱金属",
+          "count": 1
+        },
+        {
+          "name": "氧族元素",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "有机化学",
+      "count": 12,
+      "subdomains": [
+        {
+          "name": "烃的衍生物",
+          "count": 5
+        },
+        {
+          "name": "烃",
+          "count": 4
+        },
+        {
+          "name": "芳香烃",
+          "count": 1
+        },
+        {
+          "name": "同分异构",
+          "count": 1
+        },
+        {
+          "name": "高分子",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "化学实验",
+      "count": 8,
+      "subdomains": [
+        {
+          "name": "常用仪器",
+          "count": 1
+        },
+        {
+          "name": "物质分离提纯",
+          "count": 3
+        },
+        {
+          "name": "误差分析",
+          "count": 1
+        },
+        {
+          "name": "气体制备",
+          "count": 1
+        },
+        {
+          "name": "实验安全",
+          "count": 1
+        },
+        {
+          "name": "定量实验",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "化学计算",
+      "count": 6,
+      "subdomains": [
+        {
+          "name": "微粒数",
+          "count": 1
+        },
+        {
+          "name": "溶液浓度",
+          "count": 2
+        },
+        {
+          "name": "气体计算",
+          "count": 1
+        },
+        {
+          "name": "热化学计算",
+          "count": 1
+        },
+        {
+          "name": "产率与纯度",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "电化学",
+      "count": 6,
+      "subdomains": [
+        {
+          "name": "金属腐蚀",
+          "count": 1
+        },
+        {
+          "name": "电解池",
+          "count": 1
+        },
+        {
+          "name": "电池热力学",
+          "count": 1
+        },
+        {
+          "name": "电池",
+          "count": 1
+        },
+        {
+          "name": "原电池",
+          "count": 1
+        },
+        {
+          "name": "电解应用",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "calc.avogadro",
+      "domain": "化学计算",
+      "subdomain": "微粒数",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "阿伏加德罗常数与微粒数",
+        "en": "Avogadro constant and particle counts"
+      },
+      "summary": "N = n·N_A，N_A ≈ 6.02×10²³ mol⁻¹；可由质量、气体体积、溶液浓度换算微粒数。",
+      "tags": [
+        "阿伏加德罗常数",
+        "微粒数",
+        "22.4"
+      ],
+      "formulas": [
+        "N = n·N_A",
+        "N_A ≈ 6.02×10²³ mol⁻¹"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.mole",
+        "calc.gas-law",
+        "reaction.redox"
+      ]
+    },
+    {
+      "id": "calc.concentration",
+      "domain": "化学计算",
+      "subdomain": "溶液浓度",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "物质的量浓度",
+        "en": "Molar concentration"
+      },
+      "summary": "c = n/V，单位 mol/L；与质量分数 w 的换算需借助密度 ρ：c = 1000ρw/M。",
+      "tags": [
+        "浓度",
+        "配制",
+        "定容"
+      ],
+      "formulas": [
+        "c = n/V",
+        "c = 1000ρw/M"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.mole",
+        "calc.dilution",
+        "lab.apparatus"
+      ]
+    },
+    {
+      "id": "calc.dilution",
+      "domain": "化学计算",
+      "subdomain": "溶液浓度",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "溶液稀释与混合",
+        "en": "Dilution and mixing of solutions"
+      },
+      "summary": "稀释前后溶质的物质的量不变：c₁V₁ = c₂V₂；混合时体积一般不可简单相加。",
+      "tags": [
+        "稀释",
+        "c₁V₁=c₂V₂",
+        "混合"
+      ],
+      "formulas": [
+        "c₁V₁ = c₂V₂"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "calc.concentration",
+        "lab.safety",
+        "reaction.mole"
+      ]
+    },
+    {
+      "id": "calc.gas-law",
+      "domain": "化学计算",
+      "subdomain": "气体计算",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "气体摩尔体积与理想气体状态方程",
+        "en": "Molar volume and the ideal gas law"
+      },
+      "summary": "标准状况下 V_m = 22.4 L/mol；任意条件下用 pV = nRT 换算。",
+      "tags": [
+        "理想气体",
+        "摩尔体积",
+        "STP"
+      ],
+      "formulas": [
+        "pV = nRT",
+        "V_m = 22.4 L/mol (STP)"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "calc.avogadro",
+        "reaction.mole",
+        "lab.gas-collection"
+      ]
+    },
+    {
+      "id": "calc.thermochemical-equation",
+      "domain": "化学计算",
+      "subdomain": "热化学计算",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "热化学方程式的书写与计算",
+        "en": "Writing and calculating with thermochemical equations"
+      },
+      "summary": "写热化学方程式须标物质状态、ΔH 符号与单位；计算时按方程式系数与盖斯定律处理。",
+      "tags": [
+        "热化学方程式",
+        "ΔH",
+        "中和热"
+      ],
+      "formulas": [
+        "ΔH = −57.3 kJ/mol（强酸强碱中和热）"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.enthalpy",
+        "reaction.hess",
+        "reaction.bond-energy"
+      ]
+    },
+    {
+      "id": "calc.yield",
+      "domain": "化学计算",
+      "subdomain": "产率与纯度",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "产率与纯度计算",
+        "en": "Yield and purity calculations"
+      },
+      "summary": "产率 = 实际产量 / 理论产量 × 100%；纯度 = 纯物质质量 / 样品总质量 × 100%。",
+      "tags": [
+        "产率",
+        "纯度",
+        "限量试剂"
+      ],
+      "formulas": [
+        "产率 = 实际/理论 × 100%",
+        "纯度 = m(纯)/m(样品) × 100%"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.stoichiometry",
+        "lab.titration",
+        "calc.concentration"
+      ]
+    },
+    {
+      "id": "electro.corrosion",
+      "domain": "电化学",
+      "subdomain": "金属腐蚀",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "金属腐蚀与防护",
+        "en": "Corrosion and protection"
+      },
+      "summary": "钢铁在潮湿空气中主要发生吸氧腐蚀（原电池原理）；防护可用涂层、牺牲阳极或外加电流。",
+      "tags": [
+        "腐蚀",
+        "吸氧腐蚀",
+        "牺牲阳极"
+      ],
+      "formulas": [
+        "Fe - 2e⁻ → Fe²⁺",
+        "O₂ + 2H₂O + 4e⁻ → 4OH⁻"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "interactive/electrochem",
+      "related": [
+        "electro.galvanic",
+        "elements.iron",
+        "electro.plating"
+      ]
+    },
+    {
+      "id": "electro.electrolysis",
+      "domain": "电化学",
+      "subdomain": "电解池",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "电解池",
+        "en": "Electrolytic cells"
+      },
+      "summary": "在外加电源驱动下，使非自发的氧化还原反应发生；阳极氧化、阴极还原，与电源正负极相连。",
+      "tags": [
+        "电解",
+        "阳极",
+        "放电顺序"
+      ],
+      "formulas": [
+        "2Cl⁻ - 2e⁻ → Cl₂↑",
+        "Cu²⁺ + 2e⁻ → Cu"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "interactive/electrochem",
+      "related": [
+        "electro.plating",
+        "reaction.redox",
+        "electro.galvanic"
+      ]
+    },
+    {
+      "id": "electro.emf",
+      "domain": "电化学",
+      "subdomain": "电池热力学",
+      "levels": [
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "电动势与能斯特方程",
+        "en": "Cell potential and the Nernst equation"
+      },
+      "summary": "电池电动势 E°cell = E°cathode − E°anode；非标准浓度下用能斯特方程修正。",
+      "tags": [
+        "电动势",
+        "能斯特方程",
+        "ΔG"
+      ],
+      "formulas": [
+        "E°cell = E°cathode − E°anode",
+        "ΔG° = −nFE°cell"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "electro.galvanic",
+        "reaction.equilibrium-constant",
+        "reaction.enthalpy"
+      ]
+    },
+    {
+      "id": "electro.fuel-cell",
+      "domain": "电化学",
+      "subdomain": "电池",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "燃料电池",
+        "en": "Fuel cells"
+      },
+      "summary": "燃料与氧化剂分别通入两极，连续将化学能转化为电能；氢氧燃料电池产物只有水。",
+      "tags": [
+        "燃料电池",
+        "氢能",
+        "电极反应"
+      ],
+      "formulas": [
+        "2H₂ + O₂ → 2H₂O"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "interactive/electrochem",
+      "related": [
+        "electro.galvanic",
+        "reaction.redox",
+        "electro.emf"
+      ]
+    },
+    {
+      "id": "electro.galvanic",
+      "domain": "电化学",
+      "subdomain": "原电池",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "原电池",
+        "en": "Galvanic cells"
+      },
+      "summary": "将自发氧化还原反应的化学能转化为电能：负极失电子、正极得电子，电子经外电路定向移动。",
+      "tags": [
+        "原电池",
+        "负极",
+        "盐桥"
+      ],
+      "formulas": [
+        "Zn + Cu²⁺ → Zn²⁺ + Cu"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "interactive/electrochem-3d",
+      "related": [
+        "reaction.redox",
+        "elements.metal-activity",
+        "electro.fuel-cell"
+      ]
+    },
+    {
+      "id": "electro.plating",
+      "domain": "电化学",
+      "subdomain": "电解应用",
+      "levels": [
+        "高中",
+        "A-Level"
+      ],
+      "title": {
+        "zh": "电镀与电解精炼",
+        "en": "Electroplating and electrorefining"
+      },
+      "summary": "电镀时镀件作阴极、镀层金属作阳极、含镀层金属离子的溶液作电镀液；电解精炼粗铜原理相同。",
+      "tags": [
+        "电镀",
+        "精炼",
+        "阳极泥"
+      ],
+      "formulas": [
+        "Cu(阳极) - 2e⁻ → Cu²⁺",
+        "Cu²⁺ + 2e⁻ → Cu(阴极)"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "interactive/electrochem",
+      "related": [
+        "electro.electrolysis",
+        "electro.corrosion",
+        "elements.aluminum"
+      ]
+    },
+    {
+      "id": "elements.aluminum",
+      "domain": "元素化合物",
+      "subdomain": "主族金属",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "铝及其化合物",
+        "en": "Aluminium and its compounds"
+      },
+      "summary": "铝是两性金属，Al₂O₃ 与 Al(OH)₃ 既能与酸又能与强碱反应，是两性物质的典型代表。",
+      "tags": [
+        "铝",
+        "两性",
+        "铝热反应"
+      ],
+      "formulas": [
+        "Al³⁺ + 3NH₃·H₂O → Al(OH)₃↓ + 3NH₄⁺"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.ionic-equation",
+        "elements.metal-activity",
+        "electro.plating"
+      ]
+    },
+    {
+      "id": "elements.carbon",
+      "domain": "元素化合物",
+      "subdomain": "碳族元素",
+      "levels": [
+        "初中",
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "碳及其化合物",
+        "en": "Carbon and its compounds"
+      },
+      "summary": "碳的同素异形体（金刚石、石墨、C₆₀）结构不同导致性质迥异；CO₂ 与 CO 的氧化性、毒性差异显著。",
+      "tags": [
+        "碳",
+        "同素异形体",
+        "CO2"
+      ],
+      "formulas": [
+        "CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O"
+      ],
+      "visualKind": "crystal",
+      "visualRef": "graphite",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.crystal-types",
+        "reaction.redox",
+        "lab.gas-collection"
+      ]
+    },
+    {
+      "id": "elements.chlorine",
+      "domain": "元素化合物",
+      "subdomain": "卤族元素",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "氯及其化合物",
+        "en": "Chlorine and its compounds"
+      },
+      "summary": "氯气黄绿色、强氧化性，与水、碱反应生成盐酸与次氯酸盐，是消毒与漂白的化学基础。",
+      "tags": [
+        "氯气",
+        "漂白",
+        "次氯酸"
+      ],
+      "formulas": [
+        "MnO₂ + 4HCl(浓) → MnCl₂ + Cl₂↑ + 2H₂O"
+      ],
+      "visualKind": "apparatus",
+      "visualRef": "cl2",
+      "visualLab": "viz/cl2",
+      "related": [
+        "elements.halogen",
+        "elements.gas-prep",
+        "lab.apparatus"
+      ]
+    },
+    {
+      "id": "elements.flame-test",
+      "domain": "元素化合物",
+      "subdomain": "元素检验",
+      "levels": [
+        "高中",
+        "A-Level"
+      ],
+      "title": {
+        "zh": "焰色试验",
+        "en": "Flame tests"
+      },
+      "summary": "某些金属或其化合物在火焰中灼烧呈现特征颜色，用于定性检验，属于物理变化。",
+      "tags": [
+        "焰色",
+        "检验",
+        "光谱"
+      ],
+      "formulas": [],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "structure.spectra",
+        "lab.safety",
+        "elements.sodium"
+      ]
+    },
+    {
+      "id": "elements.gas-prep",
+      "domain": "元素化合物",
+      "subdomain": "气体制备",
+      "levels": [
+        "高中",
+        "A-Level"
+      ],
+      "title": {
+        "zh": "常见气体的实验室制备",
+        "en": "Laboratory preparation of common gases"
+      },
+      "summary": "O₂、H₂、CO₂、Cl₂、NH₃、SO₂ 等气体的制备，需按反应物状态与条件选择发生装置，再选收集与尾气处理。",
+      "tags": [
+        "气体制备",
+        "收集",
+        "尾气"
+      ],
+      "formulas": [
+        "2KClO₃ → 2KCl + 3O₂↑ (MnO₂, Δ)"
+      ],
+      "visualKind": "apparatus",
+      "visualRef": "cl2",
+      "visualLab": "viz/cl2",
+      "related": [
+        "elements.chlorine",
+        "elements.nitrogen",
+        "lab.apparatus",
+        "lab.gas-collection"
+      ]
+    },
+    {
+      "id": "elements.halogen",
+      "domain": "元素化合物",
+      "subdomain": "卤族元素",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "卤素性质的递变",
+        "en": "Trends in halogen properties"
+      },
+      "summary": "从 F 到 I，原子半径增大、氧化性减弱、氢化物稳定性下降、氢卤酸酸性增强。",
+      "tags": [
+        "卤素",
+        "氧化性",
+        "置换"
+      ],
+      "formulas": [
+        "Cl₂ + 2NaBr → 2NaCl + Br₂"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "elements.chlorine",
+        "structure.periodic-trend",
+        "reaction.ionic-equation"
+      ]
+    },
+    {
+      "id": "elements.iron",
+      "domain": "元素化合物",
+      "subdomain": "过渡金属",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "铁及其化合物",
+        "en": "Iron and its compounds"
+      },
+      "summary": "铁有 +2、+3 两种常见价态，Fe²⁺ 易被氧化为 Fe³⁺，Fe³⁺ 遇 SCN⁻ 显血红色。",
+      "tags": [
+        "铁",
+        "Fe2+",
+        "Fe3+",
+        "检验"
+      ],
+      "formulas": [
+        "Fe³⁺ + 3SCN⁻ ⇌ Fe(SCN)₃ (血红色)"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.redox",
+        "electro.corrosion",
+        "elements.metal-activity"
+      ]
+    },
+    {
+      "id": "elements.metal-activity",
+      "domain": "元素化合物",
+      "subdomain": "金属通性",
+      "levels": [
+        "初中",
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "金属活动性顺序",
+        "en": "Metal activity series"
+      },
+      "summary": "K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au 的排序，决定金属能否置换、能否与酸反应。",
+      "tags": [
+        "金属活动性",
+        "置换",
+        "冶炼"
+      ],
+      "formulas": [
+        "Zn + CuSO₄ → ZnSO₄ + Cu"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "elements.iron",
+        "electro.galvanic",
+        "reaction.redox"
+      ]
+    },
+    {
+      "id": "elements.nitrogen",
+      "domain": "元素化合物",
+      "subdomain": "氮族元素",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "氮及其化合物",
+        "en": "Nitrogen and its compounds"
+      },
+      "summary": "N₂ 键能极大而稳定；NH₃ 是弱碱与重要化工原料；硝酸具有强氧化性，浓、稀产物不同。",
+      "tags": [
+        "氮",
+        "氨",
+        "硝酸"
+      ],
+      "formulas": [
+        "4NH₃ + 5O₂ → 4NO + 6H₂O (催化氧化)"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "nh3",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "elements.gas-prep",
+        "reaction.equilibrium",
+        "reaction.le-chatelier"
+      ]
+    },
+    {
+      "id": "elements.silicon",
+      "domain": "元素化合物",
+      "subdomain": "碳族元素",
+      "levels": [
+        "高中",
+        "A-Level"
+      ],
+      "title": {
+        "zh": "硅及其化合物",
+        "en": "Silicon and its compounds"
+      },
+      "summary": "晶体硅是半导体，SiO₂ 是共价晶体，硅酸盐是玻璃、水泥、陶瓷的基础。",
+      "tags": [
+        "硅",
+        "二氧化硅",
+        "硅酸盐"
+      ],
+      "formulas": [
+        "SiO₂ + Na₂CO₃ → Na₂SiO₃ + CO₂↑"
+      ],
+      "visualKind": "crystal",
+      "visualRef": "",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.crystal-types",
+        "elements.carbon"
+      ]
+    },
+    {
+      "id": "elements.sodium",
+      "domain": "元素化合物",
+      "subdomain": "碱金属",
+      "levels": [
+        "初中",
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "钠及其化合物",
+        "en": "Sodium and its compounds"
+      },
+      "summary": "钠极活泼，与水剧烈反应生成 NaOH 与 H₂；Na₂O₂ 是强氧化剂，与水和 CO₂ 反应放出 O₂。",
+      "tags": [
+        "钠",
+        "过氧化钠",
+        "碳酸钠"
+      ],
+      "formulas": [
+        "2Na + O₂ → Na₂O₂ (点燃)"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "elements.metal-activity",
+        "elements.gas-prep",
+        "reaction.ionic-equation"
+      ]
+    },
+    {
+      "id": "elements.sulfur",
+      "domain": "元素化合物",
+      "subdomain": "氧族元素",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "硫及其化合物",
+        "en": "Sulfur and its compounds"
+      },
+      "summary": "SO₂ 既有还原性又有氧化性，是形成酸雨的主要前体；浓硫酸具有吸水性、脱水性与强氧化性。",
+      "tags": [
+        "硫",
+        "二氧化硫",
+        "浓硫酸"
+      ],
+      "formulas": [
+        "Cu + 2H₂SO₄(浓) → CuSO₄ + SO₂↑ + 2H₂O"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.redox",
+        "reaction.equilibrium",
+        "lab.error-analysis"
+      ]
+    },
+    {
+      "id": "lab.apparatus",
+      "domain": "化学实验",
+      "subdomain": "常用仪器",
+      "levels": [
+        "初中",
+        "高中"
+      ],
+      "title": {
+        "zh": "常用仪器与使用规范",
+        "en": "Common apparatus and correct use"
+      },
+      "summary": "识别试管、烧杯、锥形瓶、容量瓶、分液漏斗、冷凝管等仪器，并掌握加热、量取、分离各自的规范。",
+      "tags": [
+        "仪器",
+        "容量瓶",
+        "加热"
+      ],
+      "formulas": [],
+      "visualKind": "apparatus",
+      "visualRef": "viz/cl2/cl2-setup.svg",
+      "visualLab": "interactive/teachkit",
+      "related": [
+        "lab.safety",
+        "lab.titration",
+        "lab.separation"
+      ]
+    },
+    {
+      "id": "lab.distillation",
+      "domain": "化学实验",
+      "subdomain": "物质分离提纯",
+      "levels": [
+        "高中"
+      ],
+      "title": {
+        "zh": "蒸馏与分馏",
+        "en": "Distillation and fractional distillation"
+      },
+      "summary": "利用沸点差异分离互溶液体；温度计水银球置于蒸馏烧瓶支管口，冷凝水下进上出。",
+      "tags": [
+        "蒸馏",
+        "分馏",
+        "沸点"
+      ],
+      "formulas": [],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "interactive/teachkit",
+      "related": [
+        "lab.separation",
+        "lab.extraction",
+        "organic.ester"
+      ]
+    },
+    {
+      "id": "lab.error-analysis",
+      "domain": "化学实验",
+      "subdomain": "误差分析",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "实验误差分析",
+        "en": "Experimental error analysis"
+      },
+      "summary": "把操作偏差对应到测量量，再判断结果偏高还是偏低；区分系统误差与偶然误差。",
+      "tags": [
+        "误差",
+        "系统误差",
+        "偶然误差"
+      ],
+      "formulas": [
+        "相对误差 = |测量值 − 真实值| / 真实值 × 100%"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "lab.titration",
+        "lab.safety",
+        "reaction.mole"
+      ]
+    },
+    {
+      "id": "lab.extraction",
+      "domain": "化学实验",
+      "subdomain": "物质分离提纯",
+      "levels": [
+        "高中"
+      ],
+      "title": {
+        "zh": "萃取与分液",
+        "en": "Extraction and separation of liquid layers"
+      },
+      "summary": "用溶质在两种互不相溶溶剂中溶解度不同进行萃取，再用分液漏斗分离两层液体。",
+      "tags": [
+        "萃取",
+        "分液",
+        "溶解度"
+      ],
+      "formulas": [],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "interactive/teachkit",
+      "related": [
+        "lab.separation",
+        "structure.polarity",
+        "elements.halogen"
+      ]
+    },
+    {
+      "id": "lab.gas-collection",
+      "domain": "化学实验",
+      "subdomain": "气体制备",
+      "levels": [
+        "初中",
+        "高中"
+      ],
+      "title": {
+        "zh": "气体制备与收集",
+        "en": "Gas preparation and collection"
+      },
+      "summary": "依据反应物状态与条件选发生装置，依据密度与溶解性选收集方法：排水法、向上或向下排空气法。",
+      "tags": [
+        "气体制备",
+        "收集",
+        "装置"
+      ],
+      "formulas": [
+        "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑"
+      ],
+      "visualKind": "apparatus",
+      "visualRef": "viz/cl2/cl2-setup.svg",
+      "visualLab": "interactive/teachkit",
+      "related": [
+        "elements.gas-prep",
+        "elements.carbon",
+        "lab.apparatus"
+      ]
+    },
+    {
+      "id": "lab.safety",
+      "domain": "化学实验",
+      "subdomain": "实验安全",
+      "levels": [
+        "初中",
+        "高中"
+      ],
+      "title": {
+        "zh": "实验安全与事故处理",
+        "en": "Laboratory safety and accident response"
+      },
+      "summary": "遵守「不闻不尝不触」原则，掌握酸碱灼伤、起火、泄漏、玻璃割伤的基本处理。",
+      "tags": [
+        "安全",
+        "灼伤",
+        "灭火"
+      ],
+      "formulas": [],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "lab.apparatus",
+        "elements.sulfur",
+        "lab.error-analysis"
+      ]
+    },
+    {
+      "id": "lab.separation",
+      "domain": "化学实验",
+      "subdomain": "物质分离提纯",
+      "levels": [
+        "初中",
+        "高中"
+      ],
+      "title": {
+        "zh": "过滤、结晶与升华",
+        "en": "Filtration, crystallisation and sublimation"
+      },
+      "summary": "依据物质性质差异选择分离方法：过滤分离固液、结晶分离溶解度差异、升华分离易升华固体。",
+      "tags": [
+        "过滤",
+        "结晶",
+        "分离"
+      ],
+      "formulas": [],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "interactive/teachkit",
+      "related": [
+        "lab.distillation",
+        "lab.extraction",
+        "structure.solubility-rule"
+      ]
+    },
+    {
+      "id": "lab.titration",
+      "domain": "化学实验",
+      "subdomain": "定量实验",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "酸碱中和滴定",
+        "en": "Acid–base titration"
+      },
+      "summary": "用已知浓度标准液滴定待测液，依据指示剂变色判断终点，由 c₁V₁ = c₂V₂（按系数）求浓度。",
+      "tags": [
+        "滴定",
+        "终点",
+        "指示剂"
+      ],
+      "formulas": [
+        "c(待测) = c(标准)·V(标准)·系数比 / V(待测)"
+      ],
+      "visualKind": "apparatus",
+      "visualRef": "",
+      "visualLab": "interactive/teachkit",
+      "related": [
+        "reaction.ph",
+        "lab.apparatus",
+        "lab.error-analysis"
+      ]
+    },
+    {
+      "id": "organic.alcohol",
+      "domain": "有机化学",
+      "subdomain": "烃的衍生物",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "醇",
+        "en": "Alcohols"
+      },
+      "summary": "含羟基 —OH，可发生取代、消去、氧化与酯化；羟基氢显弱酸性，与钠反应放出 H₂。",
+      "tags": [
+        "醇",
+        "催化氧化",
+        "消去"
+      ],
+      "formulas": [
+        "2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂↑"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "organic.aldehyde",
+        "organic.ester",
+        "organic.haloalkane"
+      ]
+    },
+    {
+      "id": "organic.aldehyde",
+      "domain": "有机化学",
+      "subdomain": "烃的衍生物",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "醛",
+        "en": "Aldehydes"
+      },
+      "summary": "含醛基 —CHO，既有氧化性又有还原性，可被银氨溶液或新制 Cu(OH)₂ 氧化。",
+      "tags": [
+        "醛",
+        "银镜反应",
+        "氧化"
+      ],
+      "formulas": [
+        "RCHO + 2Ag(NH₃)₂OH → RCOONH₄ + 2Ag↓ + 3NH₃ + H₂O"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "organic.alcohol",
+        "organic.carboxylic",
+        "organic.ester"
+      ]
+    },
+    {
+      "id": "organic.alkane",
+      "domain": "有机化学",
+      "subdomain": "烃",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "烷烃",
+        "en": "Alkanes"
+      },
+      "summary": "饱和链烃，碳原子 sp³ 杂化，主要发生取代反应与燃烧，化学性质稳定。",
+      "tags": [
+        "烷烃",
+        "取代",
+        "自由基"
+      ],
+      "formulas": [
+        "CH₄ + Cl₂ → CH₃Cl + HCl (光照)"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "ch4",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "organic.hydrocarbon",
+        "organic.isomerism",
+        "reaction.activation-energy"
+      ]
+    },
+    {
+      "id": "organic.alkene",
+      "domain": "有机化学",
+      "subdomain": "烃",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "烯烃",
+        "en": "Alkenes"
+      },
+      "summary": "含 C=C 双键，sp² 杂化，易发生加成、加聚与氧化反应，能发生顺反异构。",
+      "tags": [
+        "烯烃",
+        "加成",
+        "加聚"
+      ],
+      "formulas": [
+        "CH₂=CH₂ + Br₂ → CH₂BrCH₂Br"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "c2h4",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "organic.alkyne",
+        "organic.polymer",
+        "structure.hybridization"
+      ]
+    },
+    {
+      "id": "organic.alkyne",
+      "domain": "有机化学",
+      "subdomain": "烃",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "炔烃",
+        "en": "Alkynes"
+      },
+      "summary": "含 C≡C 三键，sp 杂化，直线构型，可发生加成与加聚；乙炔是重要化工原料。",
+      "tags": [
+        "炔烃",
+        "三键",
+        "乙炔"
+      ],
+      "formulas": [
+        "CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "c2h2",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "organic.alkene",
+        "structure.hybridization",
+        "elements.carbon"
+      ]
+    },
+    {
+      "id": "organic.aromatic",
+      "domain": "有机化学",
+      "subdomain": "芳香烃",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "芳香烃与苯",
+        "en": "Aromatic hydrocarbons and benzene"
+      },
+      "summary": "苯是平面正六边形、大 π 键离域结构，化学性质介于单双键之间，易取代、难加成、难氧化。",
+      "tags": [
+        "苯",
+        "芳香性",
+        "取代"
+      ],
+      "formulas": [
+        "C₆H₆ + Br₂ → C₆H₅Br + HBr (FeBr₃)"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "c6h6",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "organic.hydrocarbon",
+        "organic.isomerism",
+        "structure.hybridization"
+      ]
+    },
+    {
+      "id": "organic.carboxylic",
+      "domain": "有机化学",
+      "subdomain": "烃的衍生物",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "羧酸",
+        "en": "Carboxylic acids"
+      },
+      "summary": "含羧基 —COOH，显酸性但弱于强酸，可发生酯化；羧基中羟基氢电离，碳氧双键不被加成。",
+      "tags": [
+        "羧酸",
+        "酸性",
+        "酯化"
+      ],
+      "formulas": [
+        "CH₃COOH + CH₃CH₂OH ⇌ CH₃COOCH₂CH₃ + H₂O"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "organic.ester",
+        "reaction.ionization",
+        "organic.aldehyde"
+      ]
+    },
+    {
+      "id": "organic.ester",
+      "domain": "有机化学",
+      "subdomain": "烃的衍生物",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "酯与酯化反应",
+        "en": "Esters and esterification"
+      },
+      "summary": "羧酸与醇在浓硫酸催化下生成酯和水；酯可水解（酸性或碱性），碱性水解不可逆。",
+      "tags": [
+        "酯",
+        "酯化",
+        "水解"
+      ],
+      "formulas": [
+        "RCOOR' + NaOH → RCOONa + R'OH"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "organic.carboxylic",
+        "organic.alcohol",
+        "lab.distillation"
+      ]
+    },
+    {
+      "id": "organic.haloalkane",
+      "domain": "有机化学",
+      "subdomain": "烃的衍生物",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "卤代烃",
+        "en": "Haloalkanes"
+      },
+      "summary": "C—X 键极性较强，易发生取代（水解、醇解）与消去反应，是重要的有机合成中间体。",
+      "tags": [
+        "卤代烃",
+        "水解",
+        "消去"
+      ],
+      "formulas": [
+        "CH₃CH₂Br + NaOH → CH₃CH₂OH + NaBr"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "organic.alcohol",
+        "organic.alkene",
+        "reaction.ionic-equation"
+      ]
+    },
+    {
+      "id": "organic.hydrocarbon",
+      "domain": "有机化学",
+      "subdomain": "烃",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "烃的分类与通式",
+        "en": "Classification and general formulas of hydrocarbons"
+      },
+      "summary": "烃只含碳氢，按碳骨架分为链烃与环烃，按不饱和度分为烷、烯、炔、芳香烃，各有通式。",
+      "tags": [
+        "烃",
+        "通式",
+        "不饱和度"
+      ],
+      "formulas": [
+        "Ω = (2C + 2 − H)/2"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "organic.alkane",
+        "organic.alkene",
+        "organic.isomerism"
+      ]
+    },
+    {
+      "id": "organic.isomerism",
+      "domain": "有机化学",
+      "subdomain": "同分异构",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "同分异构现象",
+        "en": "Isomerism"
+      },
+      "summary": "分子式相同而结构不同：碳骨架异构、位置异构、官能团异构，以及顺反、对映等立体异构。",
+      "tags": [
+        "同分异构",
+        "枚举",
+        "立体异构"
+      ],
+      "formulas": [],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "organic.hydrocarbon",
+        "organic.aromatic",
+        "organic.alkene"
+      ]
+    },
+    {
+      "id": "organic.polymer",
+      "domain": "有机化学",
+      "subdomain": "高分子",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "高分子与聚合反应",
+        "en": "Polymers and polymerisation"
+      },
+      "summary": "加聚反应由含双键单体加成聚合，缩聚反应由双官能团单体脱去小分子聚合。",
+      "tags": [
+        "高分子",
+        "加聚",
+        "缩聚"
+      ],
+      "formulas": [
+        "n CH₂=CH₂ → [—CH₂—CH₂—]ₙ"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "organic.alkene",
+        "organic.ester",
+        "structure.covalent-bond"
+      ]
+    },
+    {
+      "id": "reaction.activation-energy",
+      "domain": "化学反应原理",
+      "subdomain": "反应速率",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "活化能与催化剂",
+        "en": "Activation energy and catalysts"
+      },
+      "summary": "只有能量达到活化能的分子碰撞才能反应；催化剂通过降低活化能加快反应，自身不被消耗。",
+      "tags": [
+        "活化能",
+        "催化剂",
+        "有效碰撞"
+      ],
+      "formulas": [
+        "k = A·e^(−Ea/RT)（阿伦尼乌斯）"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.rate",
+        "reaction.equilibrium",
+        "reaction.enthalpy"
+      ]
+    },
+    {
+      "id": "reaction.bond-energy",
+      "domain": "化学反应原理",
+      "subdomain": "热化学",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "键能与反应热",
+        "en": "Bond energy and reaction enthalpy"
+      },
+      "summary": "ΔH = 反应物断键吸收的总键能 − 生成物成键放出的总键能；键能越大，断键越难。",
+      "tags": [
+        "键能",
+        "断键",
+        "成键"
+      ],
+      "formulas": [
+        "ΔH = ΣE(断键) − ΣE(成键)"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.enthalpy",
+        "structure.covalent-bond"
+      ]
+    },
+    {
+      "id": "reaction.enthalpy",
+      "domain": "化学反应原理",
+      "subdomain": "热化学",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "反应热与焓变",
+        "en": "Enthalpy change of reaction"
+      },
+      "summary": "恒压下反应的热效应即焓变 ΔH；放热 ΔH < 0，吸热 ΔH > 0，单位 kJ/mol。",
+      "tags": [
+        "焓变",
+        "放热",
+        "吸热"
+      ],
+      "formulas": [
+        "ΔH = ΣH(products) − ΣH(reactants)"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.hess",
+        "reaction.bond-energy",
+        "calc.thermochemical-equation"
+      ]
+    },
+    {
+      "id": "reaction.equilibrium",
+      "domain": "化学反应原理",
+      "subdomain": "化学平衡",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "化学平衡状态",
+        "en": "Chemical equilibrium"
+      },
+      "summary": "可逆反应中正逆反应速率相等、各物质浓度不再变化的状态，是动态平衡。",
+      "tags": [
+        "化学平衡",
+        "动态平衡",
+        "可逆反应"
+      ],
+      "formulas": [],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.le-chatelier",
+        "reaction.equilibrium-constant",
+        "reaction.rate"
+      ]
+    },
+    {
+      "id": "reaction.equilibrium-constant",
+      "domain": "化学反应原理",
+      "subdomain": "化学平衡",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "平衡常数",
+        "en": "Equilibrium constant"
+      },
+      "summary": "一定温度下，生成物浓度幂之积与反应物浓度幂之积的比值为常数 K，只随温度变化。",
+      "tags": [
+        "平衡常数",
+        "K",
+        "Q"
+      ],
+      "formulas": [
+        "K = [C]^c[D]^d / ([A]^a[B]^b)"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.equilibrium",
+        "reaction.le-chatelier",
+        "reaction.ph"
+      ]
+    },
+    {
+      "id": "reaction.hess",
+      "domain": "化学反应原理",
+      "subdomain": "热化学",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "盖斯定律",
+        "en": "Hess's law"
+      },
+      "summary": "反应热只与始态和终态有关、与路径无关，因此可以把多个已知反应方程式相加减求未知 ΔH。",
+      "tags": [
+        "盖斯定律",
+        "路径无关",
+        "生成焓"
+      ],
+      "formulas": [
+        "ΔH = ΣΔHf°(产物) − ΣΔHf°(反应物)"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.enthalpy",
+        "calc.thermochemical-equation"
+      ]
+    },
+    {
+      "id": "reaction.hydrolysis",
+      "domain": "化学反应原理",
+      "subdomain": "水溶液平衡",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "盐类水解",
+        "en": "Salt hydrolysis"
+      },
+      "summary": "盐的离子与水中的 H⁺ 或 OH⁻ 结合，使溶液显酸性或碱性；规律是「谁弱谁水解」。",
+      "tags": [
+        "水解",
+        "盐溶液",
+        "酸碱性"
+      ],
+      "formulas": [
+        "CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.ph",
+        "reaction.ionization",
+        "lab.titration"
+      ]
+    },
+    {
+      "id": "reaction.ionic-equation",
+      "domain": "化学反应原理",
+      "subdomain": "离子反应",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "离子反应与离子方程式",
+        "en": "Ionic reactions and net ionic equations"
+      },
+      "summary": "溶液中实际参加反应的离子用离子方程式表示，需拆写正确、电荷守恒、原子守恒。",
+      "tags": [
+        "离子方程式",
+        "拆写",
+        "复分解"
+      ],
+      "formulas": [
+        "H⁺ + OH⁻ → H₂O",
+        "Ag⁺ + Cl⁻ → AgCl↓"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.redox",
+        "elements.chlorine",
+        "reaction.ksp"
+      ]
+    },
+    {
+      "id": "reaction.ionization",
+      "domain": "化学反应原理",
+      "subdomain": "水溶液平衡",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "弱电解质的电离平衡",
+        "en": "Ionisation equilibrium of weak electrolytes"
+      },
+      "summary": "弱酸、弱碱在水中部分电离，存在电离平衡；电离常数 Ka、Kb 越大，酸性或碱性越强。",
+      "tags": [
+        "电离平衡",
+        "Ka",
+        "同离子效应"
+      ],
+      "formulas": [
+        "Ka = [H⁺][A⁻]/[HA]"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.ph",
+        "reaction.hydrolysis",
+        "reaction.equilibrium-constant"
+      ]
+    },
+    {
+      "id": "reaction.ksp",
+      "domain": "化学反应原理",
+      "subdomain": "水溶液平衡",
+      "levels": [
+        "高中",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "沉淀溶解平衡与 Ksp",
+        "en": "Solubility equilibrium and Ksp"
+      },
+      "summary": "难溶电解质存在溶解平衡，溶度积 Ksp 只随温度变化；Q > Ksp 时生成沉淀。",
+      "tags": [
+        "Ksp",
+        "沉淀",
+        "同离子效应"
+      ],
+      "formulas": [
+        "Ksp(AgCl) = [Ag⁺][Cl⁻]"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.ionic-equation",
+        "reaction.equilibrium-constant",
+        "lab.titration"
+      ]
+    },
+    {
+      "id": "reaction.le-chatelier",
+      "domain": "化学反应原理",
+      "subdomain": "化学平衡",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "勒夏特列原理",
+        "en": "Le Chatelier's principle"
+      },
+      "summary": "改变影响平衡的条件（浓度、压强、温度），平衡向减弱这种改变的方向移动。",
+      "tags": [
+        "勒夏特列",
+        "平衡移动",
+        "压强"
+      ],
+      "formulas": [],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.equilibrium",
+        "reaction.equilibrium-constant",
+        "elements.nitrogen"
+      ]
+    },
+    {
+      "id": "reaction.mole",
+      "domain": "化学反应原理",
+      "subdomain": "化学计量",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "物质的量与摩尔",
+        "en": "Amount of substance and the mole"
+      },
+      "summary": "摩尔是物质的量的单位，1 mol 含 6.02×10²³ 个微粒；物质的量是连接质量、体积、浓度的桥梁。",
+      "tags": [
+        "摩尔",
+        "物质的量",
+        "阿伏加德罗常数"
+      ],
+      "formulas": [
+        "n = m/M = N/N_A = V/V_m = cV"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "calc.concentration",
+        "calc.avogadro",
+        "calc.gas-law"
+      ]
+    },
+    {
+      "id": "reaction.ph",
+      "domain": "化学反应原理",
+      "subdomain": "水溶液平衡",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "pH 与溶液酸碱性",
+        "en": "pH and acidity"
+      },
+      "summary": "pH = −lg[H⁺]；25 ℃ 时 pH + pOH = 14，pH < 7 酸性、= 7 中性、> 7 碱性。",
+      "tags": [
+        "pH",
+        "Kw",
+        "酸碱性"
+      ],
+      "formulas": [
+        "pH = −lg[H⁺]",
+        "pH + pOH = 14 (25 ℃)"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.ionization",
+        "reaction.hydrolysis",
+        "lab.titration"
+      ]
+    },
+    {
+      "id": "reaction.rate",
+      "domain": "化学反应原理",
+      "subdomain": "反应速率",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "化学反应速率",
+        "en": "Reaction rate"
+      },
+      "summary": "速率用单位时间内反应物浓度减少或产物浓度增加表示，受浓度、压强、温度、催化剂、表面积影响。",
+      "tags": [
+        "速率",
+        "浓度",
+        "温度",
+        "催化剂"
+      ],
+      "formulas": [
+        "v = Δc/Δt"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.activation-energy",
+        "reaction.equilibrium",
+        "lab.error-analysis"
+      ]
+    },
+    {
+      "id": "reaction.redox",
+      "domain": "化学反应原理",
+      "subdomain": "氧化还原",
+      "levels": [
+        "初中",
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "氧化还原反应",
+        "en": "Redox reactions"
+      },
+      "summary": "本质是电子转移：失去电子被氧化、化合价升高；得到电子被还原、化合价降低。",
+      "tags": [
+        "氧化还原",
+        "电子转移",
+        "配平"
+      ],
+      "formulas": [
+        "Zn - 2e⁻ → Zn²⁺",
+        "Cu²⁺ + 2e⁻ → Cu"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "electro.galvanic",
+        "elements.iron",
+        "reaction.ionic-equation"
+      ]
+    },
+    {
+      "id": "reaction.stoichiometry",
+      "domain": "化学反应原理",
+      "subdomain": "化学计量",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "化学计量与过量判断",
+        "en": "Stoichiometry and limiting reagents"
+      },
+      "summary": "按化学方程式系数比计算，先判断哪种反应物不足（限量试剂），再以它为准计算产物。",
+      "tags": [
+        "化学计量",
+        "限量试剂",
+        "产率"
+      ],
+      "formulas": [
+        "aA + bB → cC: n(C) = (n(A)/a)×c"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "reaction.mole",
+        "calc.yield",
+        "reaction.equilibrium"
+      ]
+    },
+    {
+      "id": "structure.atom-model",
+      "domain": "物质结构",
+      "subdomain": "原子结构",
+      "levels": [
+        "初中",
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "原子模型的演进",
+        "en": "Evolution of atomic models"
+      },
+      "summary": "从道尔顿实心球到量子力学电子云，每一次模型更替都是因为旧模型无法解释新实验事实。",
+      "tags": [
+        "原子",
+        "模型",
+        "科学史"
+      ],
+      "formulas": [],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "structure.electron-config",
+        "structure.spectra"
+      ]
+    },
+    {
+      "id": "structure.coordination",
+      "domain": "物质结构",
+      "subdomain": "配合物",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "配合物与配位键",
+        "en": "Coordination compounds"
+      },
+      "summary": "中心离子（或原子）与配体通过配位键形成配合物，配位数与几何构型决定其性质与颜色。",
+      "tags": [
+        "配合物",
+        "配位键",
+        "颜色"
+      ],
+      "formulas": [
+        "[Cu(NH₃)₄]²⁺",
+        "[Fe(SCN)]²⁺"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.crystal-types",
+        "reaction.ionic-equation"
+      ]
+    },
+    {
+      "id": "structure.covalent-bond",
+      "domain": "物质结构",
+      "subdomain": "化学键",
+      "levels": [
+        "初中",
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "共价键",
+        "en": "Covalent bond"
+      },
+      "summary": "原子间通过共用电子对结合，具有方向性和饱和性，分为 σ 键与 π 键。",
+      "tags": [
+        "共价键",
+        "σ键",
+        "π键"
+      ],
+      "formulas": [
+        "H₂: H—H (σ)",
+        "N₂: N≡N (1σ + 2π)"
+      ],
+      "visualKind": "molecule",
+      "visualRef": "n2",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.polarity",
+        "structure.hybridization",
+        "reaction.bond-energy"
+      ]
+    },
+    {
+      "id": "structure.crystal-types",
+      "domain": "物质结构",
+      "subdomain": "晶体",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "四类晶体",
+        "en": "Four types of crystals"
+      },
+      "summary": "离子晶体、共价晶体、分子晶体、金属晶体，按构成微粒与作用力区分，性质差异明显。",
+      "tags": [
+        "晶体",
+        "熔点",
+        "导电性"
+      ],
+      "formulas": [],
+      "visualKind": "crystal",
+      "visualRef": "diamond",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.ionic-bond",
+        "structure.metallic-bond",
+        "structure.intermolecular"
+      ]
+    },
+    {
+      "id": "structure.electron-config",
+      "domain": "物质结构",
+      "subdomain": "原子结构",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "核外电子排布",
+        "en": "Electron configuration"
+      },
+      "summary": "电子按能量由低到高填充轨道，遵循构造原理、泡利不相容原理和洪特规则。",
+      "tags": [
+        "电子排布",
+        "能级",
+        "轨道"
+      ],
+      "formulas": [
+        "1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ (K)"
+      ],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "structure.periodic-trend",
+        "structure.spectra"
+      ]
+    },
+    {
+      "id": "structure.hybridization",
+      "domain": "物质结构",
+      "subdomain": "分子构型",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "杂化轨道",
+        "en": "Orbital hybridisation"
+      },
+      "summary": "中心原子的价层轨道重新组合成等价杂化轨道，用于解释甲烷四面体、乙烯平面、乙炔直线等构型。",
+      "tags": [
+        "杂化",
+        "sp3",
+        "sp2",
+        "sp"
+      ],
+      "formulas": [],
+      "visualKind": "molecule",
+      "visualRef": "c2h4",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.vsepr",
+        "organic.alkene",
+        "organic.alkyne"
+      ]
+    },
+    {
+      "id": "structure.intermolecular",
+      "domain": "物质结构",
+      "subdomain": "分子间作用力",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "分子间作用力与氢键",
+        "en": "Intermolecular forces and hydrogen bonding"
+      },
+      "summary": "色散力、取向力、诱导力与氢键决定物质的熔沸点、溶解性和黏度，强度远小于化学键。",
+      "tags": [
+        "氢键",
+        "色散力",
+        "沸点"
+      ],
+      "formulas": [],
+      "visualKind": "molecule",
+      "visualRef": "h2o",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.polarity",
+        "structure.solubility-rule",
+        "lab.distillation"
+      ]
+    },
+    {
+      "id": "structure.ionic-bond",
+      "domain": "物质结构",
+      "subdomain": "化学键",
+      "levels": [
+        "初中",
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "离子键",
+        "en": "Ionic bond"
+      },
+      "summary": "活泼金属与活泼非金属之间通过电子转移形成阴阳离子，靠静电作用结合。",
+      "tags": [
+        "离子键",
+        "晶格能"
+      ],
+      "formulas": [
+        "NaCl → Na⁺ + Cl⁻"
+      ],
+      "visualKind": "crystal",
+      "visualRef": "nacl",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.crystal-types",
+        "structure.metallic-bond"
+      ]
+    },
+    {
+      "id": "structure.metallic-bond",
+      "domain": "物质结构",
+      "subdomain": "金属键",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "金属键与金属晶体",
+        "en": "Metallic bonding"
+      },
+      "summary": "金属阳离子浸在自由电子「海」中，靠静电作用结合，解释导电、导热与延展性。",
+      "tags": [
+        "金属键",
+        "导电",
+        "延展性"
+      ],
+      "formulas": [],
+      "visualKind": "crystal",
+      "visualRef": "cu",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.crystal-types",
+        "electro.galvanic"
+      ]
+    },
+    {
+      "id": "structure.periodic-trend",
+      "domain": "物质结构",
+      "subdomain": "元素周期律",
+      "levels": [
+        "初中",
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "元素周期律",
+        "en": "Periodic trends"
+      },
+      "summary": "原子半径、电离能、电负性、金属性随原子序数呈周期性变化，根源是核电荷与电子层结构的重复。",
+      "tags": [
+        "周期律",
+        "电负性",
+        "电离能"
+      ],
+      "formulas": [],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "structure.electron-config",
+        "elements.metal-activity"
+      ]
+    },
+    {
+      "id": "structure.polarity",
+      "domain": "物质结构",
+      "subdomain": "化学键",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "键的极性与分子极性",
+        "en": "Bond and molecular polarity"
+      },
+      "summary": "键的极性看电负性差，分子的极性还要看空间构型是否对称。",
+      "tags": [
+        "极性",
+        "电负性",
+        "偶极矩"
+      ],
+      "formulas": [],
+      "visualKind": "molecule",
+      "visualRef": "h2o",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.vsepr",
+        "structure.intermolecular",
+        "structure.solubility-rule"
+      ]
+    },
+    {
+      "id": "structure.solubility-rule",
+      "domain": "物质结构",
+      "subdomain": "溶解性",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "相似相溶与溶解性",
+        "en": "Like dissolves like"
+      },
+      "summary": "极性溶质易溶于极性溶剂，非极性溶质易溶于非极性溶剂；溶解还受氢键与熵驱动。",
+      "tags": [
+        "溶解性",
+        "相似相溶",
+        "水合"
+      ],
+      "formulas": [],
+      "visualKind": "diagram",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "structure.polarity",
+        "structure.intermolecular",
+        "lab.extraction"
+      ]
+    },
+    {
+      "id": "structure.spectra",
+      "domain": "物质结构",
+      "subdomain": "原子结构",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "原子光谱与能级跃迁",
+        "en": "Atomic spectra and transitions"
+      },
+      "summary": "电子在分立能级间跃迁，吸收或发射特定频率的光，形成线状光谱，是元素定性分析的依据。",
+      "tags": [
+        "光谱",
+        "能级",
+        "焰色"
+      ],
+      "formulas": [
+        "ΔE = hν = hc/λ"
+      ],
+      "visualKind": "chart",
+      "visualRef": "",
+      "visualLab": "",
+      "related": [
+        "structure.electron-config",
+        "elements.flame-test"
+      ]
+    },
+    {
+      "id": "structure.vsepr",
+      "domain": "物质结构",
+      "subdomain": "分子构型",
+      "levels": [
+        "高中",
+        "AP",
+        "A-Level",
+        "IB"
+      ],
+      "title": {
+        "zh": "VSEPR 与分子构型",
+        "en": "VSEPR and molecular geometry"
+      },
+      "summary": "价层电子对互斥理论通过「电子对数」预测分子空间构型，孤对电子会压缩键角。",
+      "tags": [
+        "VSEPR",
+        "构型",
+        "键角"
+      ],
+      "formulas": [],
+      "visualKind": "molecule",
+      "visualRef": "nh3",
+      "visualLab": "3d/molecular-lab",
+      "related": [
+        "structure.hybridization",
+        "structure.polarity"
+      ]
+    }
+  ]
+}

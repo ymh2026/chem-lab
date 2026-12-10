@@ -1,0 +1,33 @@
+# 依赖与缓存
+node_modules/
+.deps/
+.npmcache/
+npmcache/
+.pnpm-store/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+*.blend1
+
+# 构建产物与大文件（按需保留成品）
+*.log
+*.zip
+*.msi
+*.dmg
+*.exe
+*.bundle
+dist/*.map
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 本地临时
+_tmp/
+tmp/
+*.tmp

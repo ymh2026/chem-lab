@@ -1,0 +1,567 @@
+{
+  "generated_by": "RDKit ETKDGv3 + MMFF94",
+  "molecules": [
+    {
+      "slug": "h2o",
+      "ok": true,
+      "name": "水",
+      "formula": "H2O",
+      "group": "无机",
+      "note": "V 形，键角约 104.5°",
+      "atoms": 3,
+      "bonds": 2,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.0,
+      "file": "molecules/h2o.sdf"
+    },
+    {
+      "slug": "nh3",
+      "ok": true,
+      "name": "氨",
+      "formula": "H3N",
+      "group": "无机",
+      "note": "三角锥形，键角约 107°",
+      "atoms": 4,
+      "bonds": 3,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.453,
+      "file": "molecules/nh3.sdf"
+    },
+    {
+      "slug": "co2",
+      "ok": true,
+      "name": "二氧化碳",
+      "formula": "CO2",
+      "group": "无机",
+      "note": "直线形，非极性分子",
+      "atoms": 3,
+      "bonds": 2,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.0,
+      "file": "molecules/co2.sdf"
+    },
+    {
+      "slug": "so2",
+      "ok": true,
+      "name": "二氧化硫",
+      "formula": "O2S",
+      "group": "无机",
+      "note": "V 形，极性分子",
+      "atoms": 3,
+      "bonds": 2,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.0,
+      "file": "molecules/so2.sdf"
+    },
+    {
+      "slug": "so3",
+      "ok": true,
+      "name": "三氧化硫",
+      "formula": "O3S",
+      "group": "无机",
+      "note": "平面三角形",
+      "atoms": 4,
+      "bonds": 3,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.846,
+      "file": "molecules/so3.sdf"
+    },
+    {
+      "slug": "h2s",
+      "ok": true,
+      "name": "硫化氢",
+      "formula": "H2S",
+      "group": "无机",
+      "note": "V 形，与水分子构型相似",
+      "atoms": 3,
+      "bonds": 2,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.0,
+      "file": "molecules/h2s.sdf"
+    },
+    {
+      "slug": "hcl",
+      "ok": true,
+      "name": "氯化氢",
+      "formula": "HCl",
+      "group": "无机",
+      "note": "直线形，极性共价键",
+      "atoms": 2,
+      "bonds": 1,
+      "forcefield": "UFF",
+      "planarity_z": 0.0,
+      "file": "molecules/hcl.sdf"
+    },
+    {
+      "slug": "h2o2",
+      "ok": true,
+      "name": "过氧化氢",
+      "formula": "H2O2",
+      "group": "无机",
+      "note": "非平面结构，两个 O—H 不在同一平面",
+      "atoms": 4,
+      "bonds": 3,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.739,
+      "file": "molecules/h2o2.sdf"
+    },
+    {
+      "slug": "n2",
+      "ok": true,
+      "name": "氮气",
+      "formula": "N2",
+      "group": "无机",
+      "note": "三键，键能很大",
+      "atoms": 2,
+      "bonds": 1,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.0,
+      "file": "molecules/n2.sdf"
+    },
+    {
+      "slug": "o2",
+      "ok": true,
+      "name": "氧气",
+      "formula": "O2",
+      "group": "无机",
+      "note": "双键",
+      "atoms": 2,
+      "bonds": 1,
+      "forcefield": "UFF",
+      "planarity_z": 0.0,
+      "file": "molecules/o2.sdf"
+    },
+    {
+      "slug": "cl2",
+      "ok": true,
+      "name": "氯气",
+      "formula": "Cl2",
+      "group": "无机",
+      "note": "非极性共价键",
+      "atoms": 2,
+      "bonds": 1,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.0,
+      "file": "molecules/cl2.sdf"
+    },
+    {
+      "slug": "h2so4",
+      "ok": true,
+      "name": "硫酸",
+      "formula": "H2O4S",
+      "group": "无机",
+      "note": "两个羟基 + 两个 S=O",
+      "atoms": 7,
+      "bonds": 6,
+      "forcefield": "MMFF94",
+      "planarity_z": 2.293,
+      "file": "molecules/h2so4.sdf"
+    },
+    {
+      "slug": "hno3",
+      "ok": true,
+      "name": "硝酸",
+      "formula": "HNO3",
+      "group": "无机",
+      "note": "平面结构",
+      "atoms": 5,
+      "bonds": 4,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.865,
+      "file": "molecules/hno3.sdf"
+    },
+    {
+      "slug": "h3po4",
+      "ok": true,
+      "name": "磷酸",
+      "formula": "H3O4P",
+      "group": "无机",
+      "note": "四面体中心的磷",
+      "atoms": 8,
+      "bonds": 7,
+      "forcefield": "MMFF94",
+      "planarity_z": 3.081,
+      "file": "molecules/h3po4.sdf"
+    },
+    {
+      "slug": "ch4",
+      "ok": true,
+      "name": "甲烷",
+      "formula": "CH4",
+      "group": "有机",
+      "note": "正四面体，键角 109°28′",
+      "atoms": 5,
+      "bonds": 4,
+      "forcefield": "MMFF94",
+      "planarity_z": 1.532,
+      "file": "molecules/ch4.sdf"
+    },
+    {
+      "slug": "c2h4",
+      "ok": true,
+      "name": "乙烯",
+      "formula": "C2H4",
+      "group": "有机",
+      "note": "平面结构，含碳碳双键",
+      "atoms": 6,
+      "bonds": 5,
+      "forcefield": "MMFF94",
+      "planarity_z": 1.121,
+      "file": "molecules/c2h4.sdf"
+    },
+    {
+      "slug": "c2h2",
+      "ok": true,
+      "name": "乙炔",
+      "formula": "C2H2",
+      "group": "有机",
+      "note": "直线形，含碳碳三键",
+      "atoms": 4,
+      "bonds": 3,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.729,
+      "file": "molecules/c2h2.sdf"
+    },
+    {
+      "slug": "benzene",
+      "ok": true,
+      "name": "苯",
+      "formula": "C6H6",
+      "group": "有机",
+      "note": "平面正六边形，六个碳碳键完全相同",
+      "atoms": 12,
+      "bonds": 12,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.12,
+      "file": "molecules/benzene.sdf"
+    },
+    {
+      "slug": "toluene",
+      "ok": true,
+      "name": "甲苯",
+      "formula": "C7H8",
+      "group": "有机",
+      "note": "苯环 + 甲基",
+      "atoms": 15,
+      "bonds": 15,
+      "forcefield": "MMFF94",
+      "planarity_z": 1.57,
+      "file": "molecules/toluene.sdf"
+    },
+    {
+      "slug": "phenol",
+      "ok": true,
+      "name": "苯酚",
+      "formula": "C6H6O",
+      "group": "有机",
+      "note": "苯环上连羟基",
+      "atoms": 13,
+      "bonds": 13,
+      "forcefield": "MMFF94",
+      "planarity_z": 1.517,
+      "file": "molecules/phenol.sdf"
+    },
+    {
+      "slug": "bromoethane",
+      "ok": true,
+      "name": "溴乙烷",
+      "formula": "C2H5Br",
+      "group": "有机",
+      "note": "卤代烃，可发生取代和消去",
+      "atoms": 8,
+      "bonds": 7,
+      "forcefield": "MMFF94",
+      "planarity_z": 2.133,
+      "file": "molecules/bromoethane.sdf"
+    },
+    {
+      "slug": "ethanol",
+      "ok": true,
+      "name": "乙醇",
+      "formula": "C2H6O",
+      "group": "有机",
+      "note": "含羟基，能与钠反应",
+      "atoms": 9,
+      "bonds": 8,
+      "forcefield": "MMFF94",
+      "planarity_z": 1.898,
+      "file": "molecules/ethanol.sdf"
+    },
+    {
+      "slug": "acetaldehyde",
+      "ok": true,
+      "name": "乙醛",
+      "formula": "C2H4O",
+      "group": "有机",
+      "note": "含醛基 —CHO",
+      "atoms": 7,
+      "bonds": 6,
+      "forcefield": "MMFF94",
+      "planarity_z": 1.719,
+      "file": "molecules/acetaldehyde.sdf"
+    },
+    {
+      "slug": "acetic_acid",
+      "ok": true,
+      "name": "乙酸",
+      "formula": "C2H4O2",
+      "group": "有机",
+      "note": "含羧基 —COOH",
+      "atoms": 8,
+      "bonds": 7,
+      "forcefield": "MMFF94",
+      "planarity_z": 1.87,
+      "file": "molecules/acetic_acid.sdf"
+    },
+    {
+      "slug": "ethyl_acetate",
+      "ok": true,
+      "name": "乙酸乙酯",
+      "formula": "C4H8O2",
+      "group": "有机",
+      "note": "酯基，水解反应",
+      "atoms": 14,
+      "bonds": 13,
+      "forcefield": "MMFF94",
+      "planarity_z": 2.851,
+      "file": "molecules/ethyl_acetate.sdf"
+    },
+    {
+      "slug": "acetone",
+      "ok": true,
+      "name": "丙酮",
+      "formula": "C3H6O",
+      "group": "有机",
+      "note": "羰基，最简单的酮",
+      "atoms": 10,
+      "bonds": 9,
+      "forcefield": "MMFF94",
+      "planarity_z": 2.803,
+      "file": "molecules/acetone.sdf"
+    },
+    {
+      "slug": "formaldehyde",
+      "ok": true,
+      "name": "甲醛",
+      "formula": "CH2O",
+      "group": "有机",
+      "note": "平面结构，醛基",
+      "atoms": 4,
+      "bonds": 3,
+      "forcefield": "MMFF94",
+      "planarity_z": 0.156,
+      "file": "molecules/formaldehyde.sdf"
+    },
+    {
+      "slug": "glycine",
+      "ok": true,
+      "name": "甘氨酸",
+      "formula": "C2H5NO2",
+      "group": "有机",
+      "note": "最简单的氨基酸，两性",
+      "atoms": 10,
+      "bonds": 9,
+      "forcefield": "MMFF94",
+      "planarity_z": 2.673,
+      "file": "molecules/glycine.sdf"
+    },
+    {
+      "slug": "glucose",
+      "ok": true,
+      "name": "葡萄糖（环状）",
+      "formula": "C6H12O6",
+      "group": "有机",
+      "note": "六元环，多羟基醛",
+      "atoms": 24,
+      "bonds": 24,
+      "forcefield": "MMFF94",
+      "planarity_z": 5.002,
+      "file": "molecules/glucose.sdf"
+    },
+    {
+      "slug": "benzoic_acid",
+      "ok": true,
+      "name": "苯甲酸",
+      "formula": "C7H6O2",
+      "group": "有机",
+      "note": "苯环 + 羧基",
+      "atoms": 15,
+      "bonds": 15,
+      "forcefield": "MMFF94",
+      "planarity_z": 1.849,
+      "file": "molecules/benzoic_acid.sdf"
+    }
+  ],
+  "failed": [],
+  "crystals": [
+    {
+      "slug": "nacl",
+      "ok": true,
+      "name": "氯化钠晶胞",
+      "formula": "NaCl",
+      "group": "晶体",
+      "kind": "离子晶体",
+      "note": "离子晶体；Cl⁻ 位于棱角与面心，Na⁺ 填入八面体空隙，两者配位数均为 6",
+      "cell": [
+        5.6402,
+        5.6402,
+        5.6402
+      ],
+      "angles": [
+        90,
+        90,
+        90
+      ],
+      "supercell": [
+        2,
+        2,
+        2
+      ],
+      "bonded": false,
+      "file": "crystals/nacl.cif",
+      "atoms": 8,
+      "bigFile": "crystals/nacl-big.cif",
+      "atoms_big": 64,
+      "composition": {
+        "Na": 4,
+        "Cl": 4
+      }
+    },
+    {
+      "slug": "diamond",
+      "ok": true,
+      "name": "金刚石晶胞",
+      "formula": "C",
+      "group": "晶体",
+      "kind": "共价晶体",
+      "note": "共价晶体；每个碳以 sp³ 杂化与 4 个碳成键，形成空间网状结构",
+      "cell": [
+        3.567,
+        3.567,
+        3.567
+      ],
+      "angles": [
+        90,
+        90,
+        90
+      ],
+      "supercell": [
+        2,
+        2,
+        2
+      ],
+      "bonded": true,
+      "file": "crystals/diamond.cif",
+      "sdf": "crystals/diamond.sdf",
+      "atoms": 64,
+      "bigFile": "crystals/diamond-big.cif",
+      "sdfBig": "crystals/diamond-big.sdf",
+      "atoms_big": 64,
+      "composition": {
+        "C": 8
+      }
+    },
+    {
+      "slug": "graphite",
+      "ok": true,
+      "name": "石墨层状结构",
+      "formula": "C",
+      "group": "晶体",
+      "kind": "混合晶体",
+      "note": "混合型晶体；层内 sp² 杂化共价键、层间范德华力，可导电",
+      "cell": [
+        2.461,
+        2.461,
+        6.708
+      ],
+      "angles": [
+        90,
+        90,
+        120
+      ],
+      "supercell": [
+        3,
+        3,
+        2
+      ],
+      "bonded": true,
+      "file": "crystals/graphite.cif",
+      "sdf": "crystals/graphite.sdf",
+      "atoms": 36,
+      "bigFile": "crystals/graphite-big.cif",
+      "sdfBig": "crystals/graphite-big.sdf",
+      "atoms_big": 72,
+      "composition": {
+        "C": 4
+      }
+    },
+    {
+      "slug": "copper",
+      "ok": true,
+      "name": "铜的面心立方晶胞",
+      "formula": "Cu",
+      "group": "晶体",
+      "kind": "金属晶体",
+      "note": "金属晶体；面心立方最密堆积，配位数 12",
+      "cell": [
+        3.615,
+        3.615,
+        3.615
+      ],
+      "angles": [
+        90,
+        90,
+        90
+      ],
+      "supercell": [
+        3,
+        3,
+        3
+      ],
+      "bonded": false,
+      "file": "crystals/copper.cif",
+      "atoms": 4,
+      "bigFile": "crystals/copper-big.cif",
+      "atoms_big": 108,
+      "composition": {
+        "Cu": 4
+      }
+    },
+    {
+      "slug": "dry_ice",
+      "ok": true,
+      "name": "干冰晶胞（示意）",
+      "formula": "CO2",
+      "group": "晶体",
+      "kind": "分子晶体",
+      "note": "分子晶体；CO2 分子内为共价键（O=C=O 直线形），分子间靠范德华力；分子取向已理想化",
+      "cell": [
+        5.62,
+        5.62,
+        5.62
+      ],
+      "angles": [
+        90,
+        90,
+        90
+      ],
+      "supercell": [
+        2,
+        2,
+        2
+      ],
+      "bonded": true,
+      "file": "crystals/dry_ice.cif",
+      "sdf": "crystals/dry_ice.sdf",
+      "atoms": 12,
+      "bigFile": "crystals/dry_ice-big.cif",
+      "sdfBig": "crystals/dry_ice-big.sdf",
+      "atoms_big": 96,
+      "composition": {
+        "C": 4,
+        "O": 8
+      }
+    }
+  ],
+  "model_render": {}
+}

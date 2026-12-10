@@ -1,0 +1,60 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 F · 竞标方案</span>
+  <span class="hud-mid">部位 × 手段 任务板</span>
+  <span>P<span class="num">15</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK F / P15</span>
+    <h2>四处结构，各配一种手段——先想清楚为什么</h2>
+  </div>
+  <p class="taskbar-line">目标：给每个部位挑一种防护手段。这里不给对错，只给你这条组合背后的化学依据，判断留给你。</p>
+</section>
+
+<div class="p15">
+  <div class="card p15-board">
+    <div class="p15-grid p15-head">
+      <span class="mono">部位</span>
+      <span class="mono">涂层</span>
+      <span class="mono">牺牲阳极</span>
+      <span class="mono">外加电流</span>
+    </div>
+    <div id="rows"></div>
+  </div>
+
+  <div class="card p15-panel">
+    <h3 class="mono" id="p15-name">水线区钢板</h3>
+    <p class="p15-why" id="p15-why">干湿交替、氧供应充足，腐蚀速率高。涂层把钢与海水隔开，是最直接的一道防线。</p>
+    <p class="p15-note mono" id="p15-note">选一种手段后，这里会给出它的原理与适用条件。</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P15</b> · 竞标任务板</span>
+  <span class="mono">4 部位 × 3 手段 · 依据优先于对错</span>
+</footer>
+
+<style>
+.p15{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(14px,1.8vw,26px);align-items:start}
+.p15-board{padding:0;overflow:hidden}
+.p15-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:0}
+.p15-head span{padding:9px 12px;font-size:10px;letter-spacing:.14em;color:var(--ink-3);
+  border-bottom:1px solid var(--line);text-transform:uppercase}
+.p15-head span:not(:first-child){text-align:center}
+.p15-row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border-bottom:1px solid var(--line)}
+.p15-row:last-child{border-bottom:0}
+.p15-row .p15-p{padding:9px 12px;font-size:12px;color:var(--ink-2);line-height:1.5;
+  display:flex;align-items:center}
+.p15-cell{padding:6px 8px;display:flex;align-items:center;justify-content:center}
+.p15-pick{width:100%;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  color:var(--ink-3);background:transparent;border:1px solid var(--line);border-radius:2px;
+  padding:5px 4px;cursor:pointer;transition:all .15s}
+.p15-pick:hover{border-color:rgba(250,204,21,.45);color:var(--ink-2)}
+.p15-pick.on{border-color:var(--accent);color:var(--accent);background:#151310;
+  box-shadow:0 0 10px rgba(250,204,21,.14)}
+.p15-panel h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em}
+.p15-why{margin:0;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.p15-note{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink-3);margin:10px 0 0}
+@media (max-height:790px){ .p15-row .p15-p,.p15-why{font-size:11.5px} }
+</style>

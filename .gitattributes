@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+# 二进制：不要做换行符转换，也不要按文本 diff
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.pdf  binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.zip  binary
+
+# Windows 脚本保留 CRLF，否则 cmd 解析可能出错
+*.bat  text eol=crlf
+*.cmd  text eol=crlf

@@ -1,0 +1,536 @@
+[
+  {
+    "id": "structure.atom-model",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "原子结构",
+    "levels": ["初中", "高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "原子模型的演进", "en": "Evolution of atomic models" },
+    "summary": {
+      "zh": "从道尔顿实心球到量子力学电子云，每一次模型更替都是因为旧模型无法解释新实验事实。",
+      "en": "From Dalton's solid sphere to the quantum-mechanical electron cloud, each model replaced the last because new experimental evidence could not be explained."
+    },
+    "keyPoints": {
+      "zh": [
+        "道尔顿实心球 → 汤姆孙枣糕模型（发现电子）→ 卢瑟福核式模型（α 粒子散射）→ 玻尔分层模型（氢原子光谱）→ 电子云模型。",
+        "α 粒子散射实验中极少数粒子大角度偏转，说明原子内部大部分是空的、正电荷集中在很小的核上。",
+        "玻尔模型能解释氢原子线状光谱，但无法解释多电子原子，最终被量子力学取代。"
+      ],
+      "en": [
+        "Dalton's solid sphere → Thomson's plum-pudding (electron discovered) → Rutherford's nuclear model (alpha scattering) → Bohr's shells (hydrogen spectrum) → electron cloud.",
+        "In the alpha-scattering experiment only a few particles deflected through large angles, showing that the atom is mostly empty with positive charge concentrated in a tiny nucleus.",
+        "Bohr's model explains the hydrogen line spectrum but fails for multi-electron atoms, so it was superseded by quantum mechanics."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "把电子云理解成电子在高速绕圈——电子没有确定轨道，只有概率分布。",
+        "认为模型演进是「越新越对、旧的完全错了」——旧模型在适用范围内仍然有效。"
+      ],
+      "en": [
+        "Treating the electron cloud as electrons orbiting at high speed: electrons have no definite orbit, only a probability distribution.",
+        "Assuming newer models simply make older ones wrong: old models remain valid within their range of applicability."
+      ]
+    },
+    "related": ["structure.electron-config", "structure.spectra"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["原子", "模型", "科学史"]
+  },
+  {
+    "id": "structure.electron-config",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "原子结构",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "核外电子排布", "en": "Electron configuration" },
+    "summary": {
+      "zh": "电子按能量由低到高填充轨道，遵循构造原理、泡利不相容原理和洪特规则。",
+      "en": "Electrons fill orbitals from lowest to highest energy, following the Aufbau principle, the Pauli exclusion principle and Hund's rule."
+    },
+    "keyPoints": {
+      "zh": [
+        "构造原理：1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p，注意 4s 先于 3d 填充。",
+        "每个轨道最多容纳 2 个自旋相反的电子；同一能级组内电子优先单独占据不同轨道且自旋平行。",
+        "价电子排布决定元素的化学性质，主族元素看最外层，过渡元素还要看 d 轨道。"
+      ],
+      "en": [
+        "Aufbau order: 1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p; note 4s fills before 3d.",
+        "Each orbital holds at most two electrons with opposite spins; within a subshell electrons occupy separate orbitals with parallel spins first.",
+        "Valence configuration determines chemical behaviour: main-group elements by the outermost shell, transition metals also by d orbitals."
+      ]
+    },
+    "formulas": ["1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ (K)"],
+    "misconceptions": {
+      "zh": [
+        "把 3d 写在 4s 前面——按能量填充顺序 4s 先填，但书写时通常按能层顺序整理。",
+        "以为「最外层电子数 = 族序数」对所有元素都成立——过渡元素不适用。"
+      ],
+      "en": [
+        "Writing 3d before 4s: 4s fills first by energy, though the final configuration is often written in shell order.",
+        "Assuming 'outermost electrons = group number' for all elements: it fails for transition metals."
+      ]
+    },
+    "related": ["structure.periodic-trend", "structure.spectra"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["电子排布", "能级", "轨道"]
+  },
+  {
+    "id": "structure.periodic-trend",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "元素周期律",
+    "levels": ["初中", "高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "元素周期律", "en": "Periodic trends" },
+    "summary": {
+      "zh": "原子半径、电离能、电负性、金属性随原子序数呈周期性变化，根源是核电荷与电子层结构的重复。",
+      "en": "Atomic radius, ionisation energy, electronegativity and metallic character vary periodically with atomic number because nuclear charge and shell structure repeat."
+    },
+    "keyPoints": {
+      "zh": [
+        "同周期从左到右：原子半径减小、第一电离能总体增大、电负性增大、金属性减弱。",
+        "同主族从上到下：原子半径增大、电离能减小、电负性减小、金属性增强。",
+        "第二周期第一电离能出现 N > O 的反常，因为 N 的 2p 半充满更稳定。"
+      ],
+      "en": [
+        "Across a period: radius decreases, first ionisation energy generally increases, electronegativity increases, metallic character decreases.",
+        "Down a group: radius increases, ionisation energy decreases, electronegativity decreases, metallic character increases.",
+        "In period 2, first ionisation energy shows N > O because nitrogen's half-filled 2p subshell is extra stable."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "把「电负性大」等同于「非金属性强」而不看具体环境——电负性是相对值，需在同周期/同族内比较。",
+        "忽略半充满、全充满对电离能的异常影响。"
+      ],
+      "en": [
+        "Equating high electronegativity with strong non-metallic character without context: it is a relative scale, compared within a period or group.",
+        "Ignoring the anomalous effect of half-filled and fully-filled subshells on ionisation energy."
+      ]
+    },
+    "related": ["structure.electron-config", "elements.metal-activity"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["周期律", "电负性", "电离能"]
+  },
+  {
+    "id": "structure.ionic-bond",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "化学键",
+    "levels": ["初中", "高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "离子键", "en": "Ionic bond" },
+    "summary": {
+      "zh": "活泼金属与活泼非金属之间通过电子转移形成阴阳离子，靠静电作用结合。",
+      "en": "Electron transfer between an active metal and an active non-metal produces cations and anions held together by electrostatic attraction."
+    },
+    "keyPoints": {
+      "zh": [
+        "离子键的本质是阴阳离子间的静电作用，没有方向性和饱和性。",
+        "离子化合物通常熔点较高、硬而脆，熔融或水溶液能导电。",
+        "离子半径越小、电荷越高，晶格能越大，熔点通常越高。"
+      ],
+      "en": [
+        "An ionic bond is electrostatic attraction between oppositely charged ions; it has no directionality or saturation.",
+        "Ionic compounds are usually high-melting, hard and brittle, and conduct when molten or dissolved.",
+        "Smaller ions and higher charges give larger lattice energy and generally higher melting points."
+      ]
+    },
+    "formulas": ["NaCl → Na⁺ + Cl⁻"],
+    "misconceptions": {
+      "zh": [
+        "认为离子键只存在于金属与非金属之间——NH₄Cl 等铵盐也是离子化合物。",
+        "把「导电」当成离子化合物的固态性质——固态离子不能自由移动，不导电。"
+      ],
+      "en": [
+        "Thinking ionic bonds occur only between metals and non-metals: ammonium salts such as NH₄Cl are ionic too.",
+        "Expecting solid ionic compounds to conduct: ions are locked in the lattice and cannot move."
+      ]
+    },
+    "related": ["structure.crystal-types", "structure.metallic-bond"],
+    "visual": { "kind": "crystal", "ref": "nacl", "lab": "3d/molecular-lab" },
+    "tags": ["离子键", "晶格能"]
+  },
+  {
+    "id": "structure.covalent-bond",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "化学键",
+    "levels": ["初中", "高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "共价键", "en": "Covalent bond" },
+    "summary": {
+      "zh": "原子间通过共用电子对结合，具有方向性和饱和性，分为 σ 键与 π 键。",
+      "en": "Atoms share electron pairs, giving bonds directionality and saturation; covalent bonds are classified as sigma or pi."
+    },
+    "keyPoints": {
+      "zh": [
+        "σ 键头碰头重叠，可绕键轴旋转；π 键肩并肩重叠，不能自由旋转。",
+        "单键为 σ 键，双键含 1 个 σ + 1 个 π，三键含 1 个 σ + 2 个 π。",
+        "键长越短、键能越大，分子越稳定；但键能大小不等于反应活性。"
+      ],
+      "en": [
+        "Sigma bonds form by head-on overlap and allow rotation; pi bonds form by side-on overlap and cannot rotate freely.",
+        "A single bond is sigma; a double bond is one sigma plus one pi; a triple bond is one sigma plus two pi.",
+        "Shorter bonds are stronger and molecules more stable, but bond strength does not directly equal reactivity."
+      ]
+    },
+    "formulas": ["H₂: H—H (σ)", "N₂: N≡N (1σ + 2π)"],
+    "misconceptions": {
+      "zh": [
+        "认为双键就是两个相同的键——σ 与 π 的强度和性质不同。",
+        "把键能大等同于「不容易反应」——反应活性还取决于活化能与反应路径。"
+      ],
+      "en": [
+        "Treating a double bond as two identical bonds: sigma and pi differ in strength and behaviour.",
+        "Equating high bond energy with low reactivity: reactivity also depends on activation energy and pathway."
+      ]
+    },
+    "related": ["structure.polarity", "structure.hybridization", "reaction.bond-energy"],
+    "visual": { "kind": "molecule", "ref": "n2", "lab": "3d/molecular-lab" },
+    "tags": ["共价键", "σ键", "π键"]
+  },
+  {
+    "id": "structure.polarity",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "化学键",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "键的极性与分子极性", "en": "Bond and molecular polarity" },
+    "summary": {
+      "zh": "键的极性看电负性差，分子的极性还要看空间构型是否对称。",
+      "en": "Bond polarity depends on electronegativity difference; molecular polarity also depends on whether the geometry cancels the bond dipoles."
+    },
+    "keyPoints": {
+      "zh": [
+        "极性共价键：成键原子电负性不同，电子对偏向电负性大的一方。",
+        "分子极性 = 键极性 + 空间构型：CO₂ 有极性键但直线对称，是非极性分子；H₂O 为 V 形，是极性分子。",
+        "极性分子间存在取向力，非极性分子间只有色散力，这影响沸点与溶解性。"
+      ],
+      "en": [
+        "A polar covalent bond arises when bonded atoms differ in electronegativity and the electron pair is pulled toward the more electronegative atom.",
+        "Molecular polarity combines bond polarity with geometry: CO₂ has polar bonds but is linear and symmetric, hence non-polar; H₂O is bent and polar.",
+        "Polar molecules attract via dipole–dipole forces; non-polar molecules rely on dispersion, which affects boiling points and solubility."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "看到极性键就判定分子极性——必须叠加构型判断。",
+        "认为非极性分子一定没有极性键——CO₂、CH₄ 都是反例。"
+      ],
+      "en": [
+        "Declaring a molecule polar just because it has polar bonds: geometry must be considered.",
+        "Assuming non-polar molecules have no polar bonds: CO₂ and CH₄ are counterexamples."
+      ]
+    },
+    "related": ["structure.vsepr", "structure.intermolecular", "structure.solubility-rule"],
+    "visual": { "kind": "molecule", "ref": "h2o", "lab": "3d/molecular-lab" },
+    "tags": ["极性", "电负性", "偶极矩"]
+  },
+  {
+    "id": "structure.vsepr",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "分子构型",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "VSEPR 与分子构型", "en": "VSEPR and molecular geometry" },
+    "summary": {
+      "zh": "价层电子对互斥理论通过「电子对数」预测分子空间构型，孤对电子会压缩键角。",
+      "en": "VSEPR predicts geometry from the number of electron domains around the central atom; lone pairs compress bond angles."
+    },
+    "keyPoints": {
+      "zh": [
+        "电子对数 = σ 键数 + 孤对数；2 → 直线，3 → 平面三角，4 → 四面体，5 → 三角双锥，6 → 八面体。",
+        "孤对电子斥力大于成键电子对，所以 NH₃ 键角 107° < CH₄ 109.5°，H₂O 104.5° 更小。",
+        "只看 σ 键和孤对，π 键不占电子对位置。"
+      ],
+      "en": [
+        "Electron domains = sigma bonds + lone pairs; 2 → linear, 3 → trigonal planar, 4 → tetrahedral, 5 → trigonal bipyramidal, 6 → octahedral.",
+        "Lone pairs repel more strongly than bonding pairs: NH₃ is 107° vs CH₄ 109.5°, and H₂O is 104.5°.",
+        "Count only sigma bonds and lone pairs; pi bonds do not occupy a domain."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "把双键算作两个电子对——双键只占一个 σ 方向。",
+        "认为 VSEPR 能给出精确键角——它只给趋势，精确值需光谱或计算。"
+      ],
+      "en": [
+        "Counting a double bond as two domains: it occupies one sigma direction.",
+        "Expecting VSEPR to give exact bond angles: it predicts trends; precise values need spectroscopy or computation."
+      ]
+    },
+    "related": ["structure.hybridization", "structure.polarity"],
+    "visual": { "kind": "molecule", "ref": "nh3", "lab": "3d/molecular-lab" },
+    "tags": ["VSEPR", "构型", "键角"]
+  },
+  {
+    "id": "structure.hybridization",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "分子构型",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "杂化轨道", "en": "Orbital hybridisation" },
+    "summary": {
+      "zh": "中心原子的价层轨道重新组合成等价杂化轨道，用于解释甲烷四面体、乙烯平面、乙炔直线等构型。",
+      "en": "Valence orbitals recombine into equivalent hybrid orbitals, explaining tetrahedral methane, planar ethene and linear ethyne."
+    },
+    "keyPoints": {
+      "zh": [
+        "sp³ → 四面体（CH₄，109.5°）；sp² → 平面三角（C₂H₄，120°）；sp → 直线（C₂H₂，180°）。",
+        "杂化轨道用于形成 σ 键和容纳孤对，未参与杂化的 p 轨道形成 π 键。",
+        "杂化是模型，不是真实物理过程；用它能统一解释构型与键角。"
+      ],
+      "en": [
+        "sp³ → tetrahedral (CH₄, 109.5°); sp² → trigonal planar (C₂H₄, 120°); sp → linear (C₂H₂, 180°).",
+        "Hybrid orbitals form sigma bonds and hold lone pairs; unhybridised p orbitals form pi bonds.",
+        "Hybridisation is a model, not a physical event; it unifies geometry and bond angles."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "认为杂化真的发生了「轨道混合」——它是数学描述，不是可观测过程。",
+        "看到双键就一律判 sp²——需看中心原子实际成键情况（如 CO₂ 是 sp）。"
+      ],
+      "en": [
+        "Believing hybridisation is a literal orbital-mixing event: it is a mathematical description, not an observable process.",
+        "Assigning sp² to every double-bonded centre: check the actual bonding (CO₂ is sp)."
+      ]
+    },
+    "related": ["structure.vsepr", "organic.alkene", "organic.alkyne"],
+    "visual": { "kind": "molecule", "ref": "c2h4", "lab": "3d/molecular-lab" },
+    "tags": ["杂化", "sp3", "sp2", "sp"]
+  },
+  {
+    "id": "structure.intermolecular",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "分子间作用力",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "分子间作用力与氢键", "en": "Intermolecular forces and hydrogen bonding" },
+    "summary": {
+      "zh": "色散力、取向力、诱导力与氢键决定物质的熔沸点、溶解性和黏度，强度远小于化学键。",
+      "en": "Dispersion, dipole–dipole, induction and hydrogen bonding govern melting/boiling points, solubility and viscosity; all are much weaker than covalent bonds."
+    },
+    "keyPoints": {
+      "zh": [
+        "色散力随分子量/极化率增大而增强，所以同族氢化物沸点从 HCl 到 HI 升高。",
+        "氢键只发生在 N、O、F 与 H 之间，使 H₂O、NH₃、HF 沸点异常高。",
+        "氢键有方向性和饱和性，影响冰的密度、蛋白质二级结构与 DNA 配对。"
+      ],
+      "en": [
+        "Dispersion forces grow with molecular size and polarisability, so boiling points rise from HCl to HI down the group.",
+        "Hydrogen bonds form only between H and N, O or F, giving H₂O, NH₃ and HF anomalously high boiling points.",
+        "Hydrogen bonds are directional and saturable, explaining ice density, protein secondary structure and DNA base pairing."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "把氢键当成化学键——它约为共价键的 5%–10%，属于分子间作用力。",
+        "认为沸点只由分子量决定——氢键与分子形状同样关键。"
+      ],
+      "en": [
+        "Treating hydrogen bonds as chemical bonds: they are roughly 5–10% of a covalent bond and count as intermolecular.",
+        "Assuming boiling point depends only on molar mass: hydrogen bonding and molecular shape matter equally."
+      ]
+    },
+    "related": ["structure.polarity", "structure.solubility-rule", "lab.distillation"],
+    "visual": { "kind": "molecule", "ref": "h2o", "lab": "3d/molecular-lab" },
+    "tags": ["氢键", "色散力", "沸点"]
+  },
+  {
+    "id": "structure.crystal-types",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "晶体",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "四类晶体", "en": "Four types of crystals" },
+    "summary": {
+      "zh": "离子晶体、共价晶体、分子晶体、金属晶体，按构成微粒与作用力区分，性质差异明显。",
+      "en": "Ionic, covalent-network, molecular and metallic crystals are distinguished by their particles and forces, with clearly different properties."
+    },
+    "keyPoints": {
+      "zh": [
+        "离子晶体：阴阳离子 + 离子键，硬、高熔点、熔融导电。",
+        "共价晶体：原子 + 共价键（金刚石、SiO₂），熔点极高、不导电。",
+        "分子晶体：分子 + 分子间作用力（干冰、冰），熔点低、易升华。",
+        "金属晶体：金属阳离子 + 自由电子，导电导热、有延展性。"
+      ],
+      "en": [
+        "Ionic: ions held by ionic bonds; hard, high-melting, conducts when molten.",
+        "Covalent network: atoms held by covalent bonds (diamond, SiO₂); extremely high melting, non-conducting.",
+        "Molecular: molecules held by intermolecular forces (dry ice, ice); low melting, sublimes easily.",
+        "Metallic: cations in a sea of delocalised electrons; conducts heat and electricity, malleable."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "把石墨归入分子晶体——它是混合型晶体，层内共价、层间范德华力。",
+        "认为「熔点高就一定是离子晶体」——共价晶体熔点更高。"
+      ],
+      "en": [
+        "Classifying graphite as molecular: it is a mixed crystal with covalent layers and van der Waals gaps.",
+        "Assuming high melting point means ionic: covalent-network crystals melt even higher."
+      ]
+    },
+    "related": ["structure.ionic-bond", "structure.metallic-bond", "structure.intermolecular"],
+    "visual": { "kind": "crystal", "ref": "diamond", "lab": "3d/molecular-lab" },
+    "tags": ["晶体", "熔点", "导电性"]
+  },
+  {
+    "id": "structure.metallic-bond",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "金属键",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "金属键与金属晶体", "en": "Metallic bonding" },
+    "summary": {
+      "zh": "金属阳离子浸在自由电子「海」中，靠静电作用结合，解释导电、导热与延展性。",
+      "en": "Metal cations sit in a sea of delocalised electrons; this explains conduction, heat transfer and malleability."
+    },
+    "keyPoints": {
+      "zh": [
+        "自由电子可在整个晶体中移动，所以金属导电、导热。",
+        "金属键没有方向性，原子层可滑动而不破裂，所以有延展性。",
+        "金属原子半径越小、价电子越多，金属键越强，熔点越高（如 W 高于 Na）。"
+      ],
+      "en": [
+        "Delocalised electrons move throughout the lattice, so metals conduct electricity and heat.",
+        "Metallic bonds are non-directional, allowing layers to slide without fracture, hence malleability.",
+        "Smaller atoms and more valence electrons strengthen the metallic bond and raise the melting point (W > Na)."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "认为金属键是「原子间共用电子对」——它是离域电子与阳离子的作用，不是定域共价键。",
+        "把金属的延展性归因于「原子小」——关键是电子海允许层间滑动。"
+      ],
+      "en": [
+        "Thinking metallic bonds are shared electron pairs between specific atoms: they are delocalised electrons interacting with cations.",
+        "Attributing malleability to small atoms: the key is that the electron sea lets layers slide."
+      ]
+    },
+    "related": ["structure.crystal-types", "electro.galvanic"],
+    "visual": { "kind": "crystal", "ref": "cu", "lab": "3d/molecular-lab" },
+    "tags": ["金属键", "导电", "延展性"]
+  },
+  {
+    "id": "structure.coordination",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "配合物",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "配合物与配位键", "en": "Coordination compounds" },
+    "summary": {
+      "zh": "中心离子（或原子）与配体通过配位键形成配合物，配位数与几何构型决定其性质与颜色。",
+      "en": "A central ion or atom binds ligands through coordinate bonds; coordination number and geometry determine properties and colour."
+    },
+    "keyPoints": {
+      "zh": [
+        "配位键是配体单方面提供孤对电子给中心离子的空轨道。",
+        "常见配位数 4（四面体/平面四方）与 6（八面体），如 [Cu(NH₃)₄]²⁺、[Fe(CN)₆]³⁻。",
+        "配合物颜色来自 d 轨道分裂后的电子跃迁，可用于检验离子（如 Fe³⁺ 与 SCN⁻ 显血红色）。"
+      ],
+      "en": [
+        "A coordinate bond forms when a ligand donates a lone pair into an empty orbital of the central ion.",
+        "Common coordination numbers are 4 (tetrahedral/square planar) and 6 (octahedral), e.g. [Cu(NH₃)₄]²⁺ and [Fe(CN)₆]³⁻.",
+        "Colour arises from d-orbital splitting and electron transitions, useful for ion tests (Fe³⁺ with SCN⁻ gives blood red)."
+      ]
+    },
+    "formulas": ["[Cu(NH₃)₄]²⁺", "[Fe(SCN)]²⁺"],
+    "misconceptions": {
+      "zh": [
+        "把配位键当成一种独立的强键——本质仍是共价键的一种成键方式。",
+        "认为配合物一定有色——颜色取决于 d 电子构型与配体场。"
+      ],
+      "en": [
+        "Treating the coordinate bond as a separate strong bond type: it is a mode of covalent bonding.",
+        "Assuming all complexes are coloured: colour depends on d-electron configuration and ligand field."
+      ]
+    },
+    "related": ["structure.crystal-types", "reaction.ionic-equation"],
+    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "tags": ["配合物", "配位键", "颜色"]
+  },
+  {
+    "id": "structure.solubility-rule",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "溶解性",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "相似相溶与溶解性", "en": "Like dissolves like" },
+    "summary": {
+      "zh": "极性溶质易溶于极性溶剂，非极性溶质易溶于非极性溶剂；溶解还受氢键与熵驱动。",
+      "en": "Polar solutes dissolve in polar solvents and non-polar in non-polar; hydrogen bonding and entropy also drive dissolution."
+    },
+    "keyPoints": {
+      "zh": [
+        "水是极性溶剂，能溶解离子化合物与极性分子（通过水合作用）。",
+        "I₂、油脂等非极性物质易溶于 CCl₄、苯等非极性溶剂。",
+        "「相似相溶」是经验规则，例外要看氢键、熵效应与反应性。"
+      ],
+      "en": [
+        "Water is polar and dissolves ionic compounds and polar molecules through hydration.",
+        "Non-polar substances such as I₂ and fats dissolve in non-polar solvents like CCl₄ and benzene.",
+        "'Like dissolves like' is empirical; exceptions involve hydrogen bonding, entropy and reactivity."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "把「相似相溶」当成绝对定律——乙醇与水互溶、但与己烷也部分互溶。",
+        "认为溶解一定放热——NH₄NO₃ 溶解吸热，是熵驱动。"
+      ],
+      "en": [
+        "Treating 'like dissolves like' as an absolute law: ethanol mixes with water and partly with hexane.",
+        "Assuming dissolution always releases heat: NH₄NO₃ dissolves endothermically, driven by entropy."
+      ]
+    },
+    "related": ["structure.polarity", "structure.intermolecular", "lab.extraction"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["溶解性", "相似相溶", "水合"]
+  },
+  {
+    "id": "structure.spectra",
+    "subject": "chemistry",
+    "domain": "物质结构",
+    "subdomain": "原子结构",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "原子光谱与能级跃迁", "en": "Atomic spectra and transitions" },
+    "summary": {
+      "zh": "电子在分立能级间跃迁，吸收或发射特定频率的光，形成线状光谱，是元素定性分析的依据。",
+      "en": "Electrons transition between discrete energy levels, absorbing or emitting specific frequencies and producing line spectra used for elemental identification."
+    },
+    "keyPoints": {
+      "zh": [
+        "发射光谱是亮线，吸收光谱是暗线，同一元素的线位置一一对应。",
+        "ΔE = hν = hc/λ，能级差越大，光子频率越高、波长越短。",
+        "焰色试验是原子发射光谱的宏观表现，用于检验金属元素。"
+      ],
+      "en": [
+        "Emission spectra show bright lines; absorption spectra show dark lines at the same positions for a given element.",
+        "ΔE = hν = hc/λ: larger energy gaps give higher frequency and shorter wavelength.",
+        "Flame tests are a macroscopic form of atomic emission, used to identify metals."
+      ]
+    },
+    "formulas": ["ΔE = hν = hc/λ"],
+    "misconceptions": {
+      "zh": [
+        "把连续光谱与线状光谱混淆——原子光谱是分立的线。",
+        "认为焰色试验能区分所有金属——部分元素焰色相近，需配合其他检验。"
+      ],
+      "en": [
+        "Confusing continuous and line spectra: atomic spectra consist of discrete lines.",
+        "Expecting flame tests to identify every metal: some colours are similar and need confirmation."
+      ]
+    },
+    "related": ["structure.electron-config", "elements.flame-test"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["光谱", "能级", "焰色"]
+  }
+]

@@ -1,0 +1,534 @@
+[
+  {
+    "id": "lab.apparatus",
+    "subject": "chemistry",
+    "domain": "化学实验",
+    "subdomain": "常用仪器",
+    "levels": ["初中", "高中"],
+    "title": { "zh": "常用仪器与使用规范", "en": "Common apparatus and correct use" },
+    "summary": {
+      "zh": "识别试管、烧杯、锥形瓶、容量瓶、分液漏斗、冷凝管等仪器，并掌握加热、量取、分离各自的规范。",
+      "en": "Identify test tubes, beakers, conical flasks, volumetric flasks, separatory funnels and condensers, and follow correct practice for heating, measuring and separating."
+    },
+    "keyPoints": {
+      "zh": [
+        "直接加热用试管、蒸发皿、坩埚；垫石棉网加热用烧杯、烧瓶、锥形瓶。",
+        "容量瓶只用于配制准确浓度溶液，不能加热、不能作反应容器、不能长期存放溶液。",
+        "量筒读数视线与凹液面最低处平齐；量筒不能加热、不能作反应容器。"
+      ],
+      "en": [
+        "Direct heating: test tube, evaporating dish, crucible. With a wire gauze: beaker, flask, conical flask.",
+        "A volumetric flask is only for preparing accurate concentrations: do not heat it, react in it or store solutions in it long-term.",
+        "Read a measuring cylinder at eye level with the bottom of the meniscus; never heat it or use it as a reactor."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "用量筒配溶液——量筒精度不够且无刻度到瓶颈，应使用容量瓶。",
+        "给烧杯直接加热——需垫石棉网，否则受热不均炸裂。"
+      ],
+      "en": [
+        "Preparing solutions in a measuring cylinder: use a volumetric flask for accurate concentrations.",
+        "Heating a beaker directly: a wire gauze is needed to avoid uneven heating and cracking."
+      ]
+    },
+    "related": ["lab.safety", "lab.titration", "lab.separation"],
+    "visual": { "kind": "apparatus", "ref": "viz/cl2/cl2-setup.svg", "lab": "interactive/teachkit" },
+    "tags": ["仪器", "容量瓶", "加热"]
+  },
+  {
+    "id": "lab.safety",
+    "subject": "chemistry",
+    "domain": "化学实验",
+    "subdomain": "实验安全",
+    "levels": ["初中", "高中"],
+    "title": { "zh": "实验安全与事故处理", "en": "Laboratory safety and accident response" },
+    "summary": {
+      "zh": "遵守「不闻不尝不触」原则，掌握酸碱灼伤、起火、泄漏、玻璃割伤的基本处理。",
+      "en": "Follow the never-smell-never-taste-never-touch rule and know basic responses to acid/base burns, fires, spills and cuts."
+    },
+    "keyPoints": {
+      "zh": [
+        "浓酸沾皮肤：大量流水冲洗，再涂 3%–5% NaHCO₃；浓碱沾皮肤：流水冲洗后涂硼酸。",
+        "酸入眼：立即用大量流水冲洗（不少于 15 分钟）并就医，不可用碱中和。",
+        "金属钠着火用干沙扑灭，不能用水或 CO₂ 灭火器。"
+      ],
+      "en": [
+        "Concentrated acid on skin: flush with plenty of water, then apply 3–5% NaHCO₃; base: flush then apply boric acid.",
+        "Acid in the eye: irrigate with water for at least 15 minutes and seek medical help; do not neutralise with base.",
+        "Sodium metal fires are smothered with dry sand, never water or a CO₂ extinguisher."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "用碱液中和皮肤上的酸——会放热加重灼伤，正确做法是大量流水冲洗。",
+        "稀释浓硫酸时把水倒入浓硫酸——应把浓硫酸沿器壁缓缓注入水中并搅拌。"
+      ],
+      "en": [
+        "Neutralising acid on skin with base: the heat worsens the burn; flush with water instead.",
+        "Pouring water into concentrated H₂SO₄: add the acid slowly to water while stirring."
+      ]
+    },
+    "related": ["lab.apparatus", "elements.sulfur", "lab.error-analysis"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["安全", "灼伤", "灭火"]
+  },
+  {
+    "id": "lab.separation",
+    "subject": "chemistry",
+    "domain": "化学实验",
+    "subdomain": "物质分离提纯",
+    "levels": ["初中", "高中"],
+    "title": { "zh": "过滤、结晶与升华", "en": "Filtration, crystallisation and sublimation" },
+    "summary": {
+      "zh": "依据物质性质差异选择分离方法：过滤分离固液、结晶分离溶解度差异、升华分离易升华固体。",
+      "en": "Choose separation methods by property differences: filtration for solid–liquid, crystallisation for solubility differences, sublimation for sublimable solids."
+    },
+    "keyPoints": {
+      "zh": [
+        "过滤「一贴二低三靠」：滤纸贴漏斗壁、液面低于滤纸边缘、漏斗下端靠烧杯内壁。",
+        "蒸发结晶适用于溶解度受温度影响小的物质（如 NaCl）；降温结晶适用于影响大的（如 KNO₃）。",
+        "洗涤沉淀：沿玻璃棒加蒸馏水浸没沉淀，待水自然流下，重复 2–3 次。"
+      ],
+      "en": [
+        "Filtration practice: paper against the funnel, liquid below the paper edge, funnel stem against the beaker wall.",
+        "Evaporative crystallisation suits solutes whose solubility varies little with temperature (NaCl); cooling crystallisation suits strong temperature dependence (KNO₃).",
+        "Wash precipitates by adding distilled water along a glass rod, letting it drain, repeating 2–3 times."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "对 KNO₃ 用蒸发结晶——应降温结晶，否则杂质一同析出。",
+        "过滤时用玻璃棒搅拌漏斗内液体——会戳破滤纸。"
+      ],
+      "en": [
+        "Evaporating KNO₃ solutions to crystallise: cooling crystallisation avoids co-precipitating impurities.",
+        "Stirring the liquid inside the funnel: this tears the filter paper."
+      ]
+    },
+    "related": ["lab.distillation", "lab.extraction", "structure.solubility-rule"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "interactive/teachkit" },
+    "tags": ["过滤", "结晶", "分离"]
+  },
+  {
+    "id": "lab.distillation",
+    "subject": "chemistry",
+    "domain": "化学实验",
+    "subdomain": "物质分离提纯",
+    "levels": ["高中"],
+    "title": { "zh": "蒸馏与分馏", "en": "Distillation and fractional distillation" },
+    "summary": {
+      "zh": "利用沸点差异分离互溶液体；温度计水银球置于蒸馏烧瓶支管口，冷凝水下进上出。",
+      "en": "Separate miscible liquids by boiling point; the thermometer bulb sits at the side-arm, and cooling water enters at the bottom and exits at the top."
+    },
+    "keyPoints": {
+      "zh": [
+        "石油分馏利用各馏分沸点不同，得到汽油、煤油、柴油等。",
+        "加碎瓷片防暴沸；先通冷凝水再加热。",
+        "分馏柱可使多次汽化—冷凝，分离效果优于简单蒸馏。"
+      ],
+      "en": [
+        "Petroleum fractionation separates fractions by boiling range (petrol, kerosene, diesel).",
+        "Add boiling chips to prevent bumping; start cooling water before heating.",
+        "A fractionating column provides repeated vaporisation–condensation, better than simple distillation."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "温度计插入液面以下——测的是液体温度而非馏分蒸气温度。",
+        "冷凝水从上口进——会形成气阻、冷凝不充分。"
+      ],
+      "en": [
+        "Putting the thermometer into the liquid: it should measure vapour temperature at the side-arm.",
+        "Feeding cooling water from the top: this causes air locks and poor condensation."
+      ]
+    },
+    "related": ["lab.separation", "lab.extraction", "organic.ester"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "interactive/teachkit" },
+    "tags": ["蒸馏", "分馏", "沸点"]
+  },
+  {
+    "id": "lab.extraction",
+    "subject": "chemistry",
+    "domain": "化学实验",
+    "subdomain": "物质分离提纯",
+    "levels": ["高中"],
+    "title": { "zh": "萃取与分液", "en": "Extraction and separation of liquid layers" },
+    "summary": {
+      "zh": "用溶质在两种互不相溶溶剂中溶解度不同进行萃取，再用分液漏斗分离两层液体。",
+      "en": "Extraction exploits different solubilities in two immiscible solvents; a separatory funnel separates the two layers."
+    },
+    "keyPoints": {
+      "zh": [
+        "萃取剂选择：与原溶剂互不相溶、溶质在其中溶解度大、不与溶质反应。",
+        "用 CCl₄ 萃取碘水时，碘的 CCl₄ 层在下（CCl₄ 密度大于水）。",
+        "分液时下层从下口放出，上层从上口倒出，防止交叉污染。"
+      ],
+      "en": [
+        "Choose an extractant immiscible with the original solvent, with high solute solubility and no reaction with the solute.",
+        "Extracting iodine from water with CCl₄ puts the iodine/CCl₄ layer at the bottom (CCl₄ is denser).",
+        "Drain the lower layer from the bottom, pour the upper layer out of the top to avoid cross-contamination."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "认为萃取剂密度一定比水小——CCl₄ 比水大。",
+        "分液后把上层也从下口放出——会造成污染。"
+      ],
+      "en": [
+        "Assuming the extractant is always less dense than water: CCl₄ is denser.",
+        "Draining the upper layer through the bottom stopcock: this contaminates the sample."
+      ]
+    },
+    "related": ["lab.separation", "structure.polarity", "elements.halogen"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "interactive/teachkit" },
+    "tags": ["萃取", "分液", "溶解度"]
+  },
+  {
+    "id": "lab.titration",
+    "subject": "chemistry",
+    "domain": "化学实验",
+    "subdomain": "定量实验",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "酸碱中和滴定", "en": "Acid–base titration" },
+    "summary": {
+      "zh": "用已知浓度标准液滴定待测液，依据指示剂变色判断终点，由 c₁V₁ = c₂V₂（按系数）求浓度。",
+      "en": "Titrate an unknown against a standard solution, detect the end point by indicator colour change, and compute concentration from c₁V₁ = c₂V₂ adjusted by coefficients."
+    },
+    "keyPoints": {
+      "zh": [
+        "润洗：滴定管用待装液润洗，锥形瓶不能润洗。",
+        "读数：视线与凹液面最低处平齐，精确到 0.01 mL。",
+        "指示剂选择：强酸强碱用酚酞或甲基橙；强碱滴弱酸用酚酞，强酸滴弱碱用甲基橙。"
+      ],
+      "en": [
+        "Rinse the burette with the solution it will hold; do not rinse the conical flask.",
+        "Read at eye level with the meniscus bottom, to 0.01 mL.",
+        "Indicator choice: phenolphthalein or methyl orange for strong acid–strong base; phenolphthalein for base into weak acid; methyl orange for acid into weak base."
+      ]
+    },
+    "formulas": ["c(待测) = c(标准)·V(标准)·系数比 / V(待测)"],
+    "misconceptions": {
+      "zh": [
+        "用蒸馏水润洗锥形瓶——会稀释待测液使结果偏低。",
+        "把终点当终点——指示剂变色即终点，不要求恰好中性。"
+      ],
+      "en": [
+        "Rinsing the conical flask with distilled water: it dilutes the analyte and lowers the result.",
+        "Expecting the end point to be neutral: it is simply the indicator's colour change."
+      ]
+    },
+    "related": ["reaction.ph", "lab.apparatus", "lab.error-analysis"],
+    "visual": { "kind": "apparatus", "ref": "", "lab": "interactive/teachkit" },
+    "tags": ["滴定", "终点", "指示剂"]
+  },
+  {
+    "id": "lab.gas-collection",
+    "subject": "chemistry",
+    "domain": "化学实验",
+    "subdomain": "气体制备",
+    "levels": ["初中", "高中"],
+    "title": { "zh": "气体制备与收集", "en": "Gas preparation and collection" },
+    "summary": {
+      "zh": "依据反应物状态与条件选发生装置，依据密度与溶解性选收集方法：排水法、向上或向下排空气法。",
+      "en": "Choose the generator by reactant states and conditions, and the collection method by density and solubility: water displacement, upward or downward air displacement."
+    },
+    "keyPoints": {
+      "zh": [
+        "O₂：加热 KMnO₄ 或 H₂O₂/MnO₂；可用排水法或向上排空气法。",
+        "CO₂：CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑；用向上排空气法，不能用排水法。",
+        "H₂：Zn + H₂SO₄；用排水法或向下排空气法。"
+      ],
+      "en": [
+        "O₂: heat KMnO₄ or H₂O₂/MnO₂; collect by water displacement or upward air displacement.",
+        "CO₂: CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑; upward air displacement only, not water displacement.",
+        "H₂: Zn + H₂SO₄; collect by water displacement or downward air displacement."
+      ]
+    },
+    "formulas": ["CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑"],
+    "misconceptions": {
+      "zh": [
+        "用排水法收集 CO₂——CO₂ 溶于水且与水反应。",
+        "用稀硫酸与 CaCO₃ 制 CO₂——生成微溶 CaSO₄ 覆盖表面使反应停止。"
+      ],
+      "en": [
+        "Collecting CO₂ over water: it dissolves and reacts with water.",
+        "Using dilute H₂SO₄ with CaCO₃: sparingly soluble CaSO₄ coats the surface and stops the reaction."
+      ]
+    },
+    "related": ["elements.gas-prep", "elements.carbon", "lab.apparatus"],
+    "visual": { "kind": "apparatus", "ref": "viz/cl2/cl2-setup.svg", "lab": "interactive/teachkit" },
+    "tags": ["气体制备", "收集", "装置"]
+  },
+  {
+    "id": "lab.error-analysis",
+    "subject": "chemistry",
+    "domain": "化学实验",
+    "subdomain": "误差分析",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "实验误差分析", "en": "Experimental error analysis" },
+    "summary": {
+      "zh": "把操作偏差对应到测量量，再判断结果偏高还是偏低；区分系统误差与偶然误差。",
+      "en": "Map each operational deviation to the measured quantity, then decide whether the result is high or low; distinguish systematic from random error."
+    },
+    "keyPoints": {
+      "zh": [
+        "滴定中锥形瓶残留蒸馏水、未润洗滴定管、滴定前有气泡滴定后消失等各自的偏差方向。",
+        "系统误差可通过校准仪器、改进方法消除；偶然误差用多次测量取平均减小。",
+        "相对误差 = |测量值 − 真实值| / 真实值 × 100%。"
+      ],
+      "en": [
+        "In titrations, track how residual water in the flask, an unrinsed burette, or a bubble disappearing during titration each shift the result.",
+        "Systematic error is removed by calibrating instruments or changing method; random error is reduced by averaging repeats.",
+        "Relative error = |measured − true| / true × 100%."
+      ]
+    },
+    "formulas": ["相对误差 = |测量值 − 真实值| / 真实值 × 100%"],
+    "misconceptions": {
+      "zh": [
+        "认为多测几次能消除系统误差——只能减小偶然误差。",
+        "不分析偏差方向就下结论——同一操作对不同测定量的影响方向可能相反。"
+      ],
+      "en": [
+        "Expecting repeats to remove systematic error: they only reduce random error.",
+        "Judging without tracing the direction: the same operation can bias different quantities in opposite directions."
+      ]
+    },
+    "related": ["lab.titration", "lab.safety", "reaction.mole"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["误差", "系统误差", "偶然误差"]
+  },
+  {
+    "id": "calc.concentration",
+    "subject": "chemistry",
+    "domain": "化学计算",
+    "subdomain": "溶液浓度",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "物质的量浓度", "en": "Molar concentration" },
+    "summary": {
+      "zh": "c = n/V，单位 mol/L；与质量分数 w 的换算需借助密度 ρ：c = 1000ρw/M。",
+      "en": "c = n/V in mol/L; converting to mass fraction w uses density: c = 1000ρw/M."
+    },
+    "keyPoints": {
+      "zh": [
+        "配制一定浓度溶液：计算 → 称量 → 溶解 → 冷却 → 转移 → 洗涤 → 定容 → 摇匀。",
+        "定容时俯视刻度线会使体积偏小、浓度偏高。",
+        "c = 1000·ρ·w / M（ρ 单位 g/cm³）。"
+      ],
+      "en": [
+        "Preparation: calculate, weigh, dissolve, cool, transfer, rinse, make up to the mark, mix.",
+        "Looking down at the mark during make-up reduces the volume and raises the concentration.",
+        "c = 1000·ρ·w / M with ρ in g/cm³."
+      ]
+    },
+    "formulas": ["c = n/V", "c = 1000ρw/M"],
+    "misconceptions": {
+      "zh": [
+        "把质量分数直接当成物质的量浓度——两者单位与含义不同。",
+        "定容后忘记摇匀——上下浓度不均。"
+      ],
+      "en": [
+        "Treating mass fraction as molar concentration: they differ in units and meaning.",
+        "Forgetting to mix after making up to the mark: concentration is uneven."
+      ]
+    },
+    "related": ["reaction.mole", "calc.dilution", "lab.apparatus"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["浓度", "配制", "定容"]
+  },
+  {
+    "id": "calc.dilution",
+    "subject": "chemistry",
+    "domain": "化学计算",
+    "subdomain": "溶液浓度",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "溶液稀释与混合", "en": "Dilution and mixing of solutions" },
+    "summary": {
+      "zh": "稀释前后溶质的物质的量不变：c₁V₁ = c₂V₂；混合时体积一般不可简单相加。",
+      "en": "The amount of solute is conserved on dilution: c₁V₁ = c₂V₂; volumes are generally not simply additive when mixing."
+    },
+    "keyPoints": {
+      "zh": [
+        "c₁V₁ = c₂V₂ 只适用于稀释，不适用于有化学反应的混合。",
+        "浓硫酸稀释必须把酸缓缓注入水中并搅拌散热。",
+        "混合后体积略小于分体积之和，精确计算需用密度。"
+      ],
+      "en": [
+        "c₁V₁ = c₂V₂ holds for dilution only, not when a reaction occurs.",
+        "Diluting concentrated H₂SO₄ requires adding acid slowly to water while stirring.",
+        "The mixed volume is slightly less than the sum, so accurate work uses densities."
+      ]
+    },
+    "formulas": ["c₁V₁ = c₂V₂"],
+    "misconceptions": {
+      "zh": [
+        "混合两种溶液直接用 c₁V₁ + c₂V₂ 算总量——若发生反应则错误。",
+        "认为稀释后溶质总量减少——溶质总量不变，只是浓度降低。"
+      ],
+      "en": [
+        "Using c₁V₁ + c₂V₂ for reacting solutions: this fails when a reaction occurs.",
+        "Thinking dilution reduces total solute: the amount stays, concentration falls."
+      ]
+    },
+    "related": ["calc.concentration", "lab.safety", "reaction.mole"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["稀释", "c₁V₁=c₂V₂", "混合"]
+  },
+  {
+    "id": "calc.yield",
+    "subject": "chemistry",
+    "domain": "化学计算",
+    "subdomain": "产率与纯度",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "产率与纯度计算", "en": "Yield and purity calculations" },
+    "summary": {
+      "zh": "产率 = 实际产量 / 理论产量 × 100%；纯度 = 纯物质质量 / 样品总质量 × 100%。",
+      "en": "Yield = actual / theoretical × 100%; purity = mass of pure substance / total sample mass × 100%."
+    },
+    "keyPoints": {
+      "zh": [
+        "理论产量由限量试剂与方程式系数决定。",
+        "产率小于 100% 的原因：可逆反应、副反应、转移损失、提纯损失。",
+        "计算纯度需先由滴定或沉淀质量求出纯物质的实际质量。"
+      ],
+      "en": [
+        "Theoretical yield comes from the limiting reagent and coefficients.",
+        "Yields below 100% arise from reversibility, side reactions, transfer losses and purification losses.",
+        "Purity is computed after finding the true mass of the pure substance by titration or gravimetry."
+      ]
+    },
+    "formulas": ["产率 = 实际/理论 × 100%", "纯度 = m(纯)/m(样品) × 100%"],
+    "misconceptions": {
+      "zh": [
+        "用过量反应物算理论产量——必须用限量试剂。",
+        "把产率与纯度混为一谈——前者关于转化，后者关于样品组成。"
+      ],
+      "en": [
+        "Using the excess reactant for the theoretical yield: use the limiting reagent.",
+        "Confusing yield with purity: one concerns conversion, the other sample composition."
+      ]
+    },
+    "related": ["reaction.stoichiometry", "lab.titration", "calc.concentration"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["产率", "纯度", "限量试剂"]
+  },
+  {
+    "id": "calc.avogadro",
+    "subject": "chemistry",
+    "domain": "化学计算",
+    "subdomain": "微粒数",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "阿伏加德罗常数与微粒数", "en": "Avogadro constant and particle counts" },
+    "summary": {
+      "zh": "N = n·N_A，N_A ≈ 6.02×10²³ mol⁻¹；可由质量、气体体积、溶液浓度换算微粒数。",
+      "en": "N = n·N_A with N_A ≈ 6.02×10²³ mol⁻¹; particle counts follow from mass, gas volume or solution concentration."
+    },
+    "keyPoints": {
+      "zh": [
+        "标准状况下 22.4 L 任何气体含约 6.02×10²³ 个分子。",
+        "注意「分子数」与「原子数」的区别：1 mol O₂ 含 2 mol O 原子。",
+        "涉及电子转移时，1 mol 反应转移的电子数由化合价变化决定。"
+      ],
+      "en": [
+        "At STP, 22.4 L of any gas contains about 6.02×10²³ molecules.",
+        "Distinguish molecules from atoms: 1 mol O₂ contains 2 mol of O atoms.",
+        "For electron transfer, the number of electrons per mole of reaction follows oxidation-state changes."
+      ]
+    },
+    "formulas": ["N = n·N_A", "N_A ≈ 6.02×10²³ mol⁻¹"],
+    "misconceptions": {
+      "zh": [
+        "把 22.4 L/mol 用于非标准状况或非气体——只适用于标准状况下的气体。",
+        "算原子数时忘了乘以分子中的原子个数。"
+      ],
+      "en": [
+        "Applying 22.4 L/mol outside STP or to non-gases: it applies only to gases at STP.",
+        "Forgetting to multiply by the number of atoms per molecule."
+      ]
+    },
+    "related": ["reaction.mole", "calc.gas-law", "reaction.redox"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["阿伏加德罗常数", "微粒数", "22.4"]
+  },
+  {
+    "id": "calc.gas-law",
+    "subject": "chemistry",
+    "domain": "化学计算",
+    "subdomain": "气体计算",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "气体摩尔体积与理想气体状态方程", "en": "Molar volume and the ideal gas law" },
+    "summary": {
+      "zh": "标准状况下 V_m = 22.4 L/mol；任意条件下用 pV = nRT 换算。",
+      "en": "V_m = 22.4 L/mol at STP; under any conditions use pV = nRT."
+    },
+    "keyPoints": {
+      "zh": [
+        "pV = nRT 中 R = 8.314 J/(mol·K)，温度必须用开尔文。",
+        "同温同压下气体体积比等于物质的量比，可直接用于化学计量。",
+        "标准状况指 0 ℃、101 kPa；常温常压不是标准状况。"
+      ],
+      "en": [
+        "In pV = nRT, R = 8.314 J/(mol·K) and temperature must be in kelvin.",
+        "At the same T and p, gas volumes are in the ratio of moles, usable directly in stoichiometry.",
+        "STP means 0 °C and 101 kPa; room temperature and pressure is not STP."
+      ]
+    },
+    "formulas": ["pV = nRT", "V_m = 22.4 L/mol (STP)"],
+    "misconceptions": {
+      "zh": [
+        "温度用摄氏度代入 pV = nRT——必须换算成 K。",
+        "把常温常压当标准状况套 22.4 L/mol——结果偏差明显。"
+      ],
+      "en": [
+        "Substituting Celsius into pV = nRT: convert to kelvin.",
+        "Using 22.4 L/mol at room conditions: the result is noticeably off."
+      ]
+    },
+    "related": ["calc.avogadro", "reaction.mole", "lab.gas-collection"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["理想气体", "摩尔体积", "STP"]
+  },
+  {
+    "id": "calc.thermochemical-equation",
+    "subject": "chemistry",
+    "domain": "化学计算",
+    "subdomain": "热化学计算",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "热化学方程式的书写与计算", "en": "Writing and calculating with thermochemical equations" },
+    "summary": {
+      "zh": "写热化学方程式须标物质状态、ΔH 符号与单位；计算时按方程式系数与盖斯定律处理。",
+      "en": "Thermochemical equations must state phases and the sign and unit of ΔH; calculations follow coefficients and Hess's law."
+    },
+    "keyPoints": {
+      "zh": [
+        "ΔH 与系数对应：H₂(g) + ½O₂(g) → H₂O(l) ΔH = −285.8 kJ/mol。",
+        "可逆反应的 ΔH 表示按方程式完全反应的热效应，与实际转化率无关。",
+        "中和热测定中，强酸强碱稀溶液反应生成 1 mol H₂O 的 ΔH ≈ −57.3 kJ/mol。"
+      ],
+      "en": [
+        "ΔH matches the coefficients: H₂(g) + ½O₂(g) → H₂O(l) ΔH = −285.8 kJ/mol.",
+        "For reversible reactions ΔH refers to complete conversion as written, independent of actual conversion.",
+        "Heat of neutralisation for strong acid and base to form 1 mol H₂O is about −57.3 kJ/mol."
+      ]
+    },
+    "formulas": ["ΔH = −57.3 kJ/mol（强酸强碱中和热）"],
+    "misconceptions": {
+      "zh": [
+        "热化学方程式中不写状态——状态影响 ΔH 数值。",
+        "把可逆反应的 ΔH 当成实际放热量——实际放热受转化率限制。"
+      ],
+      "en": [
+        "Omitting phases from thermochemical equations: state affects ΔH.",
+        "Treating ΔH of a reversible reaction as the actual heat released: conversion limits it."
+      ]
+    },
+    "related": ["reaction.enthalpy", "reaction.hess", "reaction.bond-energy"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["热化学方程式", "ΔH", "中和热"]
+  }
+]

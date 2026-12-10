@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>化学反应与电能 · 分页播放器</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#0a0a0a;--panel:#171717;--line:rgba(255,255,255,.1);
+  --accent:#facc15;--accent-glow:rgba(250,204,21,.3);
+  --ink:#e5e5e5;--ink-2:#a8a29e;--ink-3:#737373;
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+  font-family:var(--mono);overflow:hidden}
+body{display:flex;flex-direction:column}
+.bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:0 18px;height:46px;border-bottom:1px solid var(--line);background:#0d0d0d}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.tag{border:1px solid rgba(250,204,21,.45);color:var(--accent);font-size:10px;
+  letter-spacing:.18em;padding:2px 7px;white-space:nowrap}
+.brand b{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:600;
+  font-size:13.5px;letter-spacing:.06em;color:#fafafa;white-space:nowrap}
+.dim{color:#4a4a4a;font-size:10px;letter-spacing:.16em}
+.cnt{font-size:11px;letter-spacing:.16em;color:var(--ink-3);white-space:nowrap}
+.cnt b{color:var(--accent);font-weight:500}
+.tools{display:flex;gap:8px}
+.tools button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-2);
+  background:transparent;border:1px solid var(--line);padding:4px 12px;cursor:pointer;
+  transition:all .14s ease}
+.tools button:hover:not(:disabled){color:var(--accent);border-color:rgba(250,204,21,.5)}
+.tools button:disabled{color:#3f3f46;cursor:not-allowed;border-color:#242424}
+iframe{flex:1 1 auto;width:100%;border:0;background:#0a0a0a;display:block}
+.dots{flex:0 0 auto;display:flex;align-items:center;gap:16px;justify-content:space-between;
+  padding:0 18px;height:44px;border-top:1px solid var(--line);background:#0d0d0d}
+.dotwrap{display:flex;gap:5px;align-items:center}
+.d{width:9px;height:9px;border:1px solid #3f3f46;background:transparent;cursor:pointer;
+  padding:0;border-radius:1px;transition:all .14s ease}
+.d:hover{border-color:var(--ink-2)}
+.d.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px var(--accent-glow)}
+.d.todo{border-color:#242424;background:#141414;cursor:not-allowed}
+.d.todo:hover{border-color:#2e2e2e}
+.tipt{font-size:10px;color:#4a4a4a;letter-spacing:.1em;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:64px;transform:translateX(-50%) translateY(8px);
+  background:#171717;border:1px solid rgba(250,204,21,.4);color:var(--accent);
+  font-size:11.5px;letter-spacing:.05em;padding:8px 16px;opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;max-width:min(560px,86vw);line-height:1.6;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand">
+    <span class="tag">KEXUE-01</span>
+    <b>化学反应与电能</b>
+    <span class="dim">NEON-DRAFTING / DRAFT-SET</span>
+  </div>
+  <div class="cnt">PAGE <b id="cur">01</b> / 19</div>
+  <div class="tools">
+    <button id="prev">◀ 上一页</button>
+    <button id="next">下一页 ▶</button>
+  </div>
+</header>
+<iframe id="frame" src="pages/01-cover.html" title="课件页"></iframe>
+<footer class="dots">
+  <div class="dotwrap" id="dots" role="group" aria-label="页码"></div>
+  <div class="tipt">19 页全集 // ← → 翻页 · Home / End 首末页</div>
+</footer>
+<div id="toast" class="toast"></div>
+<script>
+(function(){
+  var PAGES = [
+    'pages/01-cover.html',
+    'pages/02-taskmap.html',
+    'pages/03-taskA-cell.html',
+    'pages/04-taskB-galvanic.html',
+    'pages/05-taskB-conditions.html',
+    'pages/06-taskB-judge.html',
+    'pages/07-taskC-plating.html',
+    'pages/08-taskC-steps.html',
+    'pages/09-taskC-calc.html',
+    'pages/10-taskD-brine.html',
+    'pages/11-taskD-order.html',
+    'pages/12-taskE-rust.html',
+    'pages/13-taskE-compare.html',
+    'pages/14-taskE-protect.html',
+    'pages/15-taskF-board.html',
+    'pages/16-taskF-plan.html',
+    'pages/17-taskF-risk.html',
+    'pages/18-taskF-defense.html',
+    'pages/19-summary.html'
+  ];
+  var TOTAL = 19;
+  var NAMES = {
+    1: '封面', 2: '任务地图', 3: '任务 A · 电池拆解', 4: '任务 B · 原电池',
+    5: '任务 B · 三条件', 6: '任务 B · 装置判定', 7: '任务 C · 电镀装置',
+    8: '任务 C · 电镀过程', 9: '任务 C · 电镀计算', 10: '任务 D · 氯碱电解',
+    11: '任务 D · 放电顺序', 12: '任务 E · 吸氧腐蚀', 13: '任务 E · 两类腐蚀',
+    14: '任务 E · 电化学保护', 15: '任务 F · 任务板', 16: '任务 F · 方案卡',
+    17: '任务 F · 风险', 18: '任务 F · 答辩', 19: '收束 · 交付'
+  };
+  var cur = 0;
+  var frame = document.getElementById('frame');
+  var curEl = document.getElementById('cur');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var dots = document.getElementById('dots');
+  var toast = document.getElementById('toast');
+  var tid = null;
+
+  function say(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(tid);
+    tid = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  function pad(n){ return String(n).length<2 ? '0'+n : String(n); }
+
+  for(var i=1;i<=TOTAL;i++){
+    (function(n){
+      var b = document.createElement('button');
+      b.className = 'd' + (n>PAGES.length ? ' todo' : '');
+      b.title = n>PAGES.length ? ('第 '+n+' 页 · 待生成') : ('第 '+n+' 页 · '+(NAMES[n]||''));
+      b.setAttribute('aria-label', '第 '+n+' 页');
+      b.addEventListener('click', function(){
+        if(n>PAGES.length){ say('第 5–19 页待生成 // 先确认第 1–4 页的视觉基调'); return; }
+        go(n-1);
+      });
+      dots.appendChild(b);
+    })(i);
+  }
+  function paint(){
+    curEl.textContent = pad(cur+1);
+    prev.disabled = (cur===0);
+    next.disabled = (cur>=PAGES.length-1);
+    Array.prototype.forEach.call(dots.children, function(d,i){
+      d.classList.toggle('on', i===cur);
+    });
+  }
+  function go(i){
+    if(i<0 || i>=PAGES.length) return;
+    cur = i;
+    frame.src = PAGES[i];
+    paint();
+  }
+  prev.addEventListener('click', function(){ go(cur-1); });
+  next.addEventListener('click', function(){ go(cur+1); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight' || e.key==='PageDown'){ go(cur+1); e.preventDefault(); }
+    if(e.key==='ArrowLeft'  || e.key==='PageUp'){ go(cur-1); e.preventDefault(); }
+    if(e.key==='Home'){ go(0); }
+    if(e.key==='End'){ go(PAGES.length-1); }
+  });
+  window.addEventListener('message', function(e){
+    var m = e.data || {};
+    if(m.type==='deck:nav'){
+      if(m.dir==='next') go(cur+1);
+      if(m.dir==='prev') go(cur-1);
+    }
+    if(m.type==='deck:ready' && typeof m.index==='number'){
+      var i = m.index - 1;
+      if(i>=0 && i<PAGES.length && i!==cur){ cur = i; paint(); }
+    }
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

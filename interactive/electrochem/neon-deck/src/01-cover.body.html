@@ -1,0 +1,91 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 科考船「长风」· 航次 2026-12</span>
+  <span class="hud-mid">化学反应与电能</span>
+  <span>P<span class="num">01</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">人教版 选择性必修1 · 第四章</p>
+    <div class="rule"></div>
+    <h1>化学反应与电能</h1>
+    <h3 class="hero-sub">一次航行里的三件事：有电、不烂、撑到返航</h3>
+    <p class="lede">船上不缺原理，缺的是能签字交差的判断：这一节电池还剩多少电、铜件怎么镀得匀、钢板为什么从一处小坑开始烂、返航前该装哪一种防护。</p>
+  </div>
+  <aside class="hero-side">
+    <dl class="idcard">
+      <dt>身份</dt><dd>随船电化学工程师</dd>
+      <dt>交付</dt><dd>6 份工程记录（A–F）</dd>
+      <dt>依据</dt><dd>教材事实 + 可复现的实验现象</dd>
+    </dl>
+    <p class="note">全部图形为内联矢量 · 无外链图片 · 断网与投影下同样清晰</p>
+  </aside>
+</section>
+
+<div class="figure-band">
+  <svg class="ship" viewBox="0 0 1400 300" role="img" aria-label="科考船「长风」侧视图，含三个可点击部位">
+    <!-- 水面 -->
+    <line class="waterline" x1="70" y1="232" x2="1372" y2="232"/>
+    <text class="lbl-x" x="70" y="224">WATERLINE</text>
+
+    <!-- 船体 -->
+    <path class="hull" d="M 210,150 L 1230,150 C 1290,152 1330,166 1348,182 L 1316,232 C 1300,248 1276,258 1248,258 L 246,258 C 216,258 196,242 194,220 L 190,168 C 190,156 198,150 210,150 Z"/>
+
+    <!-- 上层建筑 -->
+    <rect class="craft" x="420" y="100" width="560" height="50"/>
+    <rect class="craft" x="640" y="60" width="200" height="40"/>
+    <line class="craft" x1="740" y1="60" x2="740" y2="26"/>
+    <line class="craft" x1="712" y1="38" x2="768" y2="38"/>
+    <line class="craft-dash" x1="434" y1="124" x2="966" y2="124"/>
+
+    <!-- 舷窗与加强筋 -->
+    <circle class="craft" cx="500" cy="196" r="4"/>
+    <circle class="craft" cx="570" cy="196" r="4"/>
+    <circle class="craft" cx="640" cy="196" r="4"/>
+    <circle class="craft" cx="710" cy="196" r="4"/>
+    <line class="craft" x1="380" y1="168" x2="380" y2="250"/>
+    <line class="craft" x1="1010" y1="168" x2="1010" y2="250"/>
+    <line class="craft" x1="1140" y1="168" x2="1140" y2="250"/>
+
+    <!-- 推进系统 -->
+    <line class="craft" x1="246" y1="254" x2="176" y2="262"/>
+    <circle class="craft" cx="158" cy="264" r="6"/>
+    <line class="craft" x1="158" y1="264" x2="144" y2="248"/>
+    <line class="craft" x1="158" y1="264" x2="140" y2="274"/>
+    <line class="craft" x1="158" y1="264" x2="170" y2="280"/>
+
+    <!-- 三个热点 -->
+    <g class="hot" data-hot="bay" tabindex="0" role="button" aria-label="备用电源舱">
+      <circle class="ping" cx="700" cy="186" r="9"/>
+      <circle class="core" cx="700" cy="186" r="9"/>
+      <circle class="ring" cx="700" cy="186" r="9"/>
+      <text class="lbl" x="700" y="172" text-anchor="middle">备用电源舱</text>
+    </g>
+    <g class="hot" data-hot="hull" tabindex="0" role="button" aria-label="船体钢板">
+      <circle class="ping" cx="1120" cy="196" r="9"/>
+      <circle class="core" cx="1120" cy="196" r="9"/>
+      <circle class="ring" cx="1120" cy="196" r="9"/>
+      <text class="lbl" x="1120" y="182" text-anchor="middle">船体钢板</text>
+    </g>
+    <g class="hot" data-hot="prop" tabindex="0" role="button" aria-label="螺旋桨">
+      <circle class="ping" cx="158" cy="264" r="9"/>
+      <circle class="core" cx="158" cy="264" r="9"/>
+      <circle class="ring" cx="158" cy="264" r="9"/>
+      <text class="lbl" x="158" y="290" text-anchor="middle">螺旋桨</text>
+    </g>
+
+    <text class="lbl-x" x="1372" y="290" text-anchor="end">SIDE ELEVATION · NOT TO SCALE</text>
+  </svg>
+
+  <div class="readout" id="readout" data-state="idle">
+    <div class="readout-head">
+      <span class="mono">TARGET</span>
+      <span class="mono code" id="ro-code">--</span>
+    </div>
+    <p class="readout-body" id="ro-text">点击船体上的三个热点之一 // SELECT A HOTSPOT · 也可直接按 1 / 2 / 3</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <b>P01 / 19</b> · 封面 · 情境：科考船「长风」的能源与防腐任务 · 下一关：任务地图
+</footer>

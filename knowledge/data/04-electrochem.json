@@ -1,0 +1,230 @@
+[
+  {
+    "id": "electro.galvanic",
+    "subject": "chemistry",
+    "domain": "电化学",
+    "subdomain": "原电池",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "原电池", "en": "Galvanic cells" },
+    "summary": {
+      "zh": "将自发氧化还原反应的化学能转化为电能：负极失电子、正极得电子，电子经外电路定向移动。",
+      "en": "A spontaneous redox reaction is split into two half-reactions to convert chemical energy into electrical energy: the anode loses electrons, the cathode gains them, and electrons flow through the external circuit."
+    },
+    "keyPoints": {
+      "zh": [
+        "负极（阳极）发生氧化反应，正极（阴极）发生还原反应；电子由负极经外电路流向正极。",
+        "盐桥或离子交换膜维持两半电池电中性，否则反应很快停止。",
+        "以 Zn-Cu 原电池为例：Zn - 2e⁻ → Zn²⁺，Cu²⁺ + 2e⁻ → Cu。"
+      ],
+      "en": [
+        "The anode (negative) is oxidised and the cathode (positive) is reduced; electrons flow from anode to cathode through the external circuit.",
+        "A salt bridge or ion-exchange membrane maintains electroneutrality in both half-cells, otherwise the cell stops quickly.",
+        "In the Zn–Cu cell: Zn - 2e⁻ → Zn²⁺ at the anode, Cu²⁺ + 2e⁻ → Cu at the cathode."
+      ]
+    },
+    "formulas": ["Zn + Cu²⁺ → Zn²⁺ + Cu"],
+    "misconceptions": {
+      "zh": [
+        "把「负极」与「阴极」混为一谈——原电池中负极是阳极（氧化），电解池中阴极是还原。",
+        "认为电子通过溶液移动——电子走外电路，溶液中是离子迁移。"
+      ],
+      "en": [
+        "Confusing 'negative electrode' with 'cathode': in a galvanic cell the negative electrode is the anode (oxidation); in electrolysis the cathode is where reduction occurs.",
+        "Thinking electrons travel through the solution: electrons use the external circuit; ions migrate in solution."
+      ]
+    },
+    "related": ["reaction.redox", "elements.metal-activity", "electro.fuel-cell"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "interactive/electrochem-3d" },
+    "tags": ["原电池", "负极", "盐桥"]
+  },
+  {
+    "id": "electro.electrolysis",
+    "subject": "chemistry",
+    "domain": "电化学",
+    "subdomain": "电解池",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "电解池", "en": "Electrolytic cells" },
+    "summary": {
+      "zh": "在外加电源驱动下，使非自发的氧化还原反应发生；阳极氧化、阴极还原，与电源正负极相连。",
+      "en": "An external power supply drives a non-spontaneous redox reaction: oxidation at the anode, reduction at the cathode, connected to the positive and negative terminals respectively."
+    },
+    "keyPoints": {
+      "zh": [
+        "阳极接电源正极、发生氧化；阴极接电源负极、发生还原。",
+        "放电顺序：阳极（惰性电极）阴离子失电子能力 S²⁻ > I⁻ > Br⁻ > Cl⁻ > OH⁻；阴极阳离子得电子能力 Ag⁺ > Cu²⁺ > H⁺ > …",
+        "电解 CuCl₂ 溶液：阳极 2Cl⁻ - 2e⁻ → Cl₂↑，阴极 Cu²⁺ + 2e⁻ → Cu。"
+      ],
+      "en": [
+        "The anode connects to the positive terminal and is oxidised; the cathode connects to the negative terminal and is reduced.",
+        "Discharge order at an inert anode: S²⁻ > I⁻ > Br⁻ > Cl⁻ > OH⁻; at the cathode: Ag⁺ > Cu²⁺ > H⁺ > …",
+        "Electrolysis of CuCl₂ solution: 2Cl⁻ - 2e⁻ → Cl₂↑ at the anode, Cu²⁺ + 2e⁻ → Cu at the cathode."
+      ]
+    },
+    "formulas": ["2Cl⁻ - 2e⁻ → Cl₂↑", "Cu²⁺ + 2e⁻ → Cu"],
+    "misconceptions": {
+      "zh": [
+        "把电解池的阳极当成正极——阳极确实接正极，但发生的是氧化。",
+        "认为电解一定得到金属——水溶液电解时 H⁺ 可能优先放电。"
+      ],
+      "en": [
+        "Treating the electrolytic anode as the positive terminal without noting it is where oxidation occurs.",
+        "Expecting electrolysis to always deposit metal: H⁺ may discharge preferentially in aqueous solution."
+      ]
+    },
+    "related": ["electro.plating", "reaction.redox", "electro.galvanic"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "interactive/electrochem" },
+    "tags": ["电解", "阳极", "放电顺序"]
+  },
+  {
+    "id": "electro.plating",
+    "subject": "chemistry",
+    "domain": "电化学",
+    "subdomain": "电解应用",
+    "levels": ["高中", "A-Level"],
+    "title": { "zh": "电镀与电解精炼", "en": "Electroplating and electrorefining" },
+    "summary": {
+      "zh": "电镀时镀件作阴极、镀层金属作阳极、含镀层金属离子的溶液作电镀液；电解精炼粗铜原理相同。",
+      "en": "In electroplating the workpiece is the cathode, the plating metal is the anode and a solution of its ions is the electrolyte; electrorefining of copper uses the same principle."
+    },
+    "keyPoints": {
+      "zh": [
+        "电镀：阳极溶解、阴极沉积，镀液浓度基本不变。",
+        "电解精炼铜：粗铜作阳极，纯铜作阴极，CuSO₄ 溶液为电解液；比铜活泼的杂质溶解，不活泼的成为阳极泥。",
+        "电镀前需除油、除锈，否则镀层结合不牢。"
+      ],
+      "en": [
+        "Plating: the anode dissolves and the cathode deposits; electrolyte concentration stays roughly constant.",
+        "Copper refining: impure copper is the anode, pure copper the cathode in CuSO₄; more active impurities dissolve and less active ones form anode sludge.",
+        "Degrease and derust before plating, otherwise the coating adheres poorly."
+      ]
+    },
+    "formulas": ["Cu(阳极) - 2e⁻ → Cu²⁺", "Cu²⁺ + 2e⁻ → Cu(阴极)"],
+    "misconceptions": {
+      "zh": [
+        "把镀件接阳极——镀件必须作阴极才能沉积金属。",
+        "认为电镀液浓度会持续下降——阳极溶解补充了消耗的离子。"
+      ],
+      "en": [
+        "Connecting the workpiece as the anode: it must be the cathode for deposition.",
+        "Expecting the plating bath to become depleted: anode dissolution replenishes the ions."
+      ]
+    },
+    "related": ["electro.electrolysis", "electro.corrosion", "elements.aluminum"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "interactive/electrochem" },
+    "tags": ["电镀", "精炼", "阳极泥"]
+  },
+  {
+    "id": "electro.corrosion",
+    "subject": "chemistry",
+    "domain": "电化学",
+    "subdomain": "金属腐蚀",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "金属腐蚀与防护", "en": "Corrosion and protection" },
+    "summary": {
+      "zh": "钢铁在潮湿空气中主要发生吸氧腐蚀（原电池原理）；防护可用涂层、牺牲阳极或外加电流。",
+      "en": "Steel in moist air mainly undergoes oxygen-absorption corrosion via galvanic action; protection uses coatings, sacrificial anodes or impressed current."
+    },
+    "keyPoints": {
+      "zh": [
+        "吸氧腐蚀：负极 Fe - 2e⁻ → Fe²⁺，正极 O₂ + 2H₂O + 4e⁻ → 4OH⁻。",
+        "析氢腐蚀发生在酸性较强环境：2H⁺ + 2e⁻ → H₂↑。",
+        "牺牲阳极法：用更活泼的 Zn、Mg 保护铁；外加电流法把铁接电源负极。"
+      ],
+      "en": [
+        "Oxygen-absorption corrosion: Fe - 2e⁻ → Fe²⁺ at the anode, O₂ + 2H₂O + 4e⁻ → 4OH⁻ at the cathode.",
+        "Hydrogen-evolution corrosion occurs in more acidic conditions: 2H⁺ + 2e⁻ → H₂↑.",
+        "Sacrificial anode: protect iron with a more active Zn or Mg; impressed-current method connects iron to the negative terminal."
+      ]
+    },
+    "formulas": ["Fe - 2e⁻ → Fe²⁺", "O₂ + 2H₂O + 4e⁻ → 4OH⁻"],
+    "misconceptions": {
+      "zh": [
+        "认为铁生锈只是与 O₂ 直接反应——主要是电化学腐蚀。",
+        "把「镀锌」与「镀锡」等同——镀层破损后锌仍保护铁，锡反而加速腐蚀。"
+      ],
+      "en": [
+        "Thinking rusting is only direct reaction with O₂: it is mainly electrochemical.",
+        "Treating zinc and tin coatings as equivalent: a broken zinc layer still protects iron, while tin accelerates corrosion."
+      ]
+    },
+    "related": ["electro.galvanic", "elements.iron", "electro.plating"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "interactive/electrochem" },
+    "tags": ["腐蚀", "吸氧腐蚀", "牺牲阳极"]
+  },
+  {
+    "id": "electro.fuel-cell",
+    "subject": "chemistry",
+    "domain": "电化学",
+    "subdomain": "电池",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "燃料电池", "en": "Fuel cells" },
+    "summary": {
+      "zh": "燃料与氧化剂分别通入两极，连续将化学能转化为电能；氢氧燃料电池产物只有水。",
+      "en": "Fuel and oxidant are fed continuously to the two electrodes, converting chemical energy to electricity; a hydrogen–oxygen fuel cell produces only water."
+    },
+    "keyPoints": {
+      "zh": [
+        "酸性介质：负极 H₂ - 2e⁻ → 2H⁺，正极 O₂ + 4H⁺ + 4e⁻ → 2H₂O。",
+        "碱性介质：负极 H₂ + 2OH⁻ - 2e⁻ → 2H₂O，正极 O₂ + 2H₂O + 4e⁻ → 4OH⁻。",
+        "燃料电池能量转化率高、产物清洁，但储氢与成本是瓶颈。"
+      ],
+      "en": [
+        "Acidic medium: H₂ - 2e⁻ → 2H⁺ at the anode; O₂ + 4H⁺ + 4e⁻ → 2H₂O at the cathode.",
+        "Alkaline medium: H₂ + 2OH⁻ - 2e⁻ → 2H₂O; O₂ + 2H₂O + 4e⁻ → 4OH⁻.",
+        "Fuel cells are efficient and clean, but hydrogen storage and cost remain bottlenecks."
+      ]
+    },
+    "formulas": ["2H₂ + O₂ → 2H₂O"],
+    "misconceptions": {
+      "zh": [
+        "把燃料电池当成「需要充电的电池」——它持续通入燃料，不储存能量。",
+        "写电极反应时不看介质——酸性、碱性、熔融碳酸盐的写法不同。"
+      ],
+      "en": [
+        "Treating a fuel cell as a rechargeable battery: it is fed continuously and does not store energy.",
+        "Writing electrode reactions without specifying the medium: acidic, alkaline and molten-carbonate versions differ."
+      ]
+    },
+    "related": ["electro.galvanic", "reaction.redox", "electro.emf"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "interactive/electrochem" },
+    "tags": ["燃料电池", "氢能", "电极反应"]
+  },
+  {
+    "id": "electro.emf",
+    "subject": "chemistry",
+    "domain": "电化学",
+    "subdomain": "电池热力学",
+    "levels": ["AP", "A-Level", "IB"],
+    "title": { "zh": "电动势与能斯特方程", "en": "Cell potential and the Nernst equation" },
+    "summary": {
+      "zh": "电池电动势 E°cell = E°cathode − E°anode；非标准浓度下用能斯特方程修正。",
+      "en": "Standard cell potential E°cell = E°cathode − E°anode; at non-standard concentrations the Nernst equation corrects it."
+    },
+    "keyPoints": {
+      "zh": [
+        "E°cell > 0 表示反应自发；E°cell 与 ΔG° 的关系为 ΔG° = −nFE°cell。",
+        "能斯特方程：E = E° − (RT/nF)·lnQ，25 ℃ 时约为 E° − (0.0592/n)·lgQ。",
+        "电极电势是强度性质，与电极面积、物质的量无关。"
+      ],
+      "en": [
+        "E°cell > 0 means the reaction is spontaneous; ΔG° = −nFE°cell.",
+        "Nernst equation: E = E° − (RT/nF)·lnQ, approximately E° − (0.0592/n)·lgQ at 25 °C.",
+        "Electrode potential is intensive: independent of electrode area or amount of substance."
+      ]
+    },
+    "formulas": ["E°cell = E°cathode − E°anode", "ΔG° = −nFE°cell"],
+    "misconceptions": {
+      "zh": [
+        "把电极电势当成「电极上电子的能量」——它是相对值，需以标准氢电极为基准。",
+        "忘记 n 是转移电子数，导致能斯特方程算错。"
+      ],
+      "en": [
+        "Treating electrode potential as the absolute energy of electrons: it is relative to the standard hydrogen electrode.",
+        "Forgetting that n is the number of electrons transferred, which mis-scales the Nernst equation."
+      ]
+    },
+    "related": ["electro.galvanic", "reaction.equilibrium-constant", "reaction.enthalpy"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["电动势", "能斯特方程", "ΔG"]
+  }
+]

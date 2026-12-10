@@ -1,0 +1,59 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 F · 竞标方案</span>
+  <span class="hud-mid">答辩清单</span>
+  <span>P<span class="num">18</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK F / P18</span>
+    <h2>上台之前，把这五件事说清楚</h2>
+  </div>
+  <p class="taskbar-line">目标：自查答辩要点是否齐备。要做的判断：哪一条还答不上来，就回去补哪一页。</p>
+</section>
+
+<div class="p18">
+  <div class="card p18-main">
+    <h3>自查清单</h3>
+    <div id="check"></div>
+    <p class="p18-prog mono" id="progress">0 / 5 已确认</p>
+  </div>
+
+  <aside class="p18-side">
+    <div class="card">
+      <h3>评委常问的三句</h3>
+      <p>①「为什么这个部位不用另一种？<br>②「牺牲阳极多久换一次，谁换？」<br>③「涂层破了会怎样？」</p>
+      <p class="p18-note mono">答不上第 ② 句，方案会被判"不可运维"。</p>
+    </div>
+    <div class="card">
+      <h3>答题顺序</h3>
+      <p>先给结论（选什么）→ 再给化学依据（电极反应/离子迁移）→ 最后给风险与兜底。不要一上来讲原理。</p>
+    </div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P18</b> · 答辩准备</span>
+  <span class="mono">结论 → 依据 → 风险 · 三句话讲完一个部位</span>
+</footer>
+
+<style>
+.p18{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(14px,1.8vw,26px);align-items:start}
+.p18-main h3,.p18-side h3{margin:0 0 10px;font-size:13.5px}
+.p18-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p18-side .card p{font-size:12.5px;line-height:1.75;margin:0 0 8px}
+.p18-note{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin:0!important}
+.p18-prog{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin:12px 0 0;letter-spacing:.1em}
+.p18-prog[data-done="1"]{color:var(--accent)}
+.ck{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;
+  font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--ink-2);background:#111110;
+  border:1px solid var(--line);padding:9px 12px;border-radius:2px;cursor:pointer;
+  margin-bottom:7px;transition:all .15s}
+.ck:hover{border-color:rgba(250,204,21,.4)}
+.ck .ck-box{flex:0 0 auto;width:12px;height:12px;border:1px solid #52525b;border-radius:1px;
+  margin-top:2px;transition:all .15s}
+.ck.on{border-color:rgba(250,204,21,.55);background:#151310;color:var(--ink)}
+.ck.on .ck-box{background:var(--accent);border-color:var(--accent);
+  box-shadow:0 0 8px var(--accent-glow)}
+@media (max-height:790px){ .ck{font-size:11.5px;padding:7px 10px} }
+</style>

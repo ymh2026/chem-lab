@@ -1,0 +1,98 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 收束 · 交付验收</span>
+  <span class="hud-mid">这一章留下了什么</span>
+  <span>P<span class="num">19</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">SUMMARY / P19</span>
+    <h2>六个任务，一条主线：电子往哪走</h2>
+  </div>
+  <p class="taskbar-line">目标：把整章的六个交付物收成一条线。要做的判断：如果只记一句话，该记哪一句。</p>
+</section>
+
+<div class="p19">
+  <ol class="p19-line">
+    <li class="p19-step">
+      <span class="p19-k mono">A · P03</span>
+      <b>拆开电池</b>
+      <em>哪一层失电子、哪一层只导电</em>
+    </li>
+    <li class="p19-step">
+      <span class="p19-k mono">B · P04–06</span>
+      <b>让电流走起来</b>
+      <em>外电路 + 内电路 + 两极差异</em>
+    </li>
+    <li class="p19-step">
+      <span class="p19-k mono">C · P07–09</span>
+      <b>把铜镀上去</b>
+      <em>阳极溶解、阴极沉积、电量算厚度</em>
+    </li>
+    <li class="p19-step">
+      <span class="p19-k mono">D · P10–11</span>
+      <b>拆开海水</b>
+      <em>谁先放电，取决于还原性/氧化性</em>
+    </li>
+    <li class="p19-step">
+      <span class="p19-k mono">E · P12–14</span>
+      <b>锈从哪来</b>
+      <em>氧浓差电池；让铁作阴极就不锈</em>
+    </li>
+    <li class="p19-step">
+      <span class="p19-k mono">F · P15–18</span>
+      <b>竞标方案</b>
+      <em>手段 + 依据 + 风险，缺一不可</em>
+    </li>
+  </ol>
+
+  <div class="p19-side">
+    <div class="card p19-key">
+      <h3>如果只记一句</h3>
+      <p class="p19-one">化学能变电能，靠的是<b>一个自发的氧化还原反应，被拆成两半分别在两个电极上发生</b>；电子走外电路，离子走内电路，谁也少不了谁。</p>
+    </div>
+    <div class="card">
+      <h3>交付物清单</h3>
+      <ul class="p19-list mono">
+        <li>干电池拆解图（P03）</li>
+        <li>原电池三条件检查台（P05）</li>
+        <li>电镀方案与厚度计算（P07–09）</li>
+        <li>氯碱两极产物判定（P10–11）</li>
+        <li>腐蚀解释与防护选择（P12–14）</li>
+        <li>竞标方案卡（P16）</li>
+      </ul>
+    </div>
+    <div class="card p19-end">
+      <h3>END OF DECK</h3>
+      <p class="mono">19 / 19 · 人教版选择性必修1 第四章 化学反应与电能</p>
+      <p class="p19-note mono">用 ← → 翻页；本页不设翻页按钮，交给你自己讲。</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P19</b> · 收束</span>
+  <span class="mono">电子走外电路 · 离子走内电路 · 两极分工</span>
+</footer>
+
+<style>
+.p19{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(14px,1.8vw,26px);align-items:start}
+.p19-line{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:s}
+.p19-step{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;
+  column-gap:12px;align-items:baseline;padding:9px 13px;background:var(--panel);
+  border:1px solid var(--line);border-left:2px solid rgba(250,204,21,.3)}
+.p19-k{grid-row:1 / span 2;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  color:var(--accent);opacity:.85;white-space:nowrap}
+.p19-step b{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.03em}
+.p19-step em{font-style:normal;font-size:11.5px;color:var(--ink-3);font-family:var(--mono)}
+.p19-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p19-key p,.p19-side p{font-size:12.5px;line-height:1.78;margin:0}
+.p19-one b{color:var(--ink);font-weight:500}
+.p19-list{margin:0;padding-left:16px;font-size:11.5px;line-height:1.95;color:var(--ink-3)}
+.p19-end p{margin:0 0 6px;font-size:11px;color:var(--ink-2);letter-spacing:.06em}
+.p19-note{font-family:var(--mono);font-size:10.5px;color:#4a4a4a}
+@media (max-height:790px){
+  .p19-step{padding:7px 11px}
+  .p19-list{line-height:1.75}
+}
+</style>

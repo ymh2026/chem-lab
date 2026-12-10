@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ymh2026/chem-lab/knowledge/schema/point.schema.json",
+  "title": "Chem Lab knowledge point",
+  "description": "一个知识点条目：双语标题与摘要、要点、公式、常见误区、关联、可视化指向。",
+  "type": "object",
+  "required": [
+    "id",
+    "subject",
+    "domain",
+    "subdomain",
+    "levels",
+    "title",
+    "summary",
+    "keyPoints",
+    "formulas",
+    "misconceptions",
+    "related",
+    "visual",
+    "tags"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*\\.[a-z][a-z0-9-]*$",
+      "description": "形如 reaction.redox，前缀为知识域。"
+    },
+    "subject": {
+      "const": "chemistry"
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "description": "一级分类，如 物质结构 / 元素化学 / 化学反应原理 / 电化学 / 有机化学 / 化学实验 / 化学计算。"
+    },
+    "subdomain": {
+      "type": "string",
+      "minLength": 1,
+      "description": "二级分类，如 氧化还原、化学平衡。"
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["初中", "高中", "AP", "A-Level", "IB", "竞赛", "大学"]
+      }
+    },
+    "title": {
+      "type": "object",
+      "required": ["zh", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["zh", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "keyPoints": {
+      "type": "object",
+      "required": ["zh", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "zh": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "en": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "formulas": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "关键公式或离子/电极反应式，可为空数组。"
+    },
+    "misconceptions": {
+      "type": "object",
+      "required": ["zh", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "zh": { "type": "array", "items": { "type": "string" } },
+        "en": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "其他知识点 id，构建时会校验存在性。"
+    },
+    "visual": {
+      "type": "object",
+      "required": ["kind", "ref", "lab"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": ["molecule", "crystal", "diagram", "chart", "apparatus", "none"]
+        },
+        "ref": {
+          "type": "string",
+          "description": "本仓库内的相对路径（如 3d/molecular-lab/molecules/ch4.sdf），无则空串。"
+        },
+        "lab": {
+          "type": "string",
+          "description": "对应的交互模块目录，如 3d/molecular-lab，无则空串。"
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

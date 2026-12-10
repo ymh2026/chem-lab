@@ -1,0 +1,610 @@
+[
+  {
+    "id": "reaction.redox",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "氧化还原",
+    "levels": ["初中", "高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "氧化还原反应", "en": "Redox reactions" },
+    "summary": {
+      "zh": "本质是电子转移：失去电子被氧化、化合价升高；得到电子被还原、化合价降低。",
+      "en": "The essence is electron transfer: losing electrons is oxidation (oxidation state rises); gaining electrons is reduction (oxidation state falls)."
+    },
+    "keyPoints": {
+      "zh": [
+        "氧化剂得电子、被还原、发生还原反应；还原剂失电子、被氧化、发生氧化反应。",
+        "配平用化合价升降法：升降总数相等，再补电荷与原子守恒。",
+        "歧化反应中同一元素既升价又降价（如 Cl₂ + 2NaOH）。"
+      ],
+      "en": [
+        "An oxidising agent gains electrons and is reduced; a reducing agent loses electrons and is oxidised.",
+        "Balance by oxidation-state change: total rise equals total fall, then adjust atoms and charge.",
+        "In disproportionation the same element is both oxidised and reduced (e.g. Cl₂ + 2NaOH)."
+      ]
+    },
+    "formulas": ["Zn - 2e⁻ → Zn²⁺", "Cu²⁺ + 2e⁻ → Cu"],
+    "misconceptions": {
+      "zh": [
+        "把「得氧」当成氧化的唯一标准——现代定义看电子转移/化合价变化。",
+        "认为氧化剂一定含氧——Cl₂、KMnO₄ 等不含氧也可作氧化剂。"
+      ],
+      "en": [
+        "Using 'gains oxygen' as the only criterion for oxidation: the modern definition tracks electrons and oxidation state.",
+        "Assuming oxidising agents must contain oxygen: Cl₂ and KMnO₄ are oxidisers without requiring oxygen in the traditional sense."
+      ]
+    },
+    "related": ["electro.galvanic", "elements.iron", "reaction.ionic-equation"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["氧化还原", "电子转移", "配平"]
+  },
+  {
+    "id": "reaction.ionic-equation",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "离子反应",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "离子反应与离子方程式", "en": "Ionic reactions and net ionic equations" },
+    "summary": {
+      "zh": "溶液中实际参加反应的离子用离子方程式表示，需拆写正确、电荷守恒、原子守恒。",
+      "en": "Net ionic equations show the ions that actually react, requiring correct dissociation, charge balance and atom balance."
+    },
+    "keyPoints": {
+      "zh": [
+        "强酸、强碱、可溶性盐拆成离子；弱电解质、沉淀、气体、氧化物保留化学式。",
+        "复分解反应发生条件：生成沉淀、气体或弱电解质。",
+        "电荷守恒：方程式两边电荷代数和相等。"
+      ],
+      "en": [
+        "Strong acids, strong bases and soluble salts are written as ions; weak electrolytes, precipitates, gases and oxides stay as formulas.",
+        "Double displacement proceeds when a precipitate, gas or weak electrolyte forms.",
+        "Charge balance: the algebraic sum of charge is equal on both sides."
+      ]
+    },
+    "formulas": ["H⁺ + OH⁻ → H₂O", "Ag⁺ + Cl⁻ → AgCl↓"],
+    "misconceptions": {
+      "zh": [
+        "把弱酸写成离子——CH₃COOH 应保留分子式。",
+        "忘记检查电荷守恒，导致配平后电荷不平衡。"
+      ],
+      "en": [
+        "Writing weak acids as ions: CH₃COOH should stay as a molecule.",
+        "Forgetting charge balance after atom balancing."
+      ]
+    },
+    "related": ["reaction.redox", "elements.chlorine", "reaction.ksp"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["离子方程式", "拆写", "复分解"]
+  },
+  {
+    "id": "reaction.mole",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "化学计量",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "物质的量与摩尔", "en": "Amount of substance and the mole" },
+    "summary": {
+      "zh": "摩尔是物质的量的单位，1 mol 含 6.02×10²³ 个微粒；物质的量是连接质量、体积、浓度的桥梁。",
+      "en": "The mole is the unit of amount; 1 mol contains 6.02×10²³ particles and links mass, volume and concentration."
+    },
+    "keyPoints": {
+      "zh": [
+        "n = m/M；n = N/N_A；n = V/V_m（气体）；n = cV（溶液）。",
+        "摩尔质量以 g/mol 为单位，数值等于相对分子质量。",
+        "使用摩尔时必须指明微粒种类（原子、分子、离子、电子）。"
+      ],
+      "en": [
+        "n = m/M; n = N/N_A; n = V/V_m for gases; n = cV for solutions.",
+        "Molar mass is in g/mol and numerically equals relative molecular mass.",
+        "Always specify the particle type (atom, molecule, ion, electron) when using moles."
+      ]
+    },
+    "formulas": ["n = m/M = N/N_A = V/V_m = cV"],
+    "misconceptions": {
+      "zh": [
+        "说「1 mol 氢」——应指明是 H 原子还是 H₂ 分子。",
+        "把摩尔质量与相对分子质量混为一谈——前者有单位，后者无量纲。"
+      ],
+      "en": [
+        "Saying '1 mol of hydrogen' without specifying H atoms or H₂ molecules.",
+        "Confusing molar mass with relative molecular mass: the former has units, the latter is dimensionless."
+      ]
+    },
+    "related": ["calc.concentration", "calc.avogadro", "calc.gas-law"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["摩尔", "物质的量", "阿伏加德罗常数"]
+  },
+  {
+    "id": "reaction.stoichiometry",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "化学计量",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "化学计量与过量判断", "en": "Stoichiometry and limiting reagents" },
+    "summary": {
+      "zh": "按化学方程式系数比计算，先判断哪种反应物不足（限量试剂），再以它为准计算产物。",
+      "en": "Calculate from equation coefficients; identify the limiting reagent first, then compute products from it."
+    },
+    "keyPoints": {
+      "zh": [
+        "把已知量都换算成物质的量，除以系数，比值最小者为限量试剂。",
+        "产物理论产量由限量试剂决定；实际产量受平衡、副反应、损失影响。",
+        "多步反应可用关系式法或元素守恒简化计算。"
+      ],
+      "en": [
+        "Convert all knowns to moles, divide by coefficients; the smallest ratio is the limiting reagent.",
+        "Theoretical yield is set by the limiting reagent; actual yield is reduced by equilibrium, side reactions and losses.",
+        "Multi-step reactions can be simplified by relational formulas or element conservation."
+      ]
+    },
+    "formulas": ["aA + bB → cC: n(C) = (n(A)/a)×c"],
+    "misconceptions": {
+      "zh": [
+        "直接用质量比计算——必须换算成物质的量。",
+        "忽略限量试剂，用过量反应物算产物，导致产量偏高。"
+      ],
+      "en": [
+        "Calculating directly from mass ratios: convert to moles first.",
+        "Ignoring the limiting reagent and using the excess reactant, overestimating the yield."
+      ]
+    },
+    "related": ["reaction.mole", "calc.yield", "reaction.equilibrium"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["化学计量", "限量试剂", "产率"]
+  },
+  {
+    "id": "reaction.enthalpy",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "热化学",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "反应热与焓变", "en": "Enthalpy change of reaction" },
+    "summary": {
+      "zh": "恒压下反应的热效应即焓变 ΔH；放热 ΔH < 0，吸热 ΔH > 0，单位 kJ/mol。",
+      "en": "At constant pressure the heat of reaction is the enthalpy change ΔH; exothermic ΔH < 0, endothermic ΔH > 0, in kJ/mol."
+    },
+    "keyPoints": {
+      "zh": [
+        "ΔH = 生成物总焓 − 反应物总焓 = 断键吸收能量 − 成键放出能量。",
+        "热化学方程式必须注明状态（s/l/g/aq）与 ΔH 符号、数值、单位。",
+        "ΔH 与方程式系数成正比：系数加倍，ΔH 加倍。"
+      ],
+      "en": [
+        "ΔH = total enthalpy of products − reactants = energy to break bonds − energy released forming bonds.",
+        "Thermochemical equations must state phases (s/l/g/aq) and the sign, value and unit of ΔH.",
+        "ΔH scales with coefficients: doubling the equation doubles ΔH."
+      ]
+    },
+    "formulas": ["ΔH = ΣH(products) − ΣH(reactants)"],
+    "misconceptions": {
+      "zh": [
+        "热化学方程式不写物质状态——状态不同 ΔH 不同。",
+        "把「燃烧热」与「反应热」混为一谈——燃烧热要求 1 mol 纯物质完全燃烧生成稳定氧化物。"
+      ],
+      "en": [
+        "Omitting phases in thermochemical equations: ΔH depends on state.",
+        "Confusing heat of combustion with general reaction enthalpy: combustion refers to 1 mol of a pure substance burning completely to stable oxides."
+      ]
+    },
+    "related": ["reaction.hess", "reaction.bond-energy", "calc.thermochemical-equation"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["焓变", "放热", "吸热"]
+  },
+  {
+    "id": "reaction.hess",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "热化学",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "盖斯定律", "en": "Hess's law" },
+    "summary": {
+      "zh": "反应热只与始态和终态有关、与路径无关，因此可以把多个已知反应方程式相加减求未知 ΔH。",
+      "en": "Enthalpy change depends only on initial and final states, not the path, so known equations can be added or reversed to find an unknown ΔH."
+    },
+    "keyPoints": {
+      "zh": [
+        "方程式相加，ΔH 相加；方程式逆向，ΔH 变号；方程式乘系数，ΔH 同乘。",
+        "常用于无法直接测量的反应（如 C 与 O₂ 生成 CO）。",
+        "也可用标准生成焓计算：ΔH = ΣΔHf(产物) − ΣΔHf(反应物)。"
+      ],
+      "en": [
+        "Add equations and add ΔH; reverse an equation and flip the sign; scale coefficients and scale ΔH.",
+        "Useful for reactions that cannot be measured directly (e.g. C with O₂ to CO).",
+        "Also computable from standard enthalpies of formation: ΔH = ΣΔHf(products) − ΣΔHf(reactants)."
+      ]
+    },
+    "formulas": ["ΔH = ΣΔHf°(产物) − ΣΔHf°(反应物)"],
+    "misconceptions": {
+      "zh": [
+        "方程式逆向时忘记把 ΔH 变号。",
+        "乘系数时只乘方程式、不乘 ΔH。"
+      ],
+      "en": [
+        "Forgetting to flip the sign of ΔH when reversing an equation.",
+        "Scaling the equation but not ΔH."
+      ]
+    },
+    "related": ["reaction.enthalpy", "calc.thermochemical-equation"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["盖斯定律", "路径无关", "生成焓"]
+  },
+  {
+    "id": "reaction.bond-energy",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "热化学",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "键能与反应热", "en": "Bond energy and reaction enthalpy" },
+    "summary": {
+      "zh": "ΔH = 反应物断键吸收的总键能 − 生成物成键放出的总键能；键能越大，断键越难。",
+      "en": "ΔH = total bond energy broken in reactants − total bond energy formed in products; larger bond energy means harder breaking."
+    },
+    "keyPoints": {
+      "zh": [
+        "断键吸热、成键放热；净效应决定放热还是吸热。",
+        "键能是气态分子中断 1 mol 键的平均能量，同一分子中不同键的键能可能不同。",
+        "键能数据用于估算反应热，但精确值需量热实验。"
+      ],
+      "en": [
+        "Breaking bonds absorbs energy; forming bonds releases it; the net decides exo- or endothermic.",
+        "Bond energy is the average energy to break 1 mol of bonds in the gas phase; different bonds in a molecule can differ.",
+        "Bond energies estimate reaction enthalpy, but accurate values need calorimetry."
+      ]
+    },
+    "formulas": ["ΔH = ΣE(断键) − ΣE(成键)"],
+    "misconceptions": {
+      "zh": [
+        "把键能直接当成「分子稳定性」的唯一指标——还受分子间作用力与构型影响。",
+        "用键能估算时忽略物质状态——键能通常指气态。"
+      ],
+      "en": [
+        "Using bond energy as the sole measure of stability: intermolecular forces and geometry matter too.",
+        "Ignoring phase when estimating with bond energies: they generally refer to the gas phase."
+      ]
+    },
+    "related": ["reaction.enthalpy", "structure.covalent-bond"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["键能", "断键", "成键"]
+  },
+  {
+    "id": "reaction.rate",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "反应速率",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "化学反应速率", "en": "Reaction rate" },
+    "summary": {
+      "zh": "速率用单位时间内反应物浓度减少或产物浓度增加表示，受浓度、压强、温度、催化剂、表面积影响。",
+      "en": "Rate is the change in concentration per unit time and depends on concentration, pressure, temperature, catalysts and surface area."
+    },
+    "keyPoints": {
+      "zh": [
+        "v = Δc/Δt，单位 mol/(L·s)；同一反应用不同物质表示时，速率之比等于系数比。",
+        "升温加快反应（分子有效碰撞增多）；催化剂降低活化能；增大接触面积加快反应。",
+        "速率是瞬时/平均概念，与平衡移动不是一回事。"
+      ],
+      "en": [
+        "v = Δc/Δt in mol/(L·s); rates expressed for different substances are in the ratio of coefficients.",
+        "Heating speeds reactions (more effective collisions); catalysts lower activation energy; larger surface area accelerates heterogeneous reactions.",
+        "Rate is a kinetic quantity, distinct from equilibrium position."
+      ]
+    },
+    "formulas": ["v = Δc/Δt"],
+    "misconceptions": {
+      "zh": [
+        "认为催化剂能提高产率——催化剂只加快达到平衡，不改变平衡转化率。",
+        "把「反应速率大」等同于「反应程度大」——速率与平衡是两回事。"
+      ],
+      "en": [
+        "Expecting a catalyst to raise yield: it only speeds up reaching equilibrium, not the equilibrium conversion.",
+        "Equating fast rate with large extent: kinetics and equilibrium are different."
+      ]
+    },
+    "related": ["reaction.activation-energy", "reaction.equilibrium", "lab.error-analysis"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["速率", "浓度", "温度", "催化剂"]
+  },
+  {
+    "id": "reaction.activation-energy",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "反应速率",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "活化能与催化剂", "en": "Activation energy and catalysts" },
+    "summary": {
+      "zh": "只有能量达到活化能的分子碰撞才能反应；催化剂通过降低活化能加快反应，自身不被消耗。",
+      "en": "Only collisions with energy at least equal to the activation energy react; catalysts speed reactions by lowering that barrier without being consumed."
+    },
+    "keyPoints": {
+      "zh": [
+        "活化能越大，反应越慢；温度升高使更多分子达到活化能。",
+        "催化剂改变反应路径、降低活化能，不改变 ΔH 与平衡常数。",
+        "酶是生物催化剂，具有高度专一性。"
+      ],
+      "en": [
+        "Larger activation energy means a slower reaction; higher temperature brings more molecules above the barrier.",
+        "A catalyst changes the pathway and lowers activation energy without changing ΔH or the equilibrium constant.",
+        "Enzymes are biological catalysts with high specificity."
+      ]
+    },
+    "formulas": ["k = A·e^(−Ea/RT)（阿伦尼乌斯）"],
+    "misconceptions": {
+      "zh": [
+        "认为催化剂参加反应并被消耗——它在循环中再生。",
+        "把催化剂对正逆反应的影响分开——它同等加快正逆反应。"
+      ],
+      "en": [
+        "Thinking the catalyst is consumed: it is regenerated in the cycle.",
+        "Treating the catalyst as affecting only the forward reaction: it accelerates both directions equally."
+      ]
+    },
+    "related": ["reaction.rate", "reaction.equilibrium", "reaction.enthalpy"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["活化能", "催化剂", "有效碰撞"]
+  },
+  {
+    "id": "reaction.equilibrium",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "化学平衡",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "化学平衡状态", "en": "Chemical equilibrium" },
+    "summary": {
+      "zh": "可逆反应中正逆反应速率相等、各物质浓度不再变化的状态，是动态平衡。",
+      "en": "A reversible reaction reaches equilibrium when forward and reverse rates are equal and concentrations stop changing; it is dynamic."
+    },
+    "keyPoints": {
+      "zh": [
+        "平衡标志：v正 = v逆 ≠ 0，各组分浓度恒定，但不一定相等。",
+        "平衡是动态的，反应仍在进行；条件改变平衡会移动。",
+        "催化剂只缩短达到平衡的时间，不改变平衡状态。"
+      ],
+      "en": [
+        "Equilibrium: v_forward = v_reverse ≠ 0 and concentrations are constant, though not necessarily equal.",
+        "Equilibrium is dynamic; reactions continue and the position shifts when conditions change.",
+        "A catalyst shortens the time to reach equilibrium without changing its position."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "认为平衡时反应停止——正逆反应仍在进行。",
+        "认为平衡时各物质浓度相等——只是各自保持不变。"
+      ],
+      "en": [
+        "Thinking the reaction stops at equilibrium: both directions continue.",
+        "Assuming concentrations are equal at equilibrium: they are only constant."
+      ]
+    },
+    "related": ["reaction.le-chatelier", "reaction.equilibrium-constant", "reaction.rate"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["化学平衡", "动态平衡", "可逆反应"]
+  },
+  {
+    "id": "reaction.le-chatelier",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "化学平衡",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "勒夏特列原理", "en": "Le Chatelier's principle" },
+    "summary": {
+      "zh": "改变影响平衡的条件（浓度、压强、温度），平衡向减弱这种改变的方向移动。",
+      "en": "When a condition affecting equilibrium changes (concentration, pressure, temperature), the system shifts to counteract the change."
+    },
+    "keyPoints": {
+      "zh": [
+        "增大反应物浓度，平衡正向移动；减小生成物浓度，平衡正向移动。",
+        "增大压强，平衡向气体分子数减少的方向移动（仅对有气体参与且两边气体系数和不同的反应）。",
+        "升高温度，平衡向吸热方向移动；催化剂不影响平衡移动。"
+      ],
+      "en": [
+        "Increasing reactant concentration shifts the equilibrium forward; removing product also shifts it forward.",
+        "Increasing pressure shifts equilibrium toward fewer gas molecules, only when gas moles differ between sides.",
+        "Raising temperature shifts equilibrium in the endothermic direction; catalysts do not shift it."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "认为加压一定使平衡移动——气体分子数不变的反应加压不移动。",
+        "把「平衡移动」与「速率变化」混为一谈——加催化剂速率变但平衡不动。"
+      ],
+      "en": [
+        "Assuming pressure always shifts equilibrium: reactions with equal gas moles on both sides do not shift.",
+        "Confusing a shift with a rate change: a catalyst changes rate but not position."
+      ]
+    },
+    "related": ["reaction.equilibrium", "reaction.equilibrium-constant", "elements.nitrogen"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["勒夏特列", "平衡移动", "压强"]
+  },
+  {
+    "id": "reaction.equilibrium-constant",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "化学平衡",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "平衡常数", "en": "Equilibrium constant" },
+    "summary": {
+      "zh": "一定温度下，生成物浓度幂之积与反应物浓度幂之积的比值为常数 K，只随温度变化。",
+      "en": "At a given temperature the ratio of product concentrations to reactant concentrations, each raised to its coefficient, is constant K, which depends only on temperature."
+    },
+    "keyPoints": {
+      "zh": [
+        "K 越大，反应进行得越完全；K 只与温度有关，与浓度、压强、催化剂无关。",
+        "固体和纯液体不写入 K 表达式。",
+        "Q 与 K 比较可判断方向：Q < K 正向，Q > K 逆向，Q = K 平衡。"
+      ],
+      "en": [
+        "A larger K means a more complete reaction; K depends only on temperature, not on concentration, pressure or catalyst.",
+        "Solids and pure liquids are omitted from the K expression.",
+        "Compare Q with K to predict direction: Q < K forward, Q > K reverse, Q = K at equilibrium."
+      ]
+    },
+    "formulas": ["K = [C]^c[D]^d / ([A]^a[B]^b)"],
+    "misconceptions": {
+      "zh": [
+        "把固体写入 K 表达式——纯固体活度为 1，不出现。",
+        "认为改变浓度会改变 K——K 只随温度变。"
+      ],
+      "en": [
+        "Including solids in the K expression: pure solids have unit activity and are omitted.",
+        "Thinking changing concentration changes K: only temperature does."
+      ]
+    },
+    "related": ["reaction.equilibrium", "reaction.le-chatelier", "reaction.ph"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["平衡常数", "K", "Q"]
+  },
+  {
+    "id": "reaction.ionization",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "水溶液平衡",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "弱电解质的电离平衡", "en": "Ionisation equilibrium of weak electrolytes" },
+    "summary": {
+      "zh": "弱酸、弱碱在水中部分电离，存在电离平衡；电离常数 Ka、Kb 越大，酸性或碱性越强。",
+      "en": "Weak acids and bases ionise only partially in water, establishing an equilibrium; larger Ka or Kb means a stronger acid or base."
+    },
+    "keyPoints": {
+      "zh": [
+        "CH₃COOH ⇌ CH₃COO⁻ + H⁺，Ka = [CH₃COO⁻][H⁺]/[CH₃COOH]。",
+        "稀释促进电离，但离子浓度不一定增大（H⁺ 浓度通常减小）。",
+        "同离子效应：加入共同离子会抑制电离。"
+      ],
+      "en": [
+        "CH₃COOH ⇌ CH₃COO⁻ + H⁺ with Ka = [CH₃COO⁻][H⁺]/[CH₃COOH].",
+        "Dilution promotes ionisation, but ion concentrations do not necessarily rise (H⁺ usually falls).",
+        "Common-ion effect: adding a shared ion suppresses ionisation."
+      ]
+    },
+    "formulas": ["Ka = [H⁺][A⁻]/[HA]"],
+    "misconceptions": {
+      "zh": [
+        "认为稀释一定使 H⁺ 浓度增大——稀释促进电离但体积增大，H⁺ 浓度通常降低。",
+        "把「电离程度」与「酸性强弱」混同——强酸稀溶液可能比弱酸浓溶液 pH 高。"
+      ],
+      "en": [
+        "Assuming dilution raises [H⁺]: ionisation increases but volume grows, so [H⁺] usually decreases.",
+        "Confusing degree of ionisation with acid strength: a dilute strong acid can have a higher pH than a concentrated weak acid."
+      ]
+    },
+    "related": ["reaction.ph", "reaction.hydrolysis", "reaction.equilibrium-constant"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["电离平衡", "Ka", "同离子效应"]
+  },
+  {
+    "id": "reaction.ph",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "水溶液平衡",
+    "levels": ["高中", "AP", "A-Level", "IB"],
+    "title": { "zh": "pH 与溶液酸碱性", "en": "pH and acidity" },
+    "summary": {
+      "zh": "pH = −lg[H⁺]；25 ℃ 时 pH + pOH = 14，pH < 7 酸性、= 7 中性、> 7 碱性。",
+      "en": "pH = −lg[H⁺]; at 25 °C pH + pOH = 14, with pH < 7 acidic, = 7 neutral, > 7 basic."
+    },
+    "keyPoints": {
+      "zh": [
+        "Kw = [H⁺][OH⁻] = 1.0×10⁻¹⁴（25 ℃），随温度升高而增大。",
+        "强酸按完全电离算 [H⁺]；弱酸需用电离常数或近似式。",
+        "pH 是标度，不是浓度；pH 差 1 对应 [H⁺] 差 10 倍。"
+      ],
+      "en": [
+        "Kw = [H⁺][OH⁻] = 1.0×10⁻¹⁴ at 25 °C and increases with temperature.",
+        "For strong acids [H⁺] follows complete ionisation; weak acids need Ka or an approximation.",
+        "pH is a logarithmic scale: a difference of 1 means a tenfold difference in [H⁺]."
+      ]
+    },
+    "formulas": ["pH = −lg[H⁺]", "pH + pOH = 14 (25 ℃)"],
+    "misconceptions": {
+      "zh": [
+        "认为 pH = 7 一定是中性——只在 25 ℃ 成立，高温下中性 pH < 7。",
+        "把 pH 与「酸浓度」等同——强酸与弱酸同浓度 pH 不同。"
+      ],
+      "en": [
+        "Assuming pH 7 is always neutral: true only at 25 °C; at higher temperature neutral pH is below 7.",
+        "Equating pH with acid concentration: equal concentrations of strong and weak acids give different pH."
+      ]
+    },
+    "related": ["reaction.ionization", "reaction.hydrolysis", "lab.titration"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["pH", "Kw", "酸碱性"]
+  },
+  {
+    "id": "reaction.hydrolysis",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "水溶液平衡",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "盐类水解", "en": "Salt hydrolysis" },
+    "summary": {
+      "zh": "盐的离子与水中的 H⁺ 或 OH⁻ 结合，使溶液显酸性或碱性；规律是「谁弱谁水解」。",
+      "en": "Salt ions combine with H⁺ or OH⁻ from water, making the solution acidic or basic; the rule is 'the weaker partner hydrolyses'."
+    },
+    "keyPoints": {
+      "zh": [
+        "强酸弱碱盐显酸性（NH₄Cl），强碱弱酸盐显碱性（CH₃COONa），强酸强碱盐不水解。",
+        "水解是吸热的，升温促进水解；稀释也促进水解。",
+        "配制 FeCl₃ 溶液加盐酸、配制 CH₃COONa 加碱，都是为了抑制水解。"
+      ],
+      "en": [
+        "Salts of weak bases with strong acids are acidic (NH₄Cl); salts of weak acids with strong bases are basic (CH₃COONa); strong-acid–strong-base salts do not hydrolyse.",
+        "Hydrolysis is endothermic: heating promotes it, and dilution also promotes it.",
+        "Adding HCl to FeCl₃ solutions or base to CH₃COONa solutions suppresses hydrolysis."
+      ]
+    },
+    "formulas": ["CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻"],
+    "misconceptions": {
+      "zh": [
+        "认为所有盐溶液都中性——取决于组成离子的强弱。",
+        "把水解与电离混为一谈——水解是离子与水的反应。"
+      ],
+      "en": [
+        "Assuming all salt solutions are neutral: it depends on the ions involved.",
+        "Confusing hydrolysis with ionisation: hydrolysis is a reaction of ions with water."
+      ]
+    },
+    "related": ["reaction.ph", "reaction.ionization", "lab.titration"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["水解", "盐溶液", "酸碱性"]
+  },
+  {
+    "id": "reaction.ksp",
+    "subject": "chemistry",
+    "domain": "化学反应原理",
+    "subdomain": "水溶液平衡",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "沉淀溶解平衡与 Ksp", "en": "Solubility equilibrium and Ksp" },
+    "summary": {
+      "zh": "难溶电解质存在溶解平衡，溶度积 Ksp 只随温度变化；Q > Ksp 时生成沉淀。",
+      "en": "Sparingly soluble electrolytes establish a dissolution equilibrium; Ksp depends only on temperature, and a precipitate forms when Q > Ksp."
+    },
+    "keyPoints": {
+      "zh": [
+        "AgCl(s) ⇌ Ag⁺ + Cl⁻，Ksp = [Ag⁺][Cl⁻]。",
+        "同离子效应使溶解度降低；沉淀转化向 Ksp 更小的方向进行。",
+        "Ksp 与溶解度可相互换算，但需注意化学式类型（1:1、1:2 等）。"
+      ],
+      "en": [
+        "AgCl(s) ⇌ Ag⁺ + Cl⁻ with Ksp = [Ag⁺][Cl⁻].",
+        "The common-ion effect lowers solubility; precipitation converts toward the smaller Ksp.",
+        "Ksp and solubility interconvert, but the stoichiometric type (1:1, 1:2, etc.) matters."
+      ]
+    },
+    "formulas": ["Ksp(AgCl) = [Ag⁺][Cl⁻]"],
+    "misconceptions": {
+      "zh": [
+        "认为 Ksp 小就一定更难溶——需在同一类型（同化学式比）下比较。",
+        "把「未沉淀」等同于「不溶」——溶液中仍有微量离子。"
+      ],
+      "en": [
+        "Assuming a smaller Ksp always means less soluble: compare within the same stoichiometric type.",
+        "Treating 'no precipitate' as 'insoluble': a small amount of ions remains dissolved."
+      ]
+    },
+    "related": ["reaction.ionic-equation", "reaction.equilibrium-constant", "lab.titration"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["Ksp", "沉淀", "同离子效应"]
+  }
+]

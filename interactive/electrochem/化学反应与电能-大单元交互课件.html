@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>化学反应与电能 · 大单元交互课件</title>
+<style>
+/* ============ 基础 ============ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f5f7fb; --card:#fff; --ink:#16202f; --ink2:#3b4759; --muted:#6b7789;
+  --line:#e4e9f1; --line2:#eef2f8;
+  --brand:#2a5bd7; --brand-2:#1c47b8; --brand-soft:#ebf1ff;
+  --teal:#0a9c9c; --teal-soft:#e6f7f7;
+  --accent:#e99528; --accent-soft:#fdf3e3;
+  --red:#d04a3f; --red-soft:#fdeeec;
+  --green:#158a55; --green-soft:#e8f7f0;
+  --panel:#0d1626; --panel2:#16243a; --panel-line:#26364f;
+  --r:16px;
+  --sh:0 1px 2px rgba(16,32,64,.04),0 10px 28px rgba(16,32,64,.07);
+  --sh-sm:0 1px 3px rgba(16,32,64,.06);
+}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.012em;line-height:1.3}
+p{margin:0 0 .9em}
+ul,ol{margin:0 0 .9em;padding-left:1.3em}
+li{margin:.28em 0}
+b,strong{font-weight:700;color:#0f1a2b}
+a{color:var(--brand)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+  background:#eef2f9;padding:1px 5px;border-radius:5px;color:#294066}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ============ 顶栏 ============ */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(245,247,251,.88);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;gap:22px}
+.brandmark{font-weight:800;font-size:15px;white-space:nowrap;letter-spacing:.01em}
+.brandmark em{font-style:normal;color:var(--brand)}
+.navlinks{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;flex:1}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{flex:0 0 auto;padding:6px 12px;border-radius:999px;color:var(--muted);
+  text-decoration:none;font-size:13.5px;font-weight:600;transition:background .18s,color .18s;white-space:nowrap}
+.navlinks a:hover{background:#fff;color:var(--brand)}
+.navlinks a.on{background:var(--brand);color:#fff}
+.progress{height:3px;background:transparent}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--teal));transition:width .12s linear}
+
+/* ============ 通用版式 ============ */
+.sec{padding:60px 0 8px}
+.sec:last-of-type{padding-bottom:64px}
+.sec-head{margin-bottom:26px}
+.kicker{font-size:12.5px;letter-spacing:.16em;font-weight:800;color:var(--brand);text-transform:uppercase;display:block;margin-bottom:8px}
+h2.sec-title{font-size:clamp(23px,2.9vw,33px);margin-bottom:10px}
+.sec-sub{color:var(--muted);max-width:74ch;font-size:15.5px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-sm)}
+.card-pad{padding:20px 22px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card h4{font-size:15px;margin-bottom:6px;color:var(--ink)}
+.muted{color:var(--muted)}
+.small{font-size:13.5px;line-height:1.7}
+
+/* 提示块 */
+.tip,.warn,.note,.key{border-radius:12px;padding:13px 16px;font-size:14.5px;line-height:1.72;margin:14px 0}
+.tip{background:var(--brand-soft);border-left:4px solid var(--brand)}
+.warn{background:var(--accent-soft);border-left:4px solid var(--accent)}
+.note{background:#f3f5f9;border-left:4px solid #b9c3d2}
+.key{background:var(--green-soft);border-left:4px solid var(--green)}
+.tip b,.warn b,.note b,.key b{display:block;margin-bottom:2px}
+
+/* 徽标 */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;
+  padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);letter-spacing:.02em}
+.badge.t{background:var(--teal-soft);color:var(--teal)}
+.badge.a{background:var(--accent-soft);color:#a76a12}
+.badge.g{background:var(--green-soft);color:var(--green)}
+
+/* 按钮 */
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);
+  font:inherit;font-size:14px;font-weight:700;padding:8px 15px;border-radius:10px;cursor:pointer;
+  transition:.16s;box-shadow:var(--sh-sm)}
+.btn:hover{border-color:#c9d5e8;transform:translateY(-1px)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-2);border-color:var(--brand-2)}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn.sm{font-size:13px;padding:6px 11px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;padding:78px 0 66px;
+  background:radial-gradient(1100px 520px at 12% -18%,#dfe9ff 0%,rgba(223,233,255,0) 62%),
+             radial-gradient(900px 480px at 92% 8%,#d9f4f4 0%,rgba(217,244,244,0) 58%),
+             linear-gradient(180deg,#fbfcff,#f5f7fb)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+@media(max-width:940px){.hero-grid{grid-template-columns:1fr;gap:26px}}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+  color:var(--brand);background:#fff;border:1px solid #d8e3fb;padding:5px 13px;border-radius:999px;box-shadow:var(--sh-sm)}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.1;margin:18px 0 14px;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--brand) 20%,var(--teal) 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-lead{font-size:17px;color:var(--ink2);max-width:52ch;line-height:1.8}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-meta span{font-size:12.5px;font-weight:600;color:#41506a;background:#fff;border:1px solid var(--line);
+  padding:5px 11px;border-radius:8px}
+.hero-art{position:relative;height:330px}
+@media(max-width:940px){.hero-art{height:280px}}
+
+/* 单元导览 */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:800px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--sh-sm)}
+.stat .n{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--brand);line-height:1.2}
+.stat .l{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:#fff;
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh-sm)}
+.tbl th,.tbl td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+.tbl th{background:#f7f9fd;font-weight:700;font-size:13px;color:#41506a;letter-spacing:.02em}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.c,.tbl th.c{text-align:center}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* 时间线 / 课时地图 */
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:8px 0 4px}
+@media(max-width:900px){.roadmap{grid-template-columns:1fr;gap:12px}}
+.rm-item{position:relative;padding:0 14px 0 0}
+.rm-bar{height:6px;border-radius:999px;background:#e6ebf5;margin-bottom:12px;overflow:hidden}
+.rm-bar i{display:block;height:100%;border-radius:999px}
+.rm-item.done .rm-bar i{background:linear-gradient(90deg,#2a5bd7,#5b8cf5)}
+.rm-item .t{font-size:14px;font-weight:800;margin-bottom:3px}
+.rm-item .d{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* 评价量表 */
+.rubric{display:grid;grid-template-columns:100px repeat(3,1fr);gap:1px;background:var(--line);
+  border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:13.2px}
+.rubric>div{background:#fff;padding:10px 12px;line-height:1.6}
+.rubric .rh{background:#f7f9fd;font-weight:700;font-size:12.5px;color:#41506a}
+.rubric .rc{font-weight:700;color:var(--ink2);background:#fbfcfe}
+@media(max-width:760px){.rubric{grid-template-columns:88px repeat(3,minmax(120px,1fr));overflow-x:auto}}
+
+/* ============ 模拟器（深色面板） ============ */
+.sim{background:linear-gradient(165deg,#0d1626 0%,#16243a 100%);border-radius:20px;
+  box-shadow:0 22px 54px rgba(10,20,40,.26);overflow:hidden;color:#e9eefb;margin:20px 0}
+.sim-head{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.sim-title{font-size:14px;font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.sim-title i{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 12px #3ddc97;display:block}
+.sim-tag{font-size:11.5px;font-weight:700;color:#8fa6c8;letter-spacing:.08em;text-transform:uppercase}
+.sim-canvas{padding:6px 12px 0;background:
+  radial-gradient(700px 300px at 50% 0%,rgba(42,91,215,.18),transparent 70%)}
+.sim-canvas svg{display:block;width:100%;height:auto;max-width:880px;margin:0 auto}
+.sim-ctrl{display:flex;flex-wrap:wrap;gap:16px;padding:14px 20px 6px}
+.ctrl-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ctrl-label{font-size:11.5px;font-weight:700;color:#8fa6c8;letter-spacing:.1em;text-transform:uppercase}
+.pill{appearance:none;font:inherit;font-size:12.8px;font-weight:700;padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#c9d6ec;cursor:pointer;transition:.16s}
+.pill:hover{background:rgba(255,255,255,.12);color:#fff}
+.pill.on{background:#2a5bd7;border-color:#2a5bd7;color:#fff;box-shadow:0 0 0 3px rgba(42,91,215,.22)}
+.pill.on.t{background:#0aa3a3;border-color:#0aa3a3;box-shadow:0 0 0 3px rgba(10,163,163,.22)}
+.sim-readout{padding:6px 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:800px){.sim-readout{grid-template-columns:1fr}}
+.ro-box{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:13px 16px}
+.ro-box h5{margin:0 0 8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#8fa6c8;font-weight:800}
+.eq{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.6px;line-height:2;color:#dbe6f8;
+  word-break:break-word}
+.eq .neg{color:#7fd3ff}
+.eq .pos{color:#ffc978}
+.eq .tot{color:#8ef0b8}
+.ro-empty{color:#7b8dab;font-size:13.5px;font-style:normal}
+.sim-note{padding:0 20px 18px;font-size:12.5px;color:#8fa6c8;line-height:1.7}
+
+/* ============ 题目 ============ */
+.qcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;
+  box-shadow:var(--sh-sm);margin-bottom:16px}
+.qcard .qh{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+.qnum{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand);
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.qstem{font-size:15.5px;font-weight:600;line-height:1.72}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border:1px solid var(--line);
+  border-radius:11px;background:#fff;cursor:pointer;font-size:14.5px;transition:.15s;line-height:1.65}
+.opt:hover{border-color:#bccce4;background:#fbfcff}
+.opt .oi{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1.6px solid #c3cedf;
+  font-size:11.5px;font-weight:800;color:#7a8798;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.opt.sel{border-color:var(--brand);background:#f4f8ff}
+.opt.sel .oi{border-color:var(--brand);background:var(--brand);color:#fff}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.ok .oi{border-color:var(--green);background:var(--green);color:#fff}
+.opt.no{border-color:var(--red);background:var(--red-soft)}
+.opt.no .oi{border-color:var(--red);background:var(--red);color:#fff}
+.explain{margin-top:12px;padding:12px 15px;border-radius:11px;background:#f5f8fd;border-left:3px solid var(--brand);
+  font-size:13.8px;line-height:1.75;display:none}
+.explain.show{display:block;animation:fade .25s ease}
+.explain b{color:var(--brand)}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* 填空校验 */
+.fillrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.fillrow input{flex:1 1 240px;min-width:180px;font:inherit;font-size:14px;padding:9px 13px;border-radius:10px;
+  border:1.5px solid #d6dfec;background:#fff;transition:.15s}
+.fillrow input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(42,91,215,.12)}
+.fillrow input.ok{border-color:var(--green);background:#f2fbf7}
+.fillrow input.no{border-color:var(--red);background:#fef5f4}
+.verdict{font-size:13.5px;font-weight:700;margin-top:8px}
+.verdict.ok{color:var(--green)}
+.verdict.no{color:var(--red)}
+
+/* 进度条（自测） */
+.quizbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--sh-sm)}
+.quizbar .score{font-size:22px;font-weight:800;color:var(--brand);letter-spacing:-.02em}
+.quizbar .sub{font-size:13px;color:var(--muted)}
+.quizbar .spacer{flex:1}
+
+/* 场景卡 */
+.scene{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh-sm);
+  display:flex;flex-direction:column}
+.scene-img{height:112px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#eef3fd,#e6f6f6);border-bottom:1px solid var(--line2)}
+.scene-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+.scene-body h4{font-size:15px;margin-bottom:6px}
+.scene-body p{font-size:13.2px;color:var(--muted);line-height:1.65;margin-bottom:12px}
+.scene-opts{display:grid;gap:6px;margin-top:auto}
+
+/* 结论/对比 */
+.versus{display:grid;grid-template-columns:1fr 62px 1fr;gap:0;align-items:stretch}
+@media(max-width:800px){.versus{grid-template-columns:1fr;gap:10px}.versus .vs{display:none}}
+.versus .vs{display:flex;align-items:center;justify-content:center;font-weight:900;color:#c2ccdc;font-size:18px}
+
+/* 页脚 */
+.foot{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:13px;background:#fff}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* 打印 */
+@media print{
+  .topbar,.hero-art{display:none}
+  body{background:#fff;font-size:12pt}
+  .sec{padding:18px 0;break-inside:avoid}
+  .sim{color:#000;background:#fff;border:1px solid #ccc;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brandmark">化学反应与电能 <em>· 大单元</em></div>
+    <nav class="navlinks" id="nav">
+      <a href="#overview">单元导览</a>
+      <a href="#t1">任务一 · 原电池</a>
+      <a href="#t2">任务二 · 电解池</a>
+      <a href="#t3">任务三 · 腐蚀与防护</a>
+      <a href="#summary">单元统整</a>
+      <a href="#quiz">单元评价</a>
+    </nav>
+  </div>
+  <div class="progress"><i id="progbar"></i></div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">人教版 · 选择性必修1《化学反应原理》 第四章</span>
+      <h1>化学反应<br><em>与电能</em></h1>
+      <p class="hero-lead">
+        一块伏打电堆点亮了两百年，一节锂电池驱动着今天的城市。同一个氧化还原反应，
+        换个装置，就能从"放热"变成"放电"，也能从"自发"变成"被驱动"。
+        这一单元，我们只追问一件事：<b>装置条件如何决定电子走哪条路。</b>
+      </p>
+      <div class="hero-meta">
+        <span>大单元 · 5 课时</span>
+        <span>3 个任务群</span>
+        <span>4 个交互模拟器</span>
+        <span>14 道即时判定题</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 460 330" width="100%" height="100%" aria-label="原电池与电解池示意图">
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2a5bd7"/><stop offset="1" stop-color="#0a9c9c"/>
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g opacity=".9">
+          <rect x="26" y="86" width="180" height="120" rx="14" fill="#fff" stroke="#dbe4f2" stroke-width="1.6"/>
+          <rect x="254" y="86" width="180" height="120" rx="14" fill="#fff" stroke="#dbe4f2" stroke-width="1.6"/>
+          <!-- 烧杯 -->
+          <path d="M56 150 h48 v42 a6 6 0 0 1 -6 6 h-36 a6 6 0 0 1 -6 -6 z" fill="#eef4ff" stroke="#b9c9e6" stroke-width="1.4"/>
+          <path d="M112 150 h48 v42 a6 6 0 0 1 -6 6 h-36 a6 6 0 0 1 -6 -6 z" fill="#e9f8f8" stroke="#b9d9d9" stroke-width="1.4"/>
+          <rect x="74" y="126" width="8" height="52" rx="3" fill="#8aa0c0"/>
+          <rect x="134" y="126" width="8" height="52" rx="3" fill="#e0a34b"/>
+          <path d="M78 126 V104 H138 V126" fill="none" stroke="#2a5bd7" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="108" cy="104" r="5.5" fill="#3ddc97" filter="url(#glow)"/>
+          <!-- 电解池 -->
+          <path d="M284 150 h48 v42 a6 6 0 0 1 -6 6 h-36 a6 6 0 0 1 -6 -6 z" fill="#eef4ff" stroke="#b9c9e6" stroke-width="1.4"/>
+          <path d="M340 150 h48 v42 a6 6 0 0 1 -6 6 h-36 a6 6 0 0 1 -6 -6 z" fill="#e9f8f8" stroke="#b9d9d9" stroke-width="1.4"/>
+          <rect x="302" y="126" width="8" height="52" rx="3" fill="#8aa0c0"/>
+          <rect x="362" y="126" width="8" height="52" rx="3" fill="#8aa0c0"/>
+          <path d="M306 126 V100 H358 V126" fill="none" stroke="#0a9c9c" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="316" y1="100" x2="322" y2="100" stroke="#0a9c9c" stroke-width="3"/>
+          <line x1="342" y1="100" x2="348" y2="100" stroke="#0a9c9c" stroke-width="3"/>
+          <path d="M304 182 h44 M352 182 h44" stroke="#9db3d1" stroke-width="0" />
+          <text x="108" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6c86">原电池 · 自发</text>
+          <text x="344" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6c86">电解池 · 强制</text>
+        </g>
+        <g opacity=".55" stroke="#c3d2e8" stroke-width="1.4" stroke-dasharray="4 5">
+          <path d="M206 146 h48" /><path d="M206 122 h48" />
+        </g>
+        <text x="230" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#8aa0c0">同源</text>
+        <rect x="26" y="266" width="408" height="42" rx="12" fill="url(#lg1)" opacity=".1"/>
+        <text x="230" y="292" text-anchor="middle" font-size="13" font-weight="800" fill="#2a5bd7">
+          氧化还原反应 = 电子转移 = 能量的开关
+        </text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 单元导览 ================= -->
+<section class="sec" id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Unit Overview</span>
+      <h2 class="sec-title">单元导览：这一章到底在讲什么</h2>
+      <p class="sec-sub">
+        不要把"原电池""电解池""金属腐蚀"当成三块互不相干的知识去背。它们共用同一套底层逻辑：
+        <b>谁失电子、谁得电子、电子从哪走到哪、装置允许不允许它走。</b>
+        抓住这一条，三节内容就串成了一根线。
+      </p>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="n">3</div><div class="l">节教材内容</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">种能量转化方向</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">条底层逻辑（氧化还原）</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">建议课时</div></div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:22px">
+      <div class="card card-pad">
+        <span class="badge">单元大概念</span>
+        <h3 style="margin-top:10px">装置条件决定能量转化的方向</h3>
+        <p class="small muted" style="margin-bottom:10px">
+          同一个 Zn + Cu²⁺ = Zn²⁺ + Cu，放在烧杯里是放热反应，接上导线就是原电池，接上电源就是电解池。
+          反应没变，变的是<b>电子被允许走的路径</b>。
+        </p>
+        <div class="key">
+          <b>一句话抓住全章</b>
+          自发反应 → 让电子走外电路 → 化学能变电能；<br>
+          不自发（或需要逆着走）→ 用电源把电子"抬"回去 → 电能变化学能。
+        </div>
+      </div>
+      <div class="card card-pad">
+        <span class="badge t">单元目标</span>
+        <h3 style="margin-top:10px">学完能做到这四件事</h3>
+        <ol class="small" style="margin-bottom:0">
+          <li><b>判装置</b>：给出任意装置图，能判断是原电池还是电解池，指明正负极 / 阴阳极。</li>
+          <li><b>写反应</b>：能写出电极反应式与总反应式，含介质（酸性 / 碱性 / 熔融）差异。</li>
+          <li><b>预测产物</b>：依据放电顺序预测电解产物，解释电镀、精炼、氯碱工业的原理。</li>
+          <li><b>设计方案</b>：针对具体腐蚀场景，选择并说明防护方案的理由。</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 style="font-size:17px;margin:26px 0 12px">课时地图</h3>
+    <div class="roadmap">
+      <div class="rm-item done"><div class="rm-bar"><i style="width:100%"></i></div>
+        <div class="t">第 1 课时 · 原电池</div>
+        <div class="d">装置构成 · 盐桥 · 电极判断 · 电子与离子流向</div></div>
+      <div class="rm-item"><div class="rm-bar"><i style="width:66%;background:linear-gradient(90deg,#0a9c9c,#48c9c9)"></i></div>
+        <div class="t">第 2 课时 · 化学电源</div>
+        <div class="d">一次电池 · 二次电池 · 燃料电池（介质差异）</div></div>
+      <div class="rm-item"><div class="rm-bar"><i style="width:66%;background:linear-gradient(90deg,#e99528,#f5c169)"></i></div>
+        <div class="t">第 3 课时 · 电解池</div>
+        <div class="d">电解原理 · 放电顺序 · 氯碱 / 电镀 / 精炼 / 电冶金</div></div>
+      <div class="rm-item"><div class="rm-bar"><i style="width:66%;background:linear-gradient(90deg,#d04a3f,#e88a80)"></i></div>
+        <div class="t">第 4—5 课时 · 腐蚀与防护 + 统整</div>
+        <div class="d">析氢 / 吸氧腐蚀 · 牺牲阳极法 · 单元评价</div></div>
+    </div>
+
+    <h3 style="font-size:17px;margin:30px 0 12px">单元评价量表</h3>
+    <div class="rubric">
+      <div class="rh">维度</div><div class="rh">合格（6 分）</div><div class="rh">良好（8 分）</div><div class="rh">优秀（10 分）</div>
+
+      <div class="rc">装置分析</div>
+      <div>能说出装置名称，在提示下找出电极</div>
+      <div>能独立判断正负极 / 阴阳极，指出电子流向</div>
+      <div>能说明"为什么这样判断"，并指出装置中容易混淆的细节（如盐桥、活性电极）</div>
+
+      <div class="rc">电极反应</div>
+      <div>能写出简单体系的电极反应式</div>
+      <div>能写出含介质差异（酸 / 碱）的电极反应式，并配平</div>
+      <div>能由总反应逆推电极反应，处理燃料电池等复杂体系</div>
+
+      <div class="rc">产物预测</div>
+      <div>能预测单一电解质的电解产物</div>
+      <div>能用放电顺序解释混合体系的产物</div>
+      <div>能结合浓度、电极材料变化讨论产物是否改变</div>
+
+      <div class="rc">方案设计</div>
+      <div>能说出常见防护措施</div>
+      <div>能针对场景选出合适方案</div>
+      <div>能比较方案优劣，说明原理与适用边界（如牺牲阳极法的更换周期）</div>
+    </div>
+
+    <div class="note" style="margin-top:22px">
+      <b>怎么用这份课件</b>
+      学生机打开：自主探究，每个模拟器都可以调参数、看结果、再判断。<br>
+      投影上课：按"任务一 → 二 → 三 → 统整 → 评价"顺序推进，每个模拟器先让学生<b>猜</b>，再点开验证。
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 任务一 ================= -->
+<section class="sec" id="t1">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">任务一 · Task 1</span>
+      <h2 class="sec-title">让化学能"流"出来：原电池的构成与工作原理</h2>
+      <p class="sec-sub">
+        1800 年，伏打把铜片、锌片夹上浸过盐水的纸片，一层层堆起来，做出了人类第一个能持续供电的装置。
+        他没有发现新反应——Zn 与酸的反应早就有人做过。他做对的事只有一件：
+        <b>把"失电子"和"得电子"这两个半反应，分开放。</b>
+      </p>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:26px">
+      <div class="card card-pad">
+        <span class="badge">驱动问题</span>
+        <h3 style="margin-top:10px">为什么反应放热，而电池能"放电"？</h3>
+        <p class="small">
+          Zn 放进 CuSO₄ 溶液，反应立刻发生，化学能几乎全部变成热，摸上去是烫的。
+          同样是这个反应，如果让锌失去的电子<b>先绕一段导线</b>再交给 Cu²⁺，
+          这段绕路就能点亮灯泡、驱动电机。
+        </p>
+        <p class="small" style="margin-bottom:0">
+          所以原电池的本质不是"产生电能的新反应"，而是
+          <b>把电子转移的路径拉长，并规定它只能走外电路</b>。
+        </p>
+      </div>
+      <div class="card card-pad">
+        <span class="badge a">教材衔接</span>
+        <h3 style="margin-top:10px">三个必须先分清的概念</h3>
+        <table class="tbl" style="margin-top:8px">
+          <tr><th style="width:92px">概念</th><th>含义</th></tr>
+          <tr><td><b>负极</b></td><td>失电子、发生氧化反应的一极，电子从这里流出</td></tr>
+          <tr><td><b>正极</b></td><td>得电子、发生还原反应的一极，电子流回这里</td></tr>
+          <tr><td><b>内电路</b></td><td>溶液或盐桥中离子的定向移动，与外电路共同构成闭合回路</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 12px">一、单液原电池：为什么电流很快衰减？</h3>
+    <div class="grid g2">
+      <div class="card card-pad">
+        <p class="small">
+          把锌片和铜片一起插进稀硫酸，接上电流表，指针偏转——但很快回落。
+          这不是"电池没电了"，而是发生了两件"漏电"的事：
+        </p>
+        <div class="warn" style="margin:12px 0">
+          <b>① 直接接触，电子走了"近路"</b>
+          锌片表面直接与溶液中的 H⁺ / Cu²⁺ 接触，电子没经过导线就在锌片表面被消耗掉了，
+          这部分化学能变成热，不产生电流。
+        </div>
+        <div class="warn" style="margin:12px 0">
+          <b>② 析出的金属形成"微电池"</b>
+          若铜在锌表面析出，锌—铜—溶液三者就地构成无数个微小的原电池，
+          锌被自腐蚀，电流表读数持续下降。
+        </div>
+        <div class="key" style="margin-bottom:0">
+          <b>解决思路</b>
+          把氧化剂和还原剂<b>分装两个烧杯</b>，中间用盐桥连接——电子只能走导线，
+          离子只能走盐桥。
+        </div>
+      </div>
+      <div class="card card-pad" style="display:flex;align-items:center;justify-content:center;background:#fbfcff">
+        <svg viewBox="0 0 380 260" width="100%" style="max-width:360px">
+          <rect x="40" y="70" width="300" height="150" rx="10" fill="#eaf1fb" stroke="#b9c9e6" stroke-width="1.6"/>
+          <rect x="40" y="118" width="300" height="102" rx="8" fill="#dce9fb" opacity=".8"/>
+          <rect x="118" y="52" width="14" height="140" rx="4" fill="#8aa0c0"/>
+          <rect x="248" y="52" width="14" height="140" rx="4" fill="#dfa54e"/>
+          <path d="M125 52 V 28 H 255 V 52" fill="none" stroke="#2a5bd7" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="190" cy="28" r="11" fill="#fff" stroke="#2a5bd7" stroke-width="2.2"/>
+          <path d="M186 28 l3 3 5 -6" fill="none" stroke="#2a5bd7" stroke-width="1.8"/>
+          <text x="125" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#41506a">Zn</text>
+          <text x="255" y="208" text-anchor="middle" font-size="12" font-weight="700" fill="#a76a12">Cu</text>
+          <g fill="#d04a3f" font-size="11" font-weight="700">
+            <circle cx="152" cy="150" r="4" opacity=".85"/><circle cx="176" cy="170" r="4" opacity=".7"/>
+            <circle cx="146" cy="186" r="4" opacity=".6"/><circle cx="196" cy="196" r="4" opacity=".6"/>
+            <circle cx="170" cy="212" r="4" opacity=".5"/>
+          </g>
+          <text x="190" y="240" text-anchor="middle" font-size="11.5" fill="#8a97a8">
+            直接接触 → 电子走"近路"，化学能变热
+          </text>
+          <path d="M236 150 q10 -14 22 -6" fill="none" stroke="#d04a3f" stroke-width="1.8" stroke-dasharray="3 3"/>
+          <text x="292" y="146" text-anchor="middle" font-size="10.5" fill="#d04a3f">H₂ 气泡</text>
+        </svg>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 12px">二、盐桥：让内电路"通"起来</h3>
+    <div class="grid g3">
+      <div class="card card-pad">
+        <span class="badge">作用 1</span>
+        <h4 style="margin-top:8px">沟通内电路</h4>
+        <p class="small muted" style="margin:0">两个烧杯如果不连通，电荷无处平衡，反应在毫秒内就停下。盐桥提供离子通道。</p>
+      </div>
+      <div class="card card-pad">
+        <span class="badge">作用 2</span>
+        <h4 style="margin-top:8px">平衡电荷</h4>
+        <p class="small muted" style="margin:0">负极区 Zn²⁺ 增多、正极区 Cu²⁺ 减少，盐桥中 K⁺ 移向正极区、Cl⁻ 移向负极区。</p>
+      </div>
+      <div class="card card-pad">
+        <span class="badge">作用 3</span>
+        <h4 style="margin-top:8px">隔离副反应</h4>
+        <p class="small muted" style="margin:0">避免 Cu²⁺ 直接跑到锌片表面被置换，杜绝"短路式"自放电。</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:14px">
+      <b>方向别记反</b>
+      外电路：电子 负极 → 正极（电流方向相反）。<br>
+      内电路：<b>阳离子移向正极区，阴离子移向负极区</b>。
+      记忆锚点：正极在"消耗正电荷"（Cu²⁺ + 2e⁻ → Cu），所以要补阳离子过去。
+    </div>
+
+    <!-- ===== 模拟器：原电池装置台 ===== -->
+    <div class="sim" id="cellSim">
+      <div class="sim-head">
+        <div class="sim-title"><i></i>交互实验台 · 原电池装置台</div>
+        <div class="sim-tag">点选电极与电解质，实时推演</div>
+      </div>
+
+      <div class="sim-canvas">
+        <svg viewBox="0 0 780 380" id="cellSvg" aria-label="原电池装置图">
+          <defs>
+            <linearGradient id="solBlue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bcd6f5"/><stop offset="1" stop-color="#9dc0ea"/>
+            </linearGradient>
+            <linearGradient id="solCyan" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b6e6e6"/><stop offset="1" stop-color="#8fd0d0"/>
+            </linearGradient>
+            <marker id="arw" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0 0 L8 4 L0 8 z" fill="#ffd166"/>
+            </marker>
+          </defs>
+
+          <!-- 烧杯 -->
+          <path d="M96 152 H268 V300 a14 14 0 0 1 -14 14 H110 a14 14 0 0 1 -14 -14 Z"
+                fill="none" stroke="rgba(255,255,255,.30)" stroke-width="2"/>
+          <path id="liqL" d="M100 190 H264 V300 q0 10 -10 10 H110 q-10 0 -10 -10 Z" fill="url(#solBlue)" opacity=".55"/>
+          <path d="M512 152 H684 V300 a14 14 0 0 1 -14 14 H526 a14 14 0 0 1 -14 -14 Z"
+                fill="none" stroke="rgba(255,255,255,.30)" stroke-width="2"/>
+          <path id="liqR" d="M516 190 H680 V300 q0 10 -10 10 H526 q-10 0 -10 -10 Z" fill="url(#solCyan)" opacity=".55"/>
+
+          <!-- 盐桥 -->
+          <path id="bridgePath" d="M248 208 L248 142 Q248 112 278 112 L502 112 Q532 112 532 142 L532 208"
+                fill="none" stroke="#c9dcf3" stroke-width="16" stroke-linecap="round" opacity=".9"/>
+          <path d="M248 208 L248 142 Q248 112 278 112 L502 112 Q532 112 532 142 L532 208"
+                fill="none" stroke="#7fa4d0" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+          <text x="390" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a9c2e0">盐桥（KCl 饱和溶液 / 琼脂）</text>
+
+          <!-- 电极 -->
+          <rect id="elLrect" x="170" y="96" width="16" height="176" rx="4" fill="#93a9c9"/>
+          <rect id="elRrect" x="594" y="96" width="16" height="176" rx="4" fill="#dfa54e"/>
+          <!-- 溶液标签（置于液面下方，避开电极） -->
+          <text id="solL" x="182" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c415f">ZnSO₄ 溶液</text>
+          <text id="solR" x="598" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c5560">CuSO₄ 溶液</text>
+
+          <!-- 电极 + 极性徽标（置于烧杯下方，避免被导线与电子流穿过） -->
+          <g id="polLg">
+            <rect id="polLbg" x="124" y="318" width="108" height="30" rx="15" fill="#2a5bd7"/>
+            <text id="polLtxt" x="178" y="339" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Zn·负极</text>
+          </g>
+          <g id="polRg">
+            <rect id="polRbg" x="548" y="318" width="108" height="30" rx="15" fill="#d04a3f"/>
+            <text id="polRtxt" x="602" y="339" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Cu·正极</text>
+          </g>
+
+          <!-- 导线 -->
+          <path id="wireBase" d="M178 96 V 40 H 602 V 96" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4" stroke-linecap="round"/>
+          <path id="eFlow" class="eflow" d="M178 96 V 40 H 602 V 96" fill="none" stroke="#ffd166"
+                stroke-width="4" stroke-linecap="round" stroke-dasharray="9 16" opacity="0"/>
+          <circle cx="390" cy="40" r="20" fill="#0d1626" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+          <text x="390" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#ffd166">A</text>
+          <text id="eArrowTxt" x="290" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#ffd166">e⁻ 流向</text>
+
+          <!-- 动态离子 -->
+          <g id="ionL"></g>
+          <g id="ionR"></g>
+        </svg>
+      </div>
+
+      <div class="sim-ctrl">
+        <div class="ctrl-group">
+          <span class="ctrl-label">左电极</span>
+          <button class="pill on" data-side="L" data-el="Zn">Zn</button>
+          <button class="pill" data-side="L" data-el="Fe">Fe</button>
+          <button class="pill" data-side="L" data-el="Cu">Cu</button>
+          <button class="pill" data-side="L" data-el="C">石墨</button>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">右电极</span>
+          <button class="pill on t" data-side="R" data-el="Cu">Cu</button>
+          <button class="pill t" data-side="R" data-el="C">石墨</button>
+          <button class="pill t" data-side="R" data-el="Ag">Ag</button>
+          <button class="pill t" data-side="R" data-el="Fe">Fe</button>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">右溶液</span>
+          <button class="pill on t" data-sol="CuSO4">CuSO₄</button>
+          <button class="pill t" data-sol="H2SO4">稀硫酸</button>
+          <button class="pill t" data-sol="NaCl">NaCl</button>
+        </div>
+      </div>
+
+      <div class="sim-readout">
+        <div class="ro-box">
+          <h5>电极反应</h5>
+          <div class="eq" id="cellEq"></div>
+        </div>
+        <div class="ro-box">
+          <h5>装置分析</h5>
+          <div id="cellInfo" style="font-size:13.4px;line-height:1.85;color:#c9d6ec"></div>
+        </div>
+      </div>
+      <div class="sim-note">
+        提示：左槽溶液随左电极自动匹配（Zn→ZnSO₄，Fe→FeSO₄，Cu→CuSO₄，石墨→稀硫酸）。
+        试着把右电极换成 Fe，看看会发生什么。
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 12px">三、从实验室到手机：化学电源三类</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th style="width:110px">类型</th><th>代表</th><th>电极与电解液</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>一次电池</b></td>
+            <td>碱性锌锰电池</td>
+            <td>负极 Zn；正极 MnO₂；电解液 KOH</td>
+            <td>放电后不可充电，用一次即弃</td>
+          </tr>
+          <tr>
+            <td><b>二次电池</b></td>
+            <td>铅蓄电池、锂离子电池</td>
+            <td>铅蓄电池：负极 Pb；正极 PbO₂；电解液 H₂SO₄</td>
+            <td>可反复充放电，充电时电能变化学能（作电解池）</td>
+          </tr>
+          <tr>
+            <td><b>燃料电池</b></td>
+            <td>氢氧燃料电池、甲烷燃料电池</td>
+            <td>负极通燃料；正极通 O₂；电解质决定反应式写法</td>
+            <td>反应物由外界连续供给，能量转化率高，产物清洁</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warn" style="margin-top:14px">
+      <b>铅蓄电池放电时的两个电极反应（高频考点）</b>
+      负极：Pb + SO₄²⁻ − 2e⁻ = PbSO₄　｜　正极：PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ = PbSO₄ + 2H₂O<br>
+      总反应：Pb + PbO₂ + 2H₂SO₄ = 2PbSO₄ + 2H₂O
+    </div>
+
+    <!-- ===== 模拟器：燃料电池 ==== -->
+    <div class="sim" id="fuelSim">
+      <div class="sim-head">
+        <div class="sim-title"><i style="background:#ffd166;box-shadow:0 0 12px #ffd166"></i>交互推演 · 燃料电池的介质差异</div>
+        <div class="sim-tag">换介质，反应式必须重写</div>
+      </div>
+      <div class="sim-canvas" style="padding-top:14px">
+        <svg viewBox="0 0 760 200" aria-label="燃料电池示意图">
+          <rect x="60" y="46" width="640" height="112" rx="12" fill="rgba(255,255,255,.045)" stroke="rgba(255,255,255,.12)"/>
+          <rect x="150" y="60" width="14" height="84" rx="3" fill="#93a9c9"/>
+          <rect x="596" y="60" width="14" height="84" rx="3" fill="#dfa54e"/>
+          <text x="157" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#dbe6f8">负极（燃料）</text>
+          <text x="603" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#ffd166">正极（O₂）</text>
+          <path d="M157 60 V 24 H 603 V 60" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3.5"/>
+          <circle cx="380" cy="24" r="16" fill="#0d1626" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+          <text x="380" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#ffd166">A</text>
+          <path id="fuelFlow" d="M157 60 V 24 H 603 V 60" fill="none" stroke="#ffd166" stroke-width="3.5"
+                stroke-linecap="round" stroke-dasharray="8 14" opacity=".85"/>
+          <text x="380" y="120" text-anchor="middle" font-size="13" font-weight="800" fill="#a9c2e0" id="fuelMedium">电解质：酸性</text>
+          <text x="240" y="104" text-anchor="middle" font-size="12" fill="#8ef0b8" id="fuelFuel">H₂ 通入</text>
+          <text x="520" y="104" text-anchor="middle" font-size="12" fill="#7fd3ff">O₂ 通入</text>
+        </svg>
+      </div>
+      <div class="sim-ctrl">
+        <div class="ctrl-group">
+          <span class="ctrl-label">燃料</span>
+          <button class="pill on" data-fuel="H2">H₂</button>
+          <button class="pill" data-fuel="CH4">CH₄</button>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">介质</span>
+          <button class="pill on t" data-med="acid">酸性</button>
+          <button class="pill t" data-med="base">碱性</button>
+        </div>
+      </div>
+      <div class="sim-readout">
+        <div class="ro-box"><h5>负极（燃料被氧化）</h5><div class="eq" id="fuelNeg"></div></div>
+        <div class="ro-box"><h5>正极（O₂ 被还原）</h5><div class="eq" id="fuelPos"></div></div>
+      </div>
+      <div class="sim-readout" style="padding-top:0">
+        <div class="ro-box" style="grid-column:1/-1"><h5>总反应</h5><div class="eq" id="fuelTot"></div></div>
+      </div>
+      <div class="sim-note">
+        关键：<b>燃料相同、介质不同，电极反应式完全不同。</b>
+        碱性条件下 CO₂ 不能稳定存在，甲烷的氧化产物必须写成 CO₃²⁻；这是最容易丢分的地方。
+      </div>
+    </div>
+
+    <!-- 随堂判断 -->
+    <h3 style="font-size:19px;margin:34px 0 14px">随堂判断</h3>
+    <div class="qcard" data-q data-answer="2">
+      <div class="qh"><span class="qnum">1</span><span class="qstem">
+        铜锌原电池（Zn｜ZnSO₄‖CuSO₄｜Cu，盐桥）工作时，下列说法正确的是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>盐桥中的 K⁺ 移向负极区，Cl⁻ 移向正极区</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>外电路中电流方向由锌极流向铜极</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>铜极上发生还原反应，电极质量增大</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>锌极是正极，被还原</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 C。</b>
+        负极（Zn）失电子被氧化、质量减小；正极（Cu）上 Cu²⁺ + 2e⁻ = Cu，析出铜，质量增大。
+        A 把盐桥离子方向记反了——K⁺ 应移向<b>正极区</b>（补充被消耗的正电荷）。
+        B 说反了：电子由锌流向铜，<b>电流</b>方向与之相反，由铜流向锌。
+        D 混淆了"活泼金属"与"正极"。
+      </div>
+    </div>
+
+    <div class="qcard" data-q data-answer="1">
+      <div class="qh"><span class="qnum">2</span><span class="qstem">
+        用铜锌原电池（Zn｜稀硫酸｜Cu）替代双液盐桥装置后，电流很快衰减，主要原因是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>稀硫酸被消耗完，反应停止</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>锌片直接与 H⁺ 接触，电子未经外电路即被消耗</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>盐桥缺失导致外电路断开</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>铜极上生成的 H₂ 使电极失去活性</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 B。</b>
+        单液装置中氧化剂（H⁺）与还原剂（Zn）直接接触，大量电子在锌表面就地转移，这部分化学能变成热而非电能；
+        同时析出的铜与锌构成无数微电池，加速锌的自腐蚀，所以电流持续下降。
+        C 错在"外电路断开"——外电路始终是接通的。
+      </div>
+    </div>
+
+    <div class="qcard" data-q data-answer="0">
+      <div class="qh"><span class="qnum">3</span><span class="qstem">
+        氢氧燃料电池在<b>碱性</b>介质中工作，负极反应式是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>H₂ + 2OH⁻ − 2e⁻ = 2H₂O</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>H₂ − 2e⁻ = 2H⁺</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>O₂ + 2H₂O + 4e⁻ = 4OH⁻</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>2H₂ + O₂ = 2H₂O</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 A。</b>
+        碱性介质中不存在大量游离 H⁺，负极产生的 H⁺ 会立即被 OH⁻ 中和，
+        因此必须把 OH⁻ 写进反应式：H₂ − 2e⁻ = 2H⁺，再与 2OH⁻ 合并 → H₂ + 2OH⁻ − 2e⁻ = 2H₂O。
+        B 是酸性介质的写法。C 是正极反应。D 是总反应，不是电极反应。
+      </div>
+    </div>
+
+    <div class="key" style="margin-top:22px">
+      <b>任务一小结 · 带走这一句</b>
+      原电池 = 自发氧化还原反应 + 电子被迫走外电路 + 离子走内电路。
+      判断任何原电池，先找<b>谁最活泼谁当负极</b>，再问<b>正极区有什么能被还原的离子</b>。
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 任务二 ================= -->
+<section class="sec" id="t2">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">任务二 · Task 2</span>
+      <h2 class="sec-title">给电子"加压"：电解池与它的四种工业用法</h2>
+      <p class="sec-sub">
+        原电池只能"顺着"自发方向走。但人类经常需要"逆着来"——
+        把水拆成氢和氧，把铝从矿石里逼出来，把铜从粗铜里提纯。
+        这就需要外加电源，强行把电子从"想去的地方"搬到"必须去的地方"。
+      </p>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:26px">
+      <div class="card card-pad">
+        <span class="badge a">一句话分清</span>
+        <h3 style="margin-top:10px">原电池 vs 电解池</h3>
+        <div class="versus" style="margin-top:12px">
+          <div style="background:#f5f9ff;border-radius:12px;padding:14px">
+            <b style="color:#2a5bd7">原电池</b>
+            <p class="small muted" style="margin:6px 0 0">自发反应<br>化学能 → 电能<br>装置是"发电机"</p>
+          </div>
+          <div class="vs">VS</div>
+          <div style="background:#fdf8f0;border-radius:12px;padding:14px">
+            <b style="color:#a76a12">电解池</b>
+            <p class="small muted" style="margin:6px 0 0">被迫反应<br>电能 → 化学能<br>装置是"耗电户"</p>
+          </div>
+        </div>
+      </div>
+      <div class="card card-pad">
+        <span class="badge">最易错的对应关系</span>
+        <h3 style="margin-top:10px">阳极 / 阴极 怎么定</h3>
+        <table class="tbl" style="margin-top:8px">
+          <tr><th style="width:88px">名称</th><th>接电源哪一极</th><th>反应类型</th><th>电子</th></tr>
+          <tr><td><b>阳极</b></td><td>接<b>正极</b></td><td>氧化（失电子）</td><td>流出</td></tr>
+          <tr><td><b>阴极</b></td><td>接<b>负极</b></td><td>还原（得电子）</td><td>流入</td></tr>
+        </table>
+        <div class="warn" style="margin-bottom:0">
+          <b>记忆锚点</b>
+          "阳"对"正"——阳极接正极，发生氧化。<b>注意与电解池外的电源正负极区分</b>：
+          电解池内部叫阴阳极，电源才叫正负极。
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 12px">一、放电顺序：谁先被电解？</h3>
+    <p class="sec-sub" style="margin-bottom:16px">
+      溶液中往往同时存在多种离子。通电时，<b>越容易被氧化（或还原）的离子越先放电</b>。
+      这个顺序要背熟，它是所有电解类题目的判据。
+    </p>
+    <div class="grid g2">
+      <div class="card card-pad">
+        <span class="badge a">阳极 · 失电子能力</span>
+        <div style="font-size:14.5px;line-height:2.1;margin-top:10px">
+          <b style="color:#d04a3f">活性电极（Cu、Ag 等金属）自身先溶解</b><br>
+          然后才是溶液中阴离子：<br>
+          <span style="font-family:ui-monospace,monospace;color:#41506a">
+            S²⁻ &gt; I⁻ &gt; Br⁻ &gt; Cl⁻ &gt; OH⁻ &gt; 含氧酸根(SO₄²⁻、NO₃⁻) &gt; F⁻
+          </span>
+        </div>
+        <p class="small muted" style="margin:10px 0 0">
+          用<b>惰性电极</b>（石墨、Pt）时，才轮到阴离子放电。
+        </p>
+      </div>
+      <div class="card card-pad">
+        <span class="badge t">阴极 · 得电子能力</span>
+        <div style="font-size:14.5px;line-height:2.1;margin-top:10px">
+          <span style="font-family:ui-monospace,monospace;color:#41506a">
+            Ag⁺ &gt; Fe³⁺ &gt; Cu²⁺ &gt; H⁺ &gt; Pb²⁺ &gt; Sn²⁺ &gt; Fe²⁺ &gt; Zn²⁺ &gt; H⁺(水) &gt; Al³⁺ &gt; Mg²⁺ &gt; Na⁺ &gt; K⁺
+          </span>
+        </div>
+        <p class="small muted" style="margin:10px 0 0">
+          阴极材料本身不参与反应（除非是活泼金属与水的反应），所以只比离子。
+          水溶液中 Al³⁺、Mg²⁺、Na⁺ 等<b>很难</b>被还原，得用熔融电解。
+        </p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:14px">
+      <b>两个"但是"</b>
+      ① 用<b>活性电极</b>（如铜作阳极）时，阳极不是"溶液中谁放电"，而是<b>电极自身溶解</b>——
+      这正是电镀和电解精炼的原理。<br>
+      ② 阴极<b>永远</b>是溶液中的阳离子得电子；若阳离子是水电离出的 H⁺，就写成 2H₂O + 2e⁻ = H₂↑ + 2OH⁻（中性 / 碱性）。
+    </div>
+
+    <!-- ===== 模拟器：电解池 ===== -->
+    <div class="sim" id="elecSim">
+      <div class="sim-head">
+        <div class="sim-title"><i style="background:#ffd166;box-shadow:0 0 12px #ffd166"></i>交互实验台 · 电解池产物预测</div>
+        <div class="sim-tag">换电极 / 换电解质，产物完全改变</div>
+      </div>
+
+      <div class="sim-canvas">
+        <svg viewBox="0 0 780 360" id="elecSvg" aria-label="电解池装置图">
+          <defs>
+            <linearGradient id="solE" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b6e6e6"/><stop offset="1" stop-color="#8ecfcf"/>
+            </linearGradient>
+            <marker id="arw2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0 0 L8 4 L0 8 z" fill="#ffd166"/>
+            </marker>
+          </defs>
+
+          <!-- 烧杯 -->
+          <path d="M180 132 H600 V294 a16 16 0 0 1 -16 16 H196 a16 16 0 0 1 -16 -16 Z"
+                fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+          <path d="M184 172 H596 V294 q0 12 -12 12 H196 q-12 0 -12 -12 Z" fill="url(#solE)" opacity=".5"/>
+          <text id="elSol" x="390" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#34565b">NaCl 溶液</text>
+
+          <!-- 电极 -->
+          <rect id="anRect" x="272" y="86" width="18" height="180" rx="4" fill="#93a9c9"/>
+          <rect id="caRect" x="472" y="86" width="18" height="180" rx="4" fill="#93a9c9"/>
+          <!-- 电极 + 极性徽标（置于烧杯下方） -->
+          <g>
+            <rect id="anBg" x="219" y="322" width="124" height="30" rx="15" fill="#d04a3f"/>
+            <text id="anName" x="281" y="343" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">石墨·阳极+</text>
+          </g>
+          <g>
+            <rect id="caBg" x="419" y="322" width="124" height="30" rx="15" fill="#2a5bd7"/>
+            <text id="caName" x="481" y="343" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">铁·阴极−</text>
+          </g>
+
+          <!-- 电源 -->
+          <path d="M281 86 V 22 H 356" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M404 22 H 481 V 86" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="356" y1="4" x2="356" y2="40" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+          <line x1="368" y1="12" x2="368" y2="32" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+          <line x1="368" y1="22" x2="404" y2="22" stroke="#ffd166" stroke-width="2.5"/>
+          <text x="380" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#8fa6c8">直流电源</text>
+
+          <!-- 动态 -->
+          <g id="elecDyn"></g>
+        </svg>
+      </div>
+
+      <div class="sim-ctrl">
+        <div class="ctrl-group">
+          <span class="ctrl-label">阳极（接正极）</span>
+          <button class="pill on" data-pole="an" data-mat="C">石墨</button>
+          <button class="pill" data-pole="an" data-mat="Fe">铁</button>
+          <button class="pill" data-pole="an" data-mat="Cu">铜</button>
+          <button class="pill" data-pole="an" data-mat="Ag">银</button>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">阴极（接负极）</span>
+          <button class="pill on t" data-pole="ca" data-mat="Fe">铁</button>
+          <button class="pill t" data-pole="ca" data-mat="C">石墨</button>
+          <button class="pill t" data-pole="ca" data-mat="Cu">铜</button>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">电解质</span>
+          <button class="pill on t" data-sol2="NaCl">NaCl 溶液</button>
+          <button class="pill t" data-sol2="CuSO4">CuSO₄ 溶液</button>
+          <button class="pill t" data-sol2="H2SO4">稀硫酸</button>
+          <button class="pill t" data-sol2="moltenNaCl">熔融 NaCl</button>
+        </div>
+      </div>
+
+      <div class="sim-readout">
+        <div class="ro-box"><h5>阳极反应</h5><div class="eq" id="anEq"></div></div>
+        <div class="ro-box"><h5>阴极反应</h5><div class="eq" id="caEq"></div></div>
+      </div>
+      <div class="sim-readout" style="padding-top:0">
+        <div class="ro-box"><h5>总反应</h5><div class="eq" id="elecTot"></div></div>
+        <div class="ro-box"><h5>现象与应用</h5><div id="elecInfo" style="font-size:13.2px;line-height:1.8;color:#c9d6ec"></div></div>
+      </div>
+      <div class="sim-note">
+        试试：把阳极从"石墨"换成"铜"，电解质保持 CuSO₄ —— 这就是电镀。
+        再把电解质换成稀硫酸，看看阳极反应变不变。
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 12px">二、四种工业用法：同一个原理的四个面孔</h3>
+    <div class="grid g2">
+      <div class="card card-pad">
+        <span class="badge">① 氯碱工业</span>
+        <h4 style="margin-top:8px">电解饱和食盐水</h4>
+        <p class="small muted">阳极（石墨）：2Cl⁻ − 2e⁻ = Cl₂↑<br>
+          阴极（铁）：2H₂O + 2e⁻ = H₂↑ + 2OH⁻</p>
+        <div class="note" style="margin:8px 0 0;font-size:13px">
+          总反应：2NaCl + 2H₂O <span style="font-size:12px">—通电→</span> 2NaOH + H₂↑ + Cl₂↑<br>
+          阴极区因生成 OH⁻ 而显碱性，用<b>阳离子交换膜</b>阻止 OH⁻ 移到阳极区与 Cl₂ 反应。
+        </div>
+      </div>
+      <div class="card card-pad">
+        <span class="badge">② 电镀</span>
+        <h4 style="margin-top:8px">给铁件镀铜</h4>
+        <p class="small muted">阳极：<b>镀层金属</b> Cu（自身溶解）<br>
+          阴极：<b>镀件</b> 铁<br>
+          电镀液：含镀层金属离子，如 CuSO₄</p>
+        <div class="key" style="margin:8px 0 0;font-size:13px">
+          阳极 Cu − 2e⁻ = Cu²⁺；阴极 Cu²⁺ + 2e⁻ = Cu。<br>
+          电镀液浓度基本不变，因为阳极溶解的 Cu²⁺ 恰好补充阴极消耗的 Cu²⁺。
+        </div>
+      </div>
+      <div class="card card-pad">
+        <span class="badge">③ 电解精炼</span>
+        <h4 style="margin-top:8px">粗铜提纯</h4>
+        <p class="small muted">阳极：<b>粗铜</b>（含 Zn、Fe、Ag、Au 等杂质）<br>
+          阴极：<b>纯铜</b>　电解液：CuSO₄（含 H₂SO₄）</p>
+        <div class="warn" style="margin:8px 0 0;font-size:13px">
+          比铜活泼的 Zn、Fe 先溶解进入溶液；比铜不活泼的 Ag、Au 不溶解，
+          沉在槽底形成<b>阳极泥</b>——这是提炼贵金属的重要来源。
+        </div>
+      </div>
+      <div class="card card-pad">
+        <span class="badge">④ 电冶金</span>
+        <h4 style="margin-top:8px">活泼金属只能电解熔融盐</h4>
+        <p class="small muted">
+          电解熔融 NaCl：阴极 Na⁺ + e⁻ = Na；阳极 2Cl⁻ − 2e⁻ = Cl₂↑<br>
+          电解熔融 MgCl₂：阴极 Mg²⁺ + 2e⁻ = Mg<br>
+          电解熔融 Al₂O₃（加冰晶石助熔）：阴极 Al³⁺ + 3e⁻ = Al；阳极 2O²⁻ − 4e⁻ = O₂↑
+        </p>
+        <div class="note" style="margin:8px 0 0;font-size:13px">
+          K、Ca、Na、Mg、Al 这些活泼金属无法在水溶液中电解出来（水中的 H⁺ 会先放电），
+          必须用<b>熔融</b>电解质。
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 14px">随堂判断</h3>
+    <div class="qcard" data-q data-answer="1">
+      <div class="qh"><span class="qnum">4</span><span class="qstem">
+        用石墨电极电解 CuSO₄ 溶液，一段时间后，下列说法正确的是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>阴极析出铜，溶液 pH 升高</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>阳极产生 O₂，溶液 pH 降低</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>阳极产生 Cl₂，阴极产生 H₂</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>溶液浓度不变，pH 不变</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 B。</b>
+        阳极（石墨，惰性）上 OH⁻ 先于 SO₄²⁻ 放电：2H₂O − 4e⁻ = O₂↑ + 4H⁺，溶液变酸，pH 降低。
+        阴极 Cu²⁺ + 2e⁻ = Cu。总反应 2CuSO₄ + 2H₂O —电解→ 2Cu + O₂↑ + 2H₂SO₄，
+        所以 CuSO₄ 浓度下降、生成 H₂SO₄。
+      </div>
+    </div>
+
+    <div class="qcard" data-q data-answer="2">
+      <div class="qh"><span class="qnum">5</span><span class="qstem">
+        电解精炼铜时，下列说法<b>错误</b>的是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>粗铜作阳极，纯铜作阴极</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>电解质溶液中 Cu²⁺ 浓度基本保持稳定</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>阳极上只有铜发生氧化反应</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>槽底沉积的阳极泥可用来提取 Ag、Au</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 C。</b>
+        粗铜中含 Zn、Fe、Ni 等比铜活泼的杂质，通电时它们会<b>先于铜</b>失去电子进入溶液，
+        所以阳极上发生氧化的不只是铜。也正因为如此，阳极溶解的金属总量与阴极析出的铜不完全等量，
+        Cu²⁺ 浓度只是"基本"稳定，并非严格不变。
+      </div>
+    </div>
+
+    <div class="qcard" data-q data-answer="0">
+      <div class="qh"><span class="qnum">6</span><span class="qstem">
+        工业上用电解熔融 Al₂O₃ 的方法冶炼铝，而不电解 AlCl₃ 溶液，原因是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>水溶液中 H⁺ 会优先于 Al³⁺ 放电，得不到铝</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>AlCl₃ 溶液中没有 Al³⁺</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>Al₂O₃ 更便宜</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>AlCl₃ 不导电</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 A。</b>
+        阴极的放电顺序中 H⁺（来自水）排在 Al³⁺ 之前，电解 AlCl₃ 水溶液只能得到 H₂ 和 Al(OH)₃ 沉淀，
+        无法析出金属铝。所以活泼金属必须用<b>熔融</b>电解，并且 Al₂O₃ 熔点过高（约 2054 ℃），
+        要加冰晶石（Na₃AlF₆）助熔降到约 1000 ℃。
+      </div>
+    </div>
+
+    <div class="key" style="margin-top:22px">
+      <b>任务二小结 · 带走这一句</b>
+      电解类题目三步走：<b>①定阳极阴极 → ②判电极是否活性 → ③按放电顺序选离子</b>。
+      八成错误都出在第一步：把"阳极"当成了"负极"。
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 任务三 ================= -->
+<section class="sec" id="t3">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">任务三 · Task 3</span>
+      <h2 class="sec-title">看不见的"腐蚀电池"：金属为什么会烂，以及怎么拦住它</h2>
+      <p class="sec-sub">
+        每年全球因腐蚀损失的钢铁约占产量的十分之一。但腐蚀并不是"铁慢慢生锈"这么简单——
+        它本质上是一个<b>在金属表面自发进行的原电池</b>。想通这一点，防护手段就成了顺理成章的推论。
+      </p>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:26px">
+      <div class="card card-pad">
+        <span class="badge a">两种腐蚀，本质不同</span>
+        <div class="tbl-wrap" style="margin-top:10px">
+          <table class="tbl">
+            <tr><th></th><th>化学腐蚀</th><th>电化学腐蚀</th></tr>
+            <tr><td><b>有无电流</b></td><td>无</td><td>有（微电池）</td></tr>
+            <tr><td><b>环境</b></td><td>干燥气体、非电解质</td><td>潮湿空气、电解质溶液</td></tr>
+            <tr><td><b>普遍性</b></td><td>较少见</td><td><b>最主要</b></td></tr>
+            <tr><td><b>举例</b></td><td>高温下铁与 O₂ 生成 Fe₃O₄</td><td>钢铁在潮湿空气中生锈</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="card card-pad">
+        <span class="badge">电化学腐蚀的两个分支</span>
+        <h3 style="margin-top:10px">析氢腐蚀 / 吸氧腐蚀</h3>
+        <p class="small">
+          钢铁表面吸附的水膜，就是一个电解质薄膜。铁是负极，水膜中的杂质（C 等）是正极，
+          构成无数个微型原电池。区别只在于<b>正极上被还原的是什么</b>：
+        </p>
+        <div class="grid g2" style="gap:10px">
+          <div style="background:#fdf3e3;border-radius:10px;padding:10px 12px">
+            <b style="font-size:13.5px;color:#a76a12">析氢腐蚀</b>
+            <p class="small muted" style="margin:3px 0 0">水膜酸性较强（pH &lt; 4.3）<br>正极：2H⁺ + 2e⁻ = H₂↑</p>
+          </div>
+          <div style="background:#e8f7f0;border-radius:10px;padding:10px 12px">
+            <b style="font-size:13.5px;color:#158a55">吸氧腐蚀</b>
+            <p class="small muted" style="margin:3px 0 0">中性/弱酸性/碱性<br>正极：O₂ + 2H₂O + 4e⁻ = 4OH⁻</p>
+          </div>
+        </div>
+        <div class="warn" style="margin:10px 0 0">
+          <b>标准不绝对</b>
+          pH = 4.3 只是常温下的参考分界。实际环境中，只要"酸性够强到使 H⁺ 成为主要氧化剂"就析氢，否则吸氧。
+          中学考试常以 pH 4～5 作为判断参考。
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 模拟器：腐蚀环境 ===== -->
+    <div class="sim" id="corrSim">
+      <div class="sim-head">
+        <div class="sim-title"><i style="background:#ff8a65;box-shadow:0 0 12px #ff8a65"></i>交互推演 · 水膜 pH 决定腐蚀类型</div>
+        <div class="sim-tag">拖动滑块，看正极反应怎么变</div>
+      </div>
+
+      <div class="sim-canvas">
+        <svg viewBox="0 0 720 300" id="corrSvg" aria-label="钢铁电化学腐蚀示意图">
+          <defs>
+            <linearGradient id="ironG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#aeb8c6"/><stop offset="1" stop-color="#7d8899"/>
+            </linearGradient>
+            <linearGradient id="filmG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bfe3f7" stop-opacity=".85"/>
+              <stop offset="1" stop-color="#8fc8e8" stop-opacity=".95"/>
+            </linearGradient>
+            <marker id="arw3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0 0 L8 4 L0 8 z" fill="#ffd166"/>
+            </marker>
+          </defs>
+
+          <rect x="90" y="160" width="540" height="100" rx="8" fill="url(#ironG)"/>
+          <rect x="90" y="112" width="540" height="48" rx="6" fill="url(#filmG)"/>
+          <text x="360" y="282" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a9c2e0">钢 铁 表 面</text>
+          <text x="110" y="104" font-size="11.5" font-weight="700" fill="#bfe3f7">水 膜（电解质溶液）</text>
+
+          <!-- 微电池 -->
+          <ellipse cx="250" cy="136" rx="46" ry="18" fill="rgba(255,255,255,.35)"/>
+          <ellipse cx="470" cy="136" rx="46" ry="18" fill="rgba(255,255,255,.35)"/>
+          <text x="250" y="141" text-anchor="middle" font-size="12" font-weight="800" fill="#2a5bd7">Fe（负极区）</text>
+          <text x="470" y="141" text-anchor="middle" font-size="12" font-weight="800" fill="#d04a3f">C（正极区）</text>
+
+          <path d="M300 200 H 420" stroke="#ffd166" stroke-width="3" marker-end="url(#arw3)" opacity=".9"/>
+          <text x="360" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#ffd166">e⁻</text>
+
+          <text id="corrGas" x="470" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="#8ef0b8">O₂ 溶解于水膜</text>
+          <text id="corrPhTxt" x="250" y="88" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7fd3ff">pH = 7</text>
+        </svg>
+      </div>
+
+      <div class="sim-ctrl">
+        <div class="ctrl-group" style="flex:1 1 320px">
+          <span class="ctrl-label">水膜 pH</span>
+          <input id="phRange" type="range" min="0" max="14" step="0.5" value="7"
+                 style="flex:1;min-width:180px;accent-color:#0aa3a3">
+          <span id="phVal" style="font-weight:800;color:#7fd3ff;min-width:44px">7.0</span>
+        </div>
+      </div>
+
+      <div class="sim-readout">
+        <div class="ro-box"><h5>负极（铁）</h5><div class="eq" id="corrNeg"></div></div>
+        <div class="ro-box"><h5>正极</h5><div class="eq" id="corrPos"></div></div>
+      </div>
+      <div class="sim-readout" style="padding-top:0">
+        <div class="ro-box" style="grid-column:1/-1"><h5>结论</h5>
+          <div id="corrInfo" style="font-size:13.4px;line-height:1.85;color:#c9d6ec"></div></div>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 12px">一、腐蚀的终点：铁锈到底是啥</h3>
+    <div class="card card-pad">
+      <p class="small" style="margin-bottom:8px">
+        吸氧腐蚀生成的 Fe(OH)₂ 并不稳定，会被空气中的 O₂ 继续氧化：
+      </p>
+      <div style="font-family:ui-monospace,monospace;font-size:14px;line-height:2.1;color:#41506a">
+        负极：2Fe − 4e⁻ = 2Fe²⁺<br>
+        正极：O₂ + 2H₂O + 4e⁻ = 4OH⁻<br>
+        后续：Fe²⁺ + 2OH⁻ = Fe(OH)₂↓　→　4Fe(OH)₂ + O₂ + 2H₂O = 4Fe(OH)₃　→　Fe₂O₃·<i>x</i>H₂O（铁锈）
+      </div>
+      <div class="note" style="margin-bottom:0">
+        所以铁锈是<b>疏松多孔</b>的，不能像铝的氧化膜那样保护内部金属——这就是铁比铝"不耐腐蚀"的根本原因。
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 12px">二、防护：四条路，两条靠"电"</h3>
+    <div class="grid g2">
+      <div class="card card-pad">
+        <span class="badge">电化学保护 ①</span>
+        <h4 style="margin-top:8px">牺牲阳极法（原电池原理）</h4>
+        <p class="small muted">
+          把被保护金属与<b>更活泼</b>的金属相连，让活泼金属作负极被腐蚀，被保护金属成为正极。
+        </p>
+        <div class="key" style="margin:8px 0 0;font-size:13px">
+          例：船体上焊接锌块，锌不断溶解，船体（钢）被保护。<br>
+          要点：牺牲阳极的金属要<b>定期更换</b>——它是"消耗品"。
+        </div>
+      </div>
+      <div class="card card-pad">
+        <span class="badge">电化学保护 ②</span>
+        <h4 style="margin-top:8px">外加电流法（电解池原理）</h4>
+        <p class="small muted">
+          用外加直流电源，把被保护金属接电源<b>负极</b>（作阴极），
+          另用一块惰性电极接正极（作阳极）。
+        </p>
+        <div class="key" style="margin:8px 0 0;font-size:13px">
+          例：大型地下管道、钢制储罐。强制金属成为阴极，它就不会失电子。<br>
+          要点：需要持续供电，但保护距离远、可调。
+        </div>
+      </div>
+      <div class="card card-pad">
+        <span class="badge t">物理隔离</span>
+        <h4 style="margin-top:8px">覆盖层保护</h4>
+        <p class="small muted">
+          涂漆、涂油、搪瓷、塑料包覆；或电镀耐蚀金属（镀锌、镀铬、镀锡）。
+        </p>
+        <div class="note" style="margin:8px 0 0;font-size:13px">
+          镀锌与镀锡不同：锌比铁活泼，镀层破损后锌先腐蚀，铁仍受保护（牺牲阳极）；
+          锡比铁不活泼，镀层破损后<b>铁</b>反而先腐蚀，锈得更快。
+        </div>
+      </div>
+      <div class="card card-pad">
+        <span class="badge t">本质改造</span>
+        <h4 style="margin-top:8px">改变金属内部结构</h4>
+        <p class="small muted">
+          制成合金，如不锈钢（在钢中加入 Cr、Ni），使其表面形成致密氧化膜，
+          耐蚀性大幅提升。
+        </p>
+        <div class="note" style="margin:8px 0 0;font-size:13px">
+          这条路不靠"电"，靠改变材料本身——它回答的是"为什么手术器械是不锈钢做的"。
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 场景选择 ===== -->
+    <h3 style="font-size:19px;margin:34px 0 6px">三、场景任务：你会选哪种方案？</h3>
+    <p class="sec-sub" style="margin-bottom:18px">点击每张卡片下的方案，立刻看判定与解析。四道都对，这块基本就通了。</p>
+
+    <div class="grid g2" id="sceneWrap">
+      <div class="scene" data-scene data-answer="1">
+        <div class="scene-img">
+          <svg viewBox="0 0 220 90" width="200" height="82">
+            <path d="M20 72 h180" stroke="#9db3d1" stroke-width="2"/>
+            <path d="M60 72 V44 h100 V72" fill="#e8eef7" stroke="#8aa0c0" stroke-width="2"/>
+            <path d="M52 44 h116" stroke="#2a5bd7" stroke-width="3"/>
+            <circle cx="110" cy="32" r="8" fill="#dfa54e"/>
+            <path d="M30 78 q20 -10 40 -4 q20 6 40 -2 q20 -8 40 0 q20 8 40 -2" fill="none" stroke="#0aa3a3" stroke-width="2" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="scene-body">
+          <h4>① 海水中的钢制船体</h4>
+          <p>船体长期浸在海水中，海水是强电解质。船坞进不去，希望方案简单、不用持续供电。</p>
+          <div class="scene-opts">
+            <button class="btn sm" data-pick="0">A. 刷一层防锈漆</button>
+            <button class="btn sm" data-pick="1">B. 船体上焊接锌块</button>
+            <button class="btn sm" data-pick="2">C. 把船体接直流电源负极</button>
+            <button class="btn sm" data-pick="3">D. 换成不锈钢船体</button>
+          </div>
+          <div class="explain" data-exp style="margin-top:10px">
+            <b>最佳 B。</b>锌比铁活泼，作负极被腐蚀，船体成为正极受保护——牺牲阳极法。
+            漆层在海水冲刷下极易破损，且破损处会形成"小阳极大阴极"加速局部腐蚀；
+            C 需要持续供电，船上难以长期维持；D 成本过高。实际工程常见做法是"涂层 + 锌块"并用。
+          </div>
+        </div>
+      </div>
+
+      <div class="scene" data-scene data-answer="2">
+        <div class="scene-img">
+          <svg viewBox="0 0 220 90" width="200" height="82">
+            <path d="M16 76 h188" stroke="#c3d2e8" stroke-width="2"/>
+            <rect x="40" y="56" width="140" height="20" rx="4" fill="#8aa0c0"/>
+            <rect x="40" y="56" width="140" height="7" rx="3" fill="#a8b6c8"/>
+            <path d="M60 40 v16 M160 40 v16" stroke="#dfa54e" stroke-width="3"/>
+            <circle cx="60" cy="36" r="6" fill="#d04a3f"/>
+            <circle cx="160" cy="36" r="6" fill="#d04a3f"/>
+            <text x="110" y="30" text-anchor="middle" font-size="10" fill="#8a97a8">埋地管道</text>
+          </svg>
+        </div>
+        <div class="scene-body">
+          <h4>② 穿越农田的输油钢管</h4>
+          <p>管道埋在地下几十公里，土壤潮湿含盐。维护人员可以定期巡检附近站点，但更换管道极难。</p>
+          <div class="scene-opts">
+            <button class="btn sm" data-pick="0">A. 管道内壁涂防锈油</button>
+            <button class="btn sm" data-pick="1">B. 在外壁焊接镁合金块</button>
+            <button class="btn sm" data-pick="2">C. 外接直流电源，管道接负极</button>
+            <button class="btn sm" data-pick="3">D. 用不锈钢管替换</button>
+          </div>
+          <div class="explain" data-exp style="margin-top:10px">
+            <b>最佳 C。</b>长距离埋地管道通常采用<b>外加电流阴极保护</b>：管道接电源负极作阴极，
+            另设惰性阳极埋入土壤，保护范围可达数十公里，且可通过调节电流适应土壤变化。
+            B 的牺牲阳极法适用于短距离或局部，几十公里需要大量阳极块，更换成本过高（但短段仍会用）。
+          </div>
+        </div>
+      </div>
+
+      <div class="scene" data-scene data-answer="0">
+        <div class="scene-img">
+          <svg viewBox="0 0 220 90" width="200" height="82">
+            <circle cx="72" cy="52" r="20" fill="none" stroke="#8aa0c0" stroke-width="5"/>
+            <circle cx="72" cy="52" r="4" fill="#b9c9e6"/>
+            <circle cx="140" cy="52" r="20" fill="none" stroke="#8aa0c0" stroke-width="5"/>
+            <circle cx="140" cy="52" r="4" fill="#b9c9e6"/>
+            <path d="M64 30 q-6 -12 4 -18 M148 30 q6 -12 -4 -18" stroke="#c3d2e8" stroke-width="2.4" fill="none"/>
+          </svg>
+        </div>
+        <div class="scene-body">
+          <h4>③ 自行车的链条</h4>
+          <p>链条常年暴露在空气中，会沾灰、被雨淋，运转时还要减少摩擦。</p>
+          <div class="scene-opts">
+            <button class="btn sm" data-pick="0">A. 定期涂润滑油</button>
+            <button class="btn sm" data-pick="1">B. 链条上焊锌块</button>
+            <button class="btn sm" data-pick="2">C. 链条接直流电源负极</button>
+            <button class="btn sm" data-pick="3">D. 让链条长期浸在水中隔绝空气</button>
+          </div>
+          <div class="explain" data-exp style="margin-top:10px">
+            <b>最佳 A。</b>链条是运动部件，涂油既隔绝了水和氧气（覆盖层保护），又起到润滑作用，一举两得。
+            电化学保护在运动部件上无法实施，焊锌块还会影响链条啮合。
+          </div>
+        </div>
+      </div>
+
+      <div class="scene" data-scene data-answer="3">
+        <div class="scene-img">
+          <svg viewBox="0 0 220 90" width="200" height="82">
+            <path d="M96 26 h28 v50 h-28 z" fill="#dfe7f2" stroke="#8aa0c0" stroke-width="2"/>
+            <path d="M84 30 q12 -8 26 0 q14 8 26 0" fill="none" stroke="#8aa0c0" stroke-width="4"/>
+            <path d="M96 24 l14 10 l14 -10" fill="none" stroke="#8aa0c0" stroke-width="3"/>
+            <text x="110" y="82" text-anchor="middle" font-size="9.5" fill="#8a97a8">餐具 / 手术器械</text>
+          </svg>
+        </div>
+        <div class="scene-body">
+          <h4>④ 医院的手术器械</h4>
+          <p>需要反复高温灭菌、接触体液与消毒剂，还要保持锋利和光洁，不能靠涂层或外加电源。</p>
+          <div class="scene-opts">
+            <button class="btn sm" data-pick="0">A. 每次用完刷防锈漆</button>
+            <button class="btn sm" data-pick="1">B. 焊接锌块作牺牲阳极</button>
+            <button class="btn sm" data-pick="2">C. 接直流电源保护</button>
+            <button class="btn sm" data-pick="3">D. 采用含铬镍的不锈钢制作</button>
+          </div>
+          <div class="explain" data-exp style="margin-top:10px">
+            <b>最佳 D。</b>不锈钢通过加入 Cr、Ni 改变金属内部结构，表面形成致密的氧化铬钝化膜，
+            耐蚀且可高温灭菌、可反复清洁。涂层会被刮掉，电化学保护对可移动器械不现实。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 14px">随堂判断</h3>
+    <div class="qcard" data-q data-answer="2">
+      <div class="qh"><span class="qnum">7</span><span class="qstem">
+        将铁片分别插入下列环境中，主要发生吸氧腐蚀的是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>pH = 2 的稀硫酸</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>pH = 3 的酸性溶液</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>pH = 7 的 NaCl 溶液</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>干燥的氧气</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 C。</b>
+        pH 7 的中性溶液，H⁺ 浓度极低，正极上被还原的是溶解氧：O₂ + 2H₂O + 4e⁻ = 4OH⁻。
+        A、B 酸性较强（pH &lt; 4.3），发生析氢腐蚀。D 中无水膜、无电解质溶液，属于化学腐蚀而非电化学腐蚀。
+      </div>
+    </div>
+
+    <div class="qcard" data-q data-answer="1">
+      <div class="qh"><span class="qnum">8</span><span class="qstem">
+        在铁制闸门上焊接锌块可以防锈，其原理是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>锌把铁表面的水分隔绝了</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>锌比铁活泼，作负极被腐蚀，铁作正极受保护</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>锌与铁形成合金，改变了铁的内部结构</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>锌使铁的还原性增强</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 B。</b>
+        这是<b>牺牲阳极的阴极保护法</b>，本质是原电池原理：锌更活泼，优先失电子被氧化，
+        铁因此成为正极（阴极）而不被氧化。注意区分"牺牲阳极法（原电池）"与"外加电流法（电解池）"。
+      </div>
+    </div>
+
+    <div class="key" style="margin-top:22px">
+      <b>任务三小结 · 带走这一句</b>
+      腐蚀 = 金属表面自发形成的原电池；防护 = 要么让它别当负极，要么让它别接触电解质。
+      所有方案都能归到这两个方向上。
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 单元统整 ================= -->
+<section class="sec" id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Unit Summary</span>
+      <h2 class="sec-title">单元统整：把三节压成一张表</h2>
+      <p class="sec-sub">
+        学完三节，如果还觉得"原电池、电解池、腐蚀"是三块知识，说明还没打通。
+        下面这张表就是那条线——<b>所有差异，都源于"电子是被自发推着走，还是被电源逼着走"。</b>
+      </p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width:120px">比较项</th>
+            <th style="width:38%">原电池</th>
+            <th style="width:38%">电解池</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>能量转化</b></td><td>化学能 → 电能</td><td>电能 → 化学能</td></tr>
+          <tr><td><b>反应自发性</b></td><td>自发进行的氧化还原反应</td><td>非自发，需外加电源强制</td></tr>
+          <tr><td><b>电极名称</b></td><td>负极、正极</td><td>阳极、阴极</td></tr>
+          <tr><td><b>电极判断</b></td><td>活泼金属为负极；电子流出的一极</td><td>接电源正极的为阳极；接负极的为阴极</td></tr>
+          <tr><td><b>反应类型</b></td><td>负极氧化、正极还原</td><td>阳极氧化、阴极还原</td></tr>
+          <tr><td><b>电子流向</b></td><td>负极 → 外电路 → 正极</td><td>阳极 → 外电路 → 阴极（电源提供动力）</td></tr>
+          <tr><td><b>离子流向</b></td><td>阳离子 → 正极区；阴离子 → 负极区</td><td>阳离子 → 阴极；阴离子 → 阳极</td></tr>
+          <tr><td><b>电极材料</b></td><td>负极参与反应，正极一般不参与</td><td>阳极为活性金属时参与反应；阴极一般不参与</td></tr>
+          <tr><td><b>典型应用</b></td><td>化学电源、金属腐蚀、牺牲阳极法</td><td>氯碱工业、电镀、电解精炼、电冶金、外加电流法</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card card-pad">
+        <span class="badge">判装置三步</span>
+        <ol class="small" style="margin:10px 0 0">
+          <li>有没有<b>外接电源</b>？有 → 电解池；无 → 原电池</li>
+          <li>有没有<b>两个自发反应的电极</b>？判断谁更活泼</li>
+          <li>看电极材料：惰性还是活性？决定阳极是否溶解</li>
+        </ol>
+      </div>
+      <div class="card card-pad">
+        <span class="badge t">写电极反应三步</span>
+        <ol class="small" style="margin:10px 0 0">
+          <li>先确定<b>介质</b>：酸性、碱性、中性还是熔融</li>
+          <li>写<b>半反应</b>，用 H₂O / H⁺ / OH⁻ 配平 H 与 O</li>
+          <li>检查<b>电荷守恒</b>与<b>原子守恒</b>，两式相加得总反应</li>
+        </ol>
+      </div>
+      <div class="card card-pad">
+        <span class="badge a">通用口诀</span>
+        <p class="small" style="margin:10px 0 0">
+          <b>负失氧，正得还；</b><br>
+          <b>阳极氧化，阴极还原；</b><br>
+          <b>电子走外路，离子走内路。</b>
+        </p>
+        <p class="small muted" style="margin:8px 0 0">
+          电解池里"阳极"永远对应氧化，不管它接的是电源正极还是别的什么。
+        </p>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;margin:34px 0 12px">易错清单：这六条，考试里最容易丢分</h3>
+    <div class="grid g2">
+      <div class="card card-pad" style="border-left:4px solid var(--red)">
+        <h4>① 把电解池的阳极当成负极</h4>
+        <p class="small muted" style="margin:0">阳极接的是<b>电源正极</b>。判断时先找电源，再顺着导线走。</p>
+      </div>
+      <div class="card card-pad" style="border-left:4px solid var(--red)">
+        <h4>② 盐桥离子方向记反</h4>
+        <p class="small muted" style="margin:0">K⁺ 移向<b>正极区</b>（补充被消耗的正电荷），Cl⁻ 移向负极区。</p>
+      </div>
+      <div class="card card-pad" style="border-left:4px solid var(--red)">
+        <h4>③ 碱性介质里仍写 H⁺</h4>
+        <p class="small muted" style="margin:0">碱性条件下 H⁺ 不能大量存在，必须把 OH⁻ 写进反应式，产物常为 H₂O 或 CO₃²⁻。</p>
+      </div>
+      <div class="card card-pad" style="border-left:4px solid var(--red)">
+        <h4>④ 电解水溶液时写 Na⁺ 得电子</h4>
+        <p class="small muted" style="margin:0">水溶液中 H⁺（来自水）优先于 Na⁺ 放电；要得到钠必须电解<b>熔融</b> NaCl。</p>
+      </div>
+      <div class="card card-pad" style="border-left:4px solid var(--red)">
+        <h4>⑤ 电镀时把镀件放阳极</h4>
+        <p class="small muted" style="margin:0">镀件作<b>阴极</b>，镀层金属作阳极。放反了就变成"把零件镀到金属块上"。</p>
+      </div>
+      <div class="card card-pad" style="border-left:4px solid var(--red)">
+        <h4>⑥ 认为镀锡铁破损后仍受保护</h4>
+        <p class="small muted" style="margin:0">锡比铁不活泼，镀层破损后<b>铁</b>先腐蚀，反而比不镀锈得更快；镀锌才起保护作用。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 单元评价 ================= -->
+<section class="sec" id="quiz">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Unit Assessment</span>
+      <h2 class="sec-title">单元评价：六道综合题</h2>
+      <p class="sec-sub">
+        这六题不考记忆，考判断。每题选完立刻给解析——错了不要紧，看懂"为什么错"才算过关。
+      </p>
+    </div>
+
+    <div class="quizbar">
+      <div>
+        <div class="score"><span id="qScore">0</span> <span style="font-size:14px;color:var(--muted);font-weight:600">/ 6</span></div>
+        <div class="sub">本区得分</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="sub" id="qHint">逐题作答，即时判定</div>
+      <button class="btn sm" id="qReset">重置</button>
+    </div>
+
+    <div class="qcard" data-q data-answer="1">
+      <div class="qh"><span class="qnum">9</span><span class="qstem">
+        用石墨作电极电解下列溶液，阳极产物<b>一定</b>是 O₂ 的是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>NaCl 溶液</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>CuSO₄ 溶液</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>稀盐酸</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>熔融 NaCl</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 B。</b>
+        石墨是惰性电极，阳极上阴离子按 S²⁻ &gt; I⁻ &gt; Br⁻ &gt; Cl⁻ &gt; OH⁻ &gt; 含氧酸根 的顺序放电。
+        NaCl 溶液、稀盐酸、熔融 NaCl 中都有 Cl⁻，且 Cl⁻ 优先于 OH⁻ 放电 → 阳极得 Cl₂。
+        CuSO₄ 溶液中阴离子只有 SO₄²⁻（不放电）和 OH⁻ → 阳极 OH⁻ 放电得 O₂：2H₂O − 4e⁻ = O₂↑ + 4H⁺。
+      </div>
+    </div>
+
+    <div class="qcard" data-q data-answer="2">
+      <div class="qh"><span class="qnum">10</span><span class="qstem">
+        关于原电池与电解池的比较，下列说法<b>正确</b>的是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>原电池的负极和电解池的阴极都发生氧化反应</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>原电池中阳离子移向负极</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>电解池中电子由阳极经外电路流向阴极</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>原电池的负极质量一定减小</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 C。</b>
+        A 错：电解池阴极发生<b>还原</b>。B 错：原电池中阳离子移向<b>正极</b>。
+        D 错：燃料电池的负极是通入燃料的惰性电极，电极本身质量不变。
+        C 对：阳极失电子，电子经导线流向阴极，电源只是"推"着电子走。
+      </div>
+    </div>
+
+    <div class="qcard" data-q data-answer="1">
+      <div class="qh"><span class="qnum">11</span><span class="qstem">
+        铅蓄电池放电时，正极的电极反应式是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>Pb + SO₄²⁻ − 2e⁻ = PbSO₄</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>PbO₂ + 4H⁺ + SO₄²⁻ + 2e⁻ = PbSO₄ + 2H₂O</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>PbO₂ + 2H₂SO₄ + 2e⁻ = PbSO₄ + 2H₂O</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>Pb − 2e⁻ = Pb²⁺</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 B。</b>
+        铅蓄电池放电时：负极 Pb 被氧化为 PbSO₄（A 是负极反应）；正极 PbO₂ 被还原为 PbSO₄。
+        写电极反应式要用<b>离子</b>，H₂SO₄ 必须拆成 H⁺ 和 SO₄²⁻，所以 C 把分子式直接写进电极反应是不规范的。
+        D 忽略了 SO₄²⁻ 参与生成难溶的 PbSO₄。
+      </div>
+    </div>
+
+    <div class="qcard" data-q data-answer="1">
+      <div class="qh"><span class="qnum">12</span><span class="qstem">
+        甲烷燃料电池在<b>碱性</b>介质中工作时，负极反应式是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>CH₄ + 2H₂O − 8e⁻ = CO₂ + 8H⁺</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>CH₄ + 10OH⁻ − 8e⁻ = CO₃²⁻ + 7H₂O</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>CH₄ + 8OH⁻ − 8e⁻ = CO₂ + 6H₂O</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>CH₄ + 4OH⁻ − 8e⁻ = CO₃²⁻ + 5H₂O</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 B。</b>
+        碱性介质中不存在游离 H⁺，甲烷氧化的最终产物也不能是 CO₂（会与 OH⁻ 反应），
+        必须写成 CO₃²⁻。配平检验：左边 C 1、H 4+10=14、O 10、电荷 −10；
+        右边 C 1、H 14、O 3+7=10、电荷 −2−8=−10，守恒。
+        C 项原子不守恒，D 项 H 与 O 都不守恒。
+      </div>
+    </div>
+
+    <div class="qcard" data-q data-answer="2">
+      <div class="qh"><span class="qnum">13</span><span class="qstem">
+        下列防腐方法中，利用<b>电解池</b>原理的是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>在船体上焊接锌块</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>自行车链条定期涂油</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>地下钢管外接直流电源，钢管接负极</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>铁件表面镀铬</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 C。</b>
+        外加电流法把钢管强制变成阴极，是<b>电解池</b>原理。
+        A 是牺牲阳极法（原电池原理）；B 是覆盖层隔离；D 是覆盖层保护（镀层完整时）。
+        记住对比：<b>牺牲阳极 = 原电池；外加电流 = 电解池。</b>
+      </div>
+    </div>
+
+    <div class="qcard" data-q data-answer="1">
+      <div class="qh"><span class="qnum">14</span><span class="qstem">
+        用石墨电极电解饱和 NaCl 溶液，下列说法<b>正确</b>的是：
+      </span></div>
+      <div class="opts">
+        <div class="opt" data-i="0"><span class="oi">A</span><span>阳极产生 H₂</span></div>
+        <div class="opt" data-i="1"><span class="oi">B</span><span>阴极附近溶液的 pH 升高</span></div>
+        <div class="opt" data-i="2"><span class="oi">C</span><span>总反应为 2NaCl —通电→ 2Na + Cl₂↑</span></div>
+        <div class="opt" data-i="3"><span class="oi">D</span><span>电解过程中 Na⁺ 的物质的量不变</span></div>
+      </div>
+      <div class="explain" data-exp>
+        <b>答案 B。</b>
+        阳极：2Cl⁻ − 2e⁻ = Cl₂↑；阴极：2H₂O + 2e⁻ = H₂↑ + 2OH⁻。
+        阴极区生成 OH⁻，pH 升高，所以 A 错（阳极得 Cl₂）。
+        总反应为 2NaCl + 2H₂O —通电→ 2NaOH + H₂↑ + Cl₂↑，C 是电解<b>熔融</b> NaCl 的反应。
+        NaCl 被消耗，Na⁺ 物质的量减少，D 错。
+      </div>
+    </div>
+
+    <div class="key" style="margin-top:20px">
+      <b>达标线</b>
+      6 题全对：本单元核心判断已过关，可以直接做迁移任务。<br>
+      对 4～5 题：回看错题所在的那个任务群，重点补"电极判断"或"介质差异"。<br>
+      对 3 题以下：建议重做任务一、任务二的模拟器，边调参数边说出反应式。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 迁移任务 ================= -->
+<section class="sec" id="transfer">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Transfer</span>
+      <h2 class="sec-title">迁移任务：把原理用到课本以外</h2>
+      <p class="sec-sub">三选一，课后完成。评价看的是"能不能用本单元的语言解释现象"，不是答案长短。</p>
+    </div>
+
+    <div class="grid g3">
+      <div class="card card-pad" style="display:flex;flex-direction:column">
+        <span class="badge">动手做</span>
+        <h3 style="margin-top:10px">水果电池</h3>
+        <p class="small muted" style="flex:1">
+          用铜片、锌片（或镀锌铁钉）插入柠檬 / 土豆，接上电压表。
+          记录电压，再改变电极间距、插入深度、串联个数，观察变化。
+        </p>
+        <div class="note" style="margin:0;font-size:13px">
+          要回答：① 谁是负极？② 电压随串联个数怎样变化？③ 为什么电压会随时间下降？
+        </div>
+      </div>
+      <div class="card card-pad" style="display:flex;flex-direction:column">
+        <span class="badge t">查资料 + 比较</span>
+        <h3 style="margin-top:10px">燃料电池汽车 vs 锂电池汽车</h3>
+        <p class="small muted" style="flex:1">
+          从能量转化路径、原料来源、排放产物、补能速度四个角度，写 300 字比较，
+          并指出各自最适合的使用场景。
+        </p>
+        <div class="note" style="margin:0;font-size:13px">
+          要求写出至少两个电极反应式，并说明所用电解质是酸性还是碱性。
+        </div>
+      </div>
+      <div class="card card-pad" style="display:flex;flex-direction:column">
+        <span class="badge a">设计方案</span>
+        <h3 style="margin-top:10px">给学校车棚钢架做防锈</h3>
+        <p class="small muted" style="flex:1">
+          车棚钢架常年日晒雨淋，学生每天接触，不能有毒性或尖锐凸起。
+          设计一套防锈方案，说明选型理由与维护周期。
+        </p>
+        <div class="note" style="margin:0;font-size:13px">
+          要回答：用的是哪一类防护原理？为什么不用另三类？多久维护一次？
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-pad" style="margin-top:20px;background:linear-gradient(120deg,#f2f7ff,#eefafa);border-color:#dbe7f8">
+      <div class="grid g2" style="align-items:center">
+        <div>
+          <span class="badge g">单元收束</span>
+          <h3 style="margin-top:10px">最后一句话</h3>
+          <p class="small" style="margin-bottom:0">
+            这一章表面上讲电池、讲电解、讲生锈，实际上只讲了一件事：
+            <b>电子愿不愿意走远路，以及我们能不能逼它走。</b>
+            想通这一点，看到任何装置图，你都能先问一句——这个电子，是被推着走，还是被逼着走？
+          </p>
+        </div>
+        <div style="text-align:center">
+          <svg viewBox="0 0 300 120" width="100%" style="max-width:280px">
+            <path d="M20 92 q40 -50 84 -18 q40 30 78 -8 q36 -34 78 6" fill="none"
+                  stroke="#2a5bd7" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+            <circle cx="248" cy="66" r="7" fill="#0a9c9c"/>
+            <circle cx="20" cy="92" r="7" fill="#2a5bd7"/>
+            <text x="20" y="112" font-size="11" font-weight="700" fill="#5b6c86">自发</text>
+            <text x="222" y="112" font-size="11" font-weight="700" fill="#0a9c9c">被驱动</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>化学反应与电能 · 大单元交互课件　|　人教版 选择性必修1《化学反应原理》第四章</div>
+    <div>可离线使用 · 建议投影或学生机自主探究</div>
+  </div>
+</footer>
+
+
+<style>
+.eflow{animation:dashmove 1.15s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-50}}
+.eflow.rev{animation-direction:reverse}
+.btn.ok{background:#e8f7f0;border-color:#158a55;color:#158a55;font-weight:800}
+.btn.no{background:#fdeeec;border-color:#d04a3f;color:#d04a3f}
+input[type=range]{height:6px;border-radius:999px;background:rgba(255,255,255,.18);appearance:none;-webkit-appearance:none;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#0aa3a3;border:3px solid #fff;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#0aa3a3;border:3px solid #fff;cursor:pointer}
+</style>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var qsa = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+
+/* ========== 1. 导航与阅读进度 ========== */
+var navLinks = qsa('#nav a');
+var secs = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+var progbar = $('progbar');
+function onScroll(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  if (progbar) progbar.style.width = (max > 0 ? Math.min(100, h.scrollTop / max * 100) : 0) + '%';
+  var y = h.scrollTop + 130, cur = 0;
+  for (var i = 0; i < secs.length; i++){
+    if (secs[i] && secs[i].offsetTop <= y) cur = i;
+  }
+  for (var j = 0; j < navLinks.length; j++) navLinks[j].classList.toggle('on', j === cur);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
+onScroll();
+
+/* ========== 2. 选择题判定 ========== */
+var quizSec = document.getElementById('quiz');
+function quizCards(){ return quizSec ? qsa('.qcard[data-q]', quizSec) : []; }
+function refreshScore(){
+  var cards = quizCards();
+  var done = cards.filter(function(c){ return c.dataset.done === '1'; });
+  var right = cards.filter(function(c){ return c.dataset.correct === '1'; });
+  var s = $('qScore'), hint = $('qHint');
+  if (s) s.textContent = right.length;
+  if (hint) hint.textContent = done.length + ' / ' + cards.length + ' 已作答';
+}
+qsa('.qcard[data-q]').forEach(function(card){
+  var ans = parseInt(card.dataset.answer, 10);
+  var opts = qsa('.opt', card);
+  var exp = card.querySelector('[data-exp]');
+  opts.forEach(function(o){
+    o.addEventListener('click', function(){
+      if (card.dataset.done === '1') return;
+      card.dataset.done = '1';
+      var pick = parseInt(o.dataset.i, 10);
+      if (pick === ans) card.dataset.correct = '1';
+      opts.forEach(function(x){
+        var i = parseInt(x.dataset.i, 10);
+        if (i === ans) x.classList.add('ok');
+        else if (i === pick) x.classList.add('no');
+      });
+      if (exp) exp.classList.add('show');
+      refreshScore();
+    });
+  });
+});
+var qReset = $('qReset');
+if (qReset) qReset.addEventListener('click', function(){
+  quizCards().forEach(function(card){
+    delete card.dataset.done; delete card.dataset.correct;
+    qsa('.opt', card).forEach(function(o){ o.classList.remove('ok','no','sel'); });
+    var e = card.querySelector('[data-exp]'); if (e) e.classList.remove('show');
+  });
+  refreshScore();
+});
+refreshScore();
+
+/* ========== 3. 场景方案选择 ========== */
+qsa('[data-scene]').forEach(function(scene){
+  var ans = parseInt(scene.dataset.answer, 10);
+  var btns = qsa('[data-pick]', scene);
+  var exp = scene.querySelector('[data-exp]');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      if (scene.dataset.done === '1') return;
+      scene.dataset.done = '1';
+      var pick = parseInt(b.dataset.pick, 10);
+      btns.forEach(function(x){
+        var i = parseInt(x.dataset.pick, 10);
+        if (i === ans) x.classList.add('ok');
+        else if (i === pick) x.classList.add('no');
+      });
+      if (exp) exp.classList.add('show');
+    });
+  });
+});
+
+/* ========== 4. 原电池装置台 ========== */
+var METAL = {
+  Zn:{ rank:1, label:'Zn',  ion:'Zn²⁺', n:2, color:'#93a9c9', sol:'ZnSO4' },
+  Fe:{ rank:2, label:'Fe',  ion:'Fe²⁺', n:2, color:'#8fa0b5', sol:'FeSO4' },
+  Cu:{ rank:3, label:'Cu',  ion:'Cu²⁺', n:2, color:'#dfa54e', sol:'CuSO4' },
+  Ag:{ rank:4, label:'Ag',  ion:'Ag⁺',  n:1, color:'#e2e6ee', sol:'AgNO3' },
+  C:{  rank:5, label:'石墨', ion:null,   n:0, color:'#3a3f4a', sol:'H2SO4' }
+};
+var SOL_LABEL = {
+  ZnSO4:'ZnSO₄ 溶液', FeSO4:'FeSO₄ 溶液', CuSO4:'CuSO₄ 溶液',
+  AgNO3:'AgNO₃ 溶液', H2SO4:'稀硫酸', NaCl:'NaCl 溶液'
+};
+var cellState = { L:'Zn', R:'Cu', sol:'CuSO4' };
+function setIon(gid, txt, x, y){
+  var g = $(gid); if (!g) return;
+  g.innerHTML = txt
+    ? '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" opacity=".85">' + txt + '</text>'
+    : '';
+}
+function cellRender(){
+  var L = cellState.L, R = cellState.R, sol = cellState.sol;
+  var mL = METAL[L], mR = METAL[R];
+
+  $('elLrect').setAttribute('fill', mL.color);
+  $('elRrect').setAttribute('fill', mR.color);
+  $('solL').textContent = SOL_LABEL[mL.sol] || mL.sol;
+  $('solR').textContent = SOL_LABEL[sol] || sol;
+
+  var negSide = null;
+  if (mL.rank < mR.rank) negSide = 'L';
+  else if (mR.rank < mL.rank) negSide = 'R';
+  var has = !!negSide;
+
+  var eFlow = $('eFlow');
+  eFlow.style.opacity = has ? '1' : '0';
+  eFlow.classList.toggle('rev', negSide === 'R');
+
+  var negColor = '#2a5bd7', posColor = '#d04a3f', offColor = '#41506a';
+  $('polLtxt').textContent = mL.label + '·' + (has ? (negSide === 'L' ? '负极' : '正极') : '—');
+  $('polLbg').setAttribute('fill', has ? (negSide === 'L' ? negColor : posColor) : offColor);
+  $('polRtxt').textContent = mR.label + '·' + (has ? (negSide === 'R' ? '负极' : '正极') : '—');
+  $('polRbg').setAttribute('fill', has ? (negSide === 'R' ? negColor : posColor) : offColor);
+
+  if (!has){
+    $('cellEq').innerHTML = '<span class="ro-empty">两电极材料活动性相同（或均为惰性），无法形成自发电势差，回路中没有电流。</span>';
+    $('cellInfo').innerHTML = '<span style="color:#ffb4a8">把其中一极换成更活泼的金属试试，例如左极 Zn、右极 Cu。</span>';
+    setIon('ionL', '', 0, 0); setIon('ionR', '', 0, 0);
+    return;
+  }
+
+  var negMat = METAL[negSide === 'L' ? L : R];
+  var posSide = negSide === 'L' ? 'R' : 'L';
+  var posMat = METAL[posSide === 'L' ? L : R];
+  var posSol = (posSide === 'R') ? sol : mL.sol;
+
+  var posEq = '', posDesc = '', warn = '';
+  if (posSol === 'CuSO4'){
+    posEq = 'Cu²⁺ + 2e⁻ = Cu';
+    posDesc = '正极表面析出红色铜，电极质量增大';
+    if (posMat.rank < 3) warn = '注意：' + posMat.label + ' 比铜活泼，会在溶液中直接与 Cu²⁺ 发生置换，属于"直接反应"而非电化学过程，装置电流会很快衰减。';
+  } else if (posSol === 'H2SO4'){
+    posEq = '2H⁺ + 2e⁻ = H₂↑';
+    posDesc = '正极表面产生无色气泡（H₂）';
+  } else if (posSol === 'NaCl'){
+    posEq = '2H₂O + 2e⁻ = H₂↑ + 2OH⁻';
+    posDesc = '正极表面产生无色气泡，附近溶液碱性增强';
+  } else if (posSol === 'AgNO3'){
+    posEq = 'Ag⁺ + e⁻ = Ag';
+    posDesc = '正极表面析出银白色银';
+  } else {
+    posEq = '该离子难以被还原，装置不成立';
+    posDesc = '—';
+    warn = '正极区没有合适的氧化剂，无法构成有效原电池。';
+  }
+
+  var negEq = negMat.label + ' − ' + negMat.n + 'e⁻ = ' + negMat.ion;
+  var totEq = '';
+  if (negMat.n === 2 && posSol === 'CuSO4')      totEq = negMat.label + ' + Cu²⁺ = ' + negMat.ion + ' + Cu';
+  else if (negMat.n === 2 && posSol === 'H2SO4') totEq = negMat.label + ' + 2H⁺ = ' + negMat.ion + ' + H₂↑';
+  else if (negMat.n === 2 && posSol === 'NaCl')  totEq = negMat.label + ' + 2H₂O = ' + negMat.ion + ' + H₂↑ + 2OH⁻';
+  else if (negMat.n === 2 && posSol === 'AgNO3') totEq = negMat.label + ' + 2Ag⁺ = ' + negMat.ion + ' + 2Ag';
+
+  $('cellEq').innerHTML =
+    '<span class="neg">负极：' + negEq + '</span><br>' +
+    '<span class="pos">正极：' + posEq + '</span>' +
+    (totEq ? '<br><span class="tot">总反应：' + totEq + '</span>' : '');
+
+  var ionL = (L === (negSide === 'L' ? L : '')) ? '' : '';
+  ionL = (negSide === 'L') ? negMat.ion + '↑' : (posMat.ion ? posMat.ion + '↓' : '');
+  var ionR = (negSide === 'R') ? negMat.ion + '↑' : (posMat.ion ? posMat.ion + '↓' : '');
+  setIon('ionL', ionL, 134, 258);
+  setIon('ionR', ionR, 646, 258);
+
+  var info = '';
+  info += '<b style="color:#8ef0b8">电子：</b>' + (negSide === 'L' ? '左' : '右') + '电极 → 导线 → ' +
+          (negSide === 'L' ? '右' : '左') + '电极<br>';
+  info += '<b style="color:#7fd3ff">离子：</b>阳离子移向正极区，阴离子移向负极区<br>';
+  info += '<b style="color:#ffd166">现象：</b>负极金属溶解；' + posDesc;
+  if (warn) info += '<br><span style="color:#ffb4a8">⚠ ' + warn + '</span>';
+  $('cellInfo').innerHTML = info;
+}
+qsa('#cellSim [data-el]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var side = btn.dataset.side, el = btn.dataset.el;
+    cellState[side] = el;
+    qsa('#cellSim [data-el][data-side="' + side + '"]').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    cellRender();
+  });
+});
+qsa('#cellSim [data-sol]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    cellState.sol = btn.dataset.sol;
+    qsa('#cellSim [data-sol]').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    cellRender();
+  });
+});
+cellRender();
+
+/* ========== 5. 燃料电池 ========== */
+var FUEL = {
+  H2: {
+    acid: { neg:'H₂ − 2e⁻ = 2H⁺', pos:'O₂ + 4H⁺ + 4e⁻ = 2H₂O', tot:'2H₂ + O₂ = 2H₂O', label:'H₂' },
+    base: { neg:'H₂ + 2OH⁻ − 2e⁻ = 2H₂O', pos:'O₂ + 2H₂O + 4e⁻ = 4OH⁻', tot:'2H₂ + O₂ = 2H₂O', label:'H₂' }
+  },
+  CH4: {
+    acid: { neg:'CH₄ + 2H₂O − 8e⁻ = CO₂ + 8H⁺', pos:'O₂ + 4H⁺ + 4e⁻ = 2H₂O', tot:'CH₄ + 2O₂ = CO₂ + 2H₂O', label:'CH₄' },
+    base: { neg:'CH₄ + 10OH⁻ − 8e⁻ = CO₃²⁻ + 7H₂O', pos:'O₂ + 2H₂O + 4e⁻ = 4OH⁻', tot:'CH₄ + 2O₂ + 2OH⁻ = CO₃²⁻ + 3H₂O', label:'CH₄' }
+  }
+};
+var fuelState = { f:'H2', m:'acid' };
+function fuelRender(){
+  var d = FUEL[fuelState.f][fuelState.m];
+  $('fuelNeg').innerHTML = '<span class="neg">' + d.neg + '</span>';
+  $('fuelPos').innerHTML = '<span class="pos">' + d.pos + '</span>';
+  $('fuelTot').innerHTML = '<span class="tot">' + d.tot + '</span>';
+  var med = $('fuelMedium');
+  if (med) med.textContent = '电解质：' + (fuelState.m === 'acid' ? '酸性' : '碱性');
+  var fl = $('fuelFuel');
+  if (fl) fl.textContent = d.label + ' 通入';
+}
+qsa('#fuelSim [data-fuel]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    fuelState.f = btn.dataset.fuel;
+    qsa('#fuelSim [data-fuel]').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    fuelRender();
+  });
+});
+qsa('#fuelSim [data-med]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    fuelState.m = btn.dataset.med;
+    qsa('#fuelSim [data-med]').forEach(function(b){ b.classList.remove('on','t'); });
+    btn.classList.add('on'); btn.classList.add('t');
+    fuelRender();
+  });
+});
+fuelRender();
+
+/* ========== 6. 电解池产物预测 ========== */
+var ELEC = {
+  C:  { label:'石墨', color:'#3a3f4a', active:false },
+  Fe: { label:'铁',   color:'#8fa0b5', active:true, n:2, ion:'Fe²⁺' },
+  Cu: { label:'铜',   color:'#dfa54e', active:true, n:2, ion:'Cu²⁺' },
+  Ag: { label:'银',   color:'#e2e6ee', active:true, n:1, ion:'Ag⁺' }
+};
+var ELEC_SOL_LABEL = { NaCl:'NaCl 溶液', CuSO4:'CuSO₄ 溶液', H2SO4:'稀硫酸', moltenNaCl:'熔融 NaCl（高温）' };
+var ELEC_MAP = {
+  'C|NaCl':      { an:'2Cl⁻ − 2e⁻ = Cl₂↑', ca:'2H₂O + 2e⁻ = H₂↑ + 2OH⁻', tot:'2NaCl + 2H₂O = 2NaOH + H₂↑ + Cl₂↑', note:'氯碱工业。阳极产生黄绿色 Cl₂，阴极产生 H₂ 并使溶液显碱性。工业上用阳离子交换膜阻止 OH⁻ 迁移到阳极区与 Cl₂ 反应。' },
+  'C|CuSO4':     { an:'2H₂O − 4e⁻ = O₂↑ + 4H⁺', ca:'Cu²⁺ + 2e⁻ = Cu', tot:'2CuSO₄ + 2H₂O = 2Cu + O₂↑ + 2H₂SO₄', note:'阳极产生 O₂，阴极析出红色铜，溶液酸性增强。SO₄²⁻ 不放电，被 OH⁻ 抢先。' },
+  'C|H2SO4':     { an:'2H₂O − 4e⁻ = O₂↑ + 4H⁺', ca:'2H⁺ + 2e⁻ = H₂↑', tot:'2H₂O = 2H₂↑ + O₂↑', note:'电解水。阴极 H₂ 与阳极 O₂ 的体积比约为 2 : 1。' },
+  'C|moltenNaCl':{ an:'2Cl⁻ − 2e⁻ = Cl₂↑', ca:'Na⁺ + e⁻ = Na', tot:'2NaCl = 2Na + Cl₂↑', note:'电解熔融 NaCl 制金属钠。需高温，阳极用石墨，阴极用铁。水溶液中无法得到钠。' },
+  'Fe|NaCl':     { an:'Fe − 2e⁻ = Fe²⁺', ca:'2H₂O + 2e⁻ = H₂↑ + 2OH⁻', tot:'Fe + 2H₂O = Fe(OH)₂↓ + H₂↑', note:'阳极（铁）自身溶解，生成白色 Fe(OH)₂ 沉淀，迅速变灰绿。这就是为什么氯碱工业的阳极必须用石墨或涂钌钛电极。' },
+  'Fe|CuSO4':    { an:'Fe − 2e⁻ = Fe²⁺', ca:'Cu²⁺ + 2e⁻ = Cu', tot:'Fe + Cu²⁺ = Fe²⁺ + Cu', note:'阳极溶解的金属与阴极析出的金属不同，所以不是电镀，而是"阳极被腐蚀"。' },
+  'Fe|H2SO4':    { an:'Fe − 2e⁻ = Fe²⁺', ca:'2H⁺ + 2e⁻ = H₂↑', tot:'Fe + 2H⁺ = Fe²⁺ + H₂↑', note:'阳极被腐蚀，阴极产生氢气。' },
+  'Cu|NaCl':     { an:'Cu − 2e⁻ = Cu²⁺', ca:'2H₂O + 2e⁻ = H₂↑ + 2OH⁻', tot:'Cu + 2H₂O = Cu(OH)₂↓ + H₂↑', note:'阳极铜溶解，阴极放氢，溶液中出现蓝色 Cu²⁺ 并可能生成 Cu(OH)₂ 沉淀。' },
+  'Cu|CuSO4':    { an:'Cu − 2e⁻ = Cu²⁺', ca:'Cu²⁺ + 2e⁻ = Cu', tot:'阳极铜溶解、阴极析出铜（电镀 / 电解精炼）', note:'阳极是镀层金属（或粗铜），阴极是镀件（或纯铜）。电镀时溶液中 Cu²⁺ 浓度基本不变，因为阳极溶解与阴极沉积等量。' },
+  'Cu|H2SO4':    { an:'Cu − 2e⁻ = Cu²⁺', ca:'2H⁺ + 2e⁻ = H₂↑', tot:'Cu + 2H⁺ = Cu²⁺ + H₂↑', note:'阳极铜溶解，溶液变蓝，阴极放氢。' },
+  'Ag|NaCl':     { an:'Ag − e⁻ = Ag⁺', ca:'2H₂O + 2e⁻ = H₂↑ + 2OH⁻', tot:'2Ag + 2H₂O = 2Ag⁺ + H₂↑ + 2OH⁻', note:'阳极银溶解，阴极放氢；银离子随即与 OH⁻ 生成 Ag₂O 沉淀。' },
+  'Ag|CuSO4':    { an:'Ag − e⁻ = Ag⁺', ca:'Cu²⁺ + 2e⁻ = Cu', tot:'2Ag + Cu²⁺ = 2Ag⁺ + Cu', note:'银作阳极溶解，铜在阴极析出。' },
+  'Ag|H2SO4':    { an:'Ag − e⁻ = Ag⁺', ca:'2H⁺ + 2e⁻ = H₂↑', tot:'2Ag + 2H⁺ = 2Ag⁺ + H₂↑', note:'阳极银溶解，阴极放氢。' }
+};
+var elecState = { an:'C', ca:'Fe', sol:'NaCl' };
+function elecRender(){
+  var anM = ELEC[elecState.an], caM = ELEC[elecState.ca], sol = elecState.sol;
+
+  /* 熔融 NaCl 只允许惰性阳极 */
+  var activeLocked = (sol === 'moltenNaCl');
+  qsa('#elecSim [data-pole="an"]').forEach(function(b){
+    var isActive = ELEC[b.dataset.mat].active;
+    b.style.opacity = (activeLocked && isActive) ? '.32' : '1';
+    b.style.pointerEvents = (activeLocked && isActive) ? 'none' : 'auto';
+  });
+  if (activeLocked && ELEC[elecState.an].active){
+    elecState.an = 'C';
+    qsa('#elecSim [data-pole="an"]').forEach(function(b){ b.classList.toggle('on', b.dataset.mat === 'C'); });
+    anM = ELEC.C;
+  }
+
+  $('anName').textContent = anM.label + '·阳极+';
+  $('caName').textContent = caM.label + '·阴极−';
+  $('anRect').setAttribute('fill', anM.color);
+  $('caRect').setAttribute('fill', caM.color);
+  $('elSol').textContent = ELEC_SOL_LABEL[sol] || sol;
+
+  var key = elecState.an + '|' + sol;
+  var d = ELEC_MAP[key];
+  if (!d){
+    $('anEq').innerHTML = '<span class="ro-empty">该组合在常规条件下不成立。</span>';
+    $('caEq').innerHTML = '';
+    $('elecTot').innerHTML = '';
+    $('elecInfo').textContent = '请换一种电极材料或电解质。';
+    return;
+  }
+  $('anEq').innerHTML = '<span class="pos">' + d.an + '</span>';
+  $('caEq').innerHTML = '<span class="neg">' + d.ca + '</span>';
+  $('elecTot').innerHTML = '<span class="tot">' + d.tot + '</span>';
+  $('elecInfo').innerHTML = d.note;
+
+  /* 外电路电子流向：阳极 → 电源正极；电源负极 → 阴极 */
+  var dyn = $('elecDyn');
+  if (dyn){
+    dyn.innerHTML =
+      '<path class="eflow" d="M281 86 V 22 H 352" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 14"/>' +
+      '<path class="eflow" d="M408 22 H 481 V 86" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="8 14"/>' +
+      '<text x="238" y="14" font-size="10.5" font-weight="700" fill="#ffd166">e⁻</text>' +
+      '<text x="500" y="40" font-size="10.5" font-weight="700" fill="#ffd166">e⁻</text>';
+  }
+}
+qsa('#elecSim [data-pole]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pole = btn.dataset.pole;
+    elecState[pole] = btn.dataset.mat;
+    qsa('#elecSim [data-pole="' + pole + '"]').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    elecRender();
+  });
+});
+qsa('#elecSim [data-sol2]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    elecState.sol = btn.dataset.sol2;
+    qsa('#elecSim [data-sol2]').forEach(function(b){ b.classList.remove('on'); });
+    btn.classList.add('on');
+    elecRender();
+  });
+});
+elecRender();
+
+/* ========== 7. 金属腐蚀环境 ========== */
+var phRange = $('phRange');
+function corrRender(){
+  if (!phRange) return;
+  var ph = parseFloat(phRange.value);
+  $('phVal').textContent = ph.toFixed(1);
+  $('corrPhTxt').textContent = 'pH = ' + ph.toFixed(1);
+
+  var acid = ph < 4.3;
+  if (acid){
+    $('corrNeg').innerHTML = '<span class="neg">Fe − 2e⁻ = Fe²⁺</span>';
+    $('corrPos').innerHTML = '<span class="pos">2H⁺ + 2e⁻ = H₂↑</span>';
+    $('corrGas').textContent = 'H⁺ 得电子 → H₂';
+    $('corrGas').setAttribute('fill', '#ffd166');
+    $('corrInfo').innerHTML =
+      '<b style="color:#ffd166">析氢腐蚀。</b>水膜酸性较强（pH &lt; 4.3），H⁺ 是主要氧化剂，' +
+      '正极上 H⁺ 得电子放出氢气。这种腐蚀在酸性工业环境中更常见。';
+  } else {
+    $('corrNeg').innerHTML = '<span class="neg">2Fe − 4e⁻ = 2Fe²⁺</span>';
+    $('corrPos').innerHTML = '<span class="pos">O₂ + 2H₂O + 4e⁻ = 4OH⁻</span>';
+    $('corrGas').textContent = 'O₂ 溶解于水膜';
+    $('corrGas').setAttribute('fill', '#8ef0b8');
+    $('corrInfo').innerHTML =
+      '<b style="color:#8ef0b8">吸氧腐蚀。</b>水膜接近中性或弱酸性 / 碱性，H⁺ 浓度太低，' +
+      '溶解在水膜中的 O₂ 成为主要氧化剂。这是钢铁腐蚀<b>最主要</b>的形式。' +
+      '生成的 Fe(OH)₂ 会继续被氧化，最终变成疏松的铁锈 Fe₂O₃·<i>x</i>H₂O。';
+  }
+}
+if (phRange) phRange.addEventListener('input', corrRender);
+corrRender();
+
+})();
+</script>
+</body>
+</html>
+

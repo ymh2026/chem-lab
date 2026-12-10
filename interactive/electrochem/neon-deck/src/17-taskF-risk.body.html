@@ -1,0 +1,62 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 F · 竞标方案</span>
+  <span class="hud-mid">风险与取舍</span>
+  <span>P<span class="num">17</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK F / P17</span>
+    <h2>每种手段都有代价——评委一定会问这个</h2>
+  </div>
+  <p class="taskbar-line">目标：把方案的薄弱处先自己说出来。要做的判断：哪一条风险会直接让方案失效，哪一条只是维护成本。</p>
+</section>
+
+<div class="p17">
+  <details class="card p17-d" open>
+    <summary class="mono">涂层：破损处成了小阳极</summary>
+    <p>涂层完好时隔开海水；一旦划伤，破损点暴露的钢面积小、周围涂层覆盖的面积大，腐蚀电流集中在小点上，<b>点蚀速度远快于裸钢</b>。所以涂层方案必须配巡检与补涂，或叠加牺牲阳极兜底。</p>
+  </details>
+
+  <details class="card p17-d">
+    <summary class="mono">牺牲阳极：会被消耗完</summary>
+    <p>锌块本身就是"消耗品"，按电流大小逐年溶解。<b>阳极耗尽后保护立即失效</b>，而它往往装在水下、难更换的位置。设计时要按服役年限算阳极质量，并留检修窗口。</p>
+  </details>
+
+  <details class="card p17-d">
+    <summary class="mono">外加电流：断电即失效</summary>
+    <p>保护电流来自外部电源。船舶靠港断电、电缆故障、参比电极漂移，都会让保护中断；过保护还会导致涂层鼓泡剥落（析氢）。需要恒电位仪与监控，成本与复杂度都更高。</p>
+  </details>
+
+  <details class="card p17-d">
+    <summary class="mono">异种金属相接：电偶腐蚀</summary>
+    <p>铜合金螺旋桨与钢船体在海水里直接相连，会构成一个巨大的腐蚀电池：<b>钢作负极被加速腐蚀</b>。所以两者之间要做绝缘隔离，或给钢体加牺牲阳极，避免"小阳极-大阴极"的不利面积比。</p>
+  </details>
+
+  <div class="card p17-sum">
+    <h3>一句话结论</h3>
+    <p>没有万能的单一手段：<b>涂层负责"隔开"、阴极保护负责"兜底"</b>。竞标方案里把两者写成一组，并交代巡检与更换周期，比只报一种手段更可信。</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P17</b> · 风险与取舍</span>
+  <span class="mono">先自曝薄弱处 · 再给兜底措施</span>
+</footer>
+
+<style>
+.p17{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,16px);align-items:start}
+.p17-d{padding:10px 14px;cursor:pointer}
+.p17-d summary{font-size:12px;letter-spacing:.06em;color:var(--ink);list-style:none;
+  display:flex;align-items:center;gap:8px}
+.p17-d summary::before{content:"＋";color:var(--accent);font-size:12px}
+.p17-d[open] summary::before{content:"－"}
+.p17-d summary::-webkit-details-marker{display:none}
+.p17-d p{margin:8px 0 0;font-size:12px;line-height:1.72;color:var(--ink-2)}
+.p17-d b{color:var(--ink);font-weight:500}
+.p17-sum{grid-column:1 / -1;padding:11px 14px}
+.p17-sum h3{margin:0 0 6px;font-size:13px}
+.p17-sum p{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.p17-sum b{color:var(--ink);font-weight:500}
+@media (max-height:790px){ .p17{grid-template-columns:1fr 1fr} .p17-d p{font-size:11.5px;line-height:1.62} }
+</style>

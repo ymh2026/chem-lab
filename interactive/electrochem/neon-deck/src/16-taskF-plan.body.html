@@ -1,0 +1,51 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 F · 竞标方案</span>
+  <span class="hud-mid">生成方案卡</span>
+  <span>P<span class="num">16</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK F / P16</span>
+    <h2>把四处选择写成一张能交的方案卡</h2>
+  </div>
+  <p class="taskbar-line">目标：产出可提交的文字方案。要做的判断：每一行都要能说出「为什么是它」，而不是只写结论。</p>
+</section>
+
+<div class="cols-2u p16">
+  <div class="card">
+    <h3>逐部位选择</h3>
+    <div class="p16-form" id="form"></div>
+    <div class="p16-actions">
+      <button class="btn primary mono" type="button" id="gen">生成方案卡</button>
+      <button class="btn mono" type="button" id="copy">复制文字</button>
+    </div>
+    <p class="p16-hint mono" id="hint">选完四个部位后点「生成方案卡」。</p>
+  </div>
+
+  <div class="card p16-out">
+    <h3>方案卡</h3>
+    <pre class="p16-pre mono" id="out">（尚未生成）</pre>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P16</b> · 方案卡</span>
+  <span class="mono">方案 = 部位 + 手段 + 依据 · 依据不可省</span>
+</footer>
+
+<style>
+.p16{grid-template-columns:1fr 1fr;align-items:start}
+.p16-form{display:grid;gap:8px}
+.p16-row{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;align-items:center}
+.p16-row span{font-size:12px;color:var(--ink-2)}
+.p16-row select{font-family:var(--mono);font-size:11.5px;color:var(--ink);background:#111110;
+  border:1px solid var(--line-2);border-radius:2px;padding:6px 8px;outline:none;cursor:pointer}
+.p16-row select:focus{border-color:var(--accent)}
+.p16-actions{display:flex;gap:8px;margin-top:14px}
+.p16-hint{font-family:var(--mono);font-size:10.5px;color:#4a4a4a;margin:10px 0 0}
+.p16-pre{margin:0;font-family:var(--mono);font-size:11.5px;line-height:1.85;color:var(--ink-2);
+  white-space:pre-wrap;word-break:break-word}
+.p16-out{min-height:0}
+@media (max-height:790px){ .p16-pre{font-size:11px;line-height:1.7} }
+</style>

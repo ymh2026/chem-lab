@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>pH Module · Signal Board</title>
+<style>
+  :root{
+    --ink:#e6eaf2; --ink-dim:#8f9cb1; --line:rgba(255,255,255,.14);
+    --glass:rgba(13,20,31,.62); --accent:#7fb2ff;
+  }
+  *{box-sizing:border-box}
+  html,body{
+    margin:0;height:100%;background:#0b0f14;color:var(--ink);overflow:hidden;
+    font-family:Inter,"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  #scene{position:fixed;inset:0}
+  #scene canvas{display:block}
+  #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  #vignette{
+    position:fixed;inset:0;pointer-events:none;z-index:4;
+    background:radial-gradient(120% 90% at 50% 42%,rgba(0,0,0,0) 40%,rgba(0,0,0,.42) 100%);
+  }
+  .lbl{
+    padding:5px 9px;border-radius:8px;
+    background:rgba(15,23,42,.72);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.18);
+    color:#e5e7eb;font-size:12px;line-height:1.15;letter-spacing:.01em;
+    white-space:nowrap;pointer-events:none;user-select:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);
+    transition:opacity .28s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease;
+    display:flex;align-items:center;gap:6px;
+  }
+  .lbl::before{
+    content:"";width:5px;height:5px;border-radius:50%;
+    background:rgba(127,178,255,.9);box-shadow:0 0 8px rgba(127,178,255,.8);flex:0 0 auto;
+  }
+  .lbl.hot{border-color:rgba(127,178,255,.8);color:#fff;
+    box-shadow:0 0 0 1px rgba(127,178,255,.28),0 10px 24px rgba(0,0,0,.4);}
+
+  #hud{position:fixed;inset:0;z-index:10;pointer-events:none;
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:22px 24px 24px}
+  #hud button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  #top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  h1{margin:0;font-size:19px;font-weight:600;letter-spacing:-.015em}
+  #sub{margin:5px 0 0;font-size:11.5px;font-weight:400;color:var(--ink-dim);letter-spacing:.06em;text-transform:uppercase}
+  .seg{
+    pointer-events:auto;display:flex;gap:2px;padding:3px;border-radius:999px;
+    background:var(--glass);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 8px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .seg button{
+    padding:7px 15px;border-radius:999px;font-size:12.5px;color:var(--ink-dim);
+    transition:background .22s ease,color .22s ease,box-shadow .22s ease;white-space:nowrap;
+  }
+  .seg button:hover{color:#cfd8e6}
+  .seg button.on{
+    color:#fff;background:rgba(255,255,255,.09);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 1px 6px rgba(0,0,0,.3);
+  }
+  #bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  #leftCol{display:flex;flex-direction:column;gap:10px;flex:1 1 380px;max-width:620px}
+  #legend{
+    pointer-events:none;align-self:flex-start;display:flex;gap:14px;flex-wrap:wrap;
+    padding:8px 13px;border-radius:11px;
+    background:rgba(13,20,31,.5);border:1px solid rgba(255,255,255,.1);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    font-size:11px;color:#aab6c8;letter-spacing:.02em;
+  }
+  #legend span{display:flex;align-items:center;gap:6px}
+  #legend i{width:8px;height:8px;border-radius:2px;display:block}
+  #sliderWrap{
+    pointer-events:auto;display:flex;align-items:center;gap:14px;
+    padding:11px 16px;border-radius:14px;
+    background:var(--glass);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 10px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.05);
+    transition:opacity .25s ease;
+  }
+  #sliderWrap.disabled{opacity:.42}
+  #pct{width:44px;text-align:right;font-size:12px;color:#cfd8e6;
+    font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;flex:1;height:3px;border-radius:99px;
+    background:linear-gradient(90deg,rgba(127,178,255,.85),rgba(127,178,255,.2));
+    outline:none;cursor:pointer;
+  }
+  input[type=range]:disabled{cursor:not-allowed}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+    background:#eaf1ff;border:1px solid rgba(0,0,0,.35);
+    box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 0 3px rgba(127,178,255,.16);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:14px;height:14px;border-radius:50%;background:#eaf1ff;border:1px solid rgba(0,0,0,.35);
+    box-shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  .btnrow{pointer-events:auto;display:flex;gap:8px}
+  .btnrow button{
+    padding:10px 15px;border-radius:11px;font-size:12.5px;color:#d5deec;
+    background:var(--glass);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05);
+    transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .btnrow button:hover{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.22)}
+  .btnrow button:active{transform:translateY(1px)}
+  .btnrow button.on{color:#fff;border-color:rgba(127,178,255,.55);
+    box-shadow:0 0 0 1px rgba(127,178,255,.2),0 8px 24px rgba(0,0,0,.32)}
+
+  #boot{position:fixed;inset:0;z-index:30;background:#0b0f14;display:grid;place-items:center;
+    transition:opacity .7s ease;pointer-events:none}
+  #boot span{font-size:11.5px;letter-spacing:.18em;color:#54627a;text-transform:uppercase}
+  #boot.gone{opacity:0}
+
+  @media (max-width:760px){
+    #hud{padding:16px 15px 16px}
+    h1{font-size:16.5px}
+    #sub{font-size:10px}
+    .seg button{padding:6px 11px;font-size:11.5px}
+    #bottom{gap:10px}
+    #leftCol{flex-basis:100%;max-width:none}
+    .btnrow button{padding:9px 12px;font-size:12px}
+    .lbl{font-size:11px;padding:4px 7px}
+    #legend{font-size:10px;gap:10px}
+  }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="vignette"></div>
+<div id="labels"></div>
+
+<div id="hud">
+  <header id="top">
+    <div>
+      <h1>pH Module · Signal Board</h1>
+      <p id="sub">BNC Input / PH2.0 Output / Calibration</p>
+    </div>
+    <div class="seg" id="seg" role="group" aria-label="视图模式">
+      <button data-mode="single" class="on">单件模式</button>
+      <button data-mode="assembly">组装模式</button>
+    </div>
+  </header>
+
+  <div id="bottom">
+    <div id="leftCol">
+      <div id="legend">
+        <span><i style="background:#5b8def"></i>电极输入</span>
+        <span><i style="background:#3fbf8c"></i>信号输出</span>
+        <span><i style="background:#e0a05a"></i>校准元件</span>
+      </div>
+      <div id="sliderWrap">
+        <input id="explode" type="range" min="0" max="100" value="0" step="0.5" aria-label="爆炸拆解程度">
+        <span id="pct">0%</span>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button id="reset">重置视角</button>
+      <button id="spin">自动旋转</button>
+    </div>
+  </div>
+</div>
+
+<div id="boot"><span>Loading</span></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls }           from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment }         from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry }      from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { EffectComposer }          from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass }              from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass }         from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { SMAAPass }                from 'three/addons/postprocessing/SMAAPass.js';
+import { OutputPass }              from 'three/addons/postprocessing/OutputPass.js';
+
+window.__DIAG = { ready:false, errors:[], parts:0, webgl:'' };
+addEventListener('error',  e => window.__DIAG.errors.push(String(e.message || e)));
+addEventListener('unhandledrejection', e => window.__DIAG.errors.push(String(e.reason)));
+
+/* ============================ 0. helpers ============================ */
+const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || innerWidth < 760;
+const DPR = Math.min(devicePixelRatio || 1, isMobile ? 1.5 : 2);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+function rbox(w, h, d, radius = 0.5, seg = 2) {
+  const r = Math.min(radius, Math.min(w, h, d) * 0.45);
+  return new RoundedBoxGeometry(w, h, d, seg, r);
+}
+function silkTexture(w, h, paint) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  paint(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+const shadowy = o => { o.castShadow = true; o.receiveShadow = true; return o; };
+
+/* ============================ 1. renderer ============================ */
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(DPR);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.sortObjects = true;
+document.getElementById('scene').appendChild(renderer.domElement);
+window.__DIAG.webgl = renderer.capabilities.isWebGL2 ? 'webgl2' : 'webgl1';
+
+/* ============================ 2. scene ============================ */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0f14);
+scene.fog = new THREE.Fog(0x0b0f14, 210, 620);
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 2000);
+camera.position.set(54, 71, 65);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.target.set(0, 3.5, 0);
+controls.minDistance = 30;
+controls.maxDistance = 240;
+controls.maxPolarAngle = Math.PI * 0.545;
+controls.autoRotateSpeed = 0.85;
+controls.saveState();
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+scene.environment = envRT.texture;
+
+const key = new THREE.DirectionalLight(0xf3f7ff, 2.0);
+key.position.set(46, 74, 50);
+key.castShadow = true;
+key.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
+key.shadow.radius = 4;
+key.shadow.bias = -0.0004;
+key.shadow.normalBias = 0.3;
+Object.assign(key.shadow.camera, { left: -76, right: 76, top: 76, bottom: -76, near: 8, far: 300 });
+scene.add(key);
+
+const fill = new THREE.DirectionalLight(0xdfe9ff, 0.55);
+fill.position.set(-58, 36, 42);
+scene.add(fill);
+
+const rim = new THREE.DirectionalLight(0xcfe0ff, 1.1);
+rim.position.set(-26, 22, -66);
+scene.add(rim);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(1800, 1800),
+  new THREE.ShadowMaterial({ opacity: 0.22 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -18;
+ground.receiveShadow = true;
+scene.add(ground);
+
+/* ============================ 3. materials ============================ */
+const M = {
+  soldermask: () => new THREE.MeshPhysicalMaterial({
+    color: 0x0f3f7a, roughness: 0.42, metalness: 0.06,
+    clearcoat: 0.65, clearcoatRoughness: 0.22, envMapIntensity: 0.95
+  }),
+  gold: () => new THREE.MeshStandardMaterial({ color: 0xd8b46b, metalness: 1.0, roughness: 0.27, envMapIntensity: 1.25 }),
+  silver: () => new THREE.MeshStandardMaterial({ color: 0xc9d3dd, metalness: 0.95, roughness: 0.18, envMapIntensity: 1.3 }),
+  chrome: () => new THREE.MeshStandardMaterial({ color: 0xb6c0cb, metalness: 0.82, roughness: 0.27, envMapIntensity: 1.5 }),
+  blackPlastic: () => new THREE.MeshPhysicalMaterial({
+    color: 0x15181d, roughness: 0.6, metalness: 0.04,
+    clearcoat: 0.25, clearcoatRoughness: 0.45, envMapIntensity: 0.8
+  }),
+  whitePlastic: () => new THREE.MeshPhysicalMaterial({
+    color: 0xd9dde3, roughness: 0.5, metalness: 0.02,
+    clearcoat: 0.3, clearcoatRoughness: 0.4, envMapIntensity: 0.9
+  }),
+  chip: () => new THREE.MeshPhysicalMaterial({
+    color: 0x0d0f12, roughness: 0.65, metalness: 0.02,
+    clearcoat: 0.25, clearcoatRoughness: 0.45, envMapIntensity: 0.75
+  }),
+  bluePot: () => new THREE.MeshPhysicalMaterial({ color: 0x1f5fbf, roughness: 0.52, metalness: 0.03, clearcoat: 0.3, clearcoatRoughness: 0.4 }),
+  ceramic: () => new THREE.MeshStandardMaterial({ color: 0xb9a68c, roughness: 0.72, metalness: 0.05 }),
+  ledRed: () => new THREE.MeshPhysicalMaterial({ color: 0x4a0d0d, roughness: 0.28, metalness: 0, clearcoat: 1, emissive: 0xff3b30, emissiveIntensity: 1.0 })
+};
+
+/* ============================ 4. explode bookkeeping ============================ */
+const root = new THREE.Group();
+scene.add(root);
+
+const parts = [];
+const pickables = [];
+
+function addPart(obj, pos, offset, opt = {}) {
+  obj.position.set(pos[0], pos[1], pos[2]);
+  root.add(obj);
+  obj.updateWorldMatrix(true, true);
+
+  const data = {
+    obj,
+    from: obj.position.clone(),
+    to: obj.position.clone().add(V(offset[0], offset[1], offset[2])),
+    internal: !!opt.internal,
+    minT: opt.minT ?? 0,
+    label: opt.label || '',
+    el: null,
+    mats: []
+  };
+
+  const mats = new Set();
+  obj.traverse(o => {
+    if (!o.isMesh) return;
+    o.userData.part = data;
+    pickables.push(o);
+    const list = Array.isArray(o.material) ? o.material : [o.material];
+    list.forEach(m => { if (m && m.emissive) mats.add(m); });
+  });
+  data.mats = [...mats].map(m => ({ m, base: m.emissive.clone(), lit: m.emissive.getHex() !== 0x000000 }));
+
+  if (data.label) {
+    const box = new THREE.Box3().setFromObject(obj);
+    const el = document.createElement('div');
+    el.className = 'lbl';
+    el.textContent = data.label;
+    el.style.opacity = '0';
+    const label = new CSS2DObject(el);
+    label.position.set(
+      (box.min.x + box.max.x) * 0.5 - obj.position.x,
+      box.max.y - obj.position.y + 2.6,
+      (box.min.z + box.max.z) * 0.5 - obj.position.z
+    );
+    obj.add(label);
+    data.el = el;
+  }
+
+  parts.push(data);
+  return data;
+}
+
+function updateExplode(t) {
+  const s = t * t * (3 - 2 * t);
+  for (const p of parts) p.obj.position.lerpVectors(p.from, p.to, s);
+}
+
+/* ============================ 5. PCB ============================ */
+const BW = 37, BH = 1.6, BD = 50;
+const TOP = BH / 2;
+
+const pcb = shadowy(new THREE.Mesh(rbox(BW, BH, BD, 1.2, 3), M.soldermask()));
+root.add(pcb);
+
+function paintSilk() {
+  return (g, W, H) => {
+    const SX = W / BW, SZ = H / BD;
+    const px = x => (x + BW / 2) * SX;
+    const pz = z => (z + BD / 2) * SZ;
+    const F = (mm, weight = 600) => weight + ' ' + Math.round(mm * SZ) + 'px Inter, "Segoe UI", system-ui, sans-serif';
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = 'rgba(240,246,255,.94)';
+    g.strokeStyle = 'rgba(238,244,255,.7)';
+    g.textBaseline = 'middle';
+
+    g.lineWidth = 2.2;
+    g.strokeRect(px(-16.6), pz(-23.4), 33.2 * SX, 46.8 * SZ);
+
+    /* title */
+    g.textAlign = 'left';
+    g.font = F(3.0, 700);
+    g.fillText('pH Module', px(-11.5), pz(-4.6));
+    g.globalAlpha = 0.72;
+    g.font = F(1.4, 500);
+    g.fillText('SIGNAL CONDITIONING  ·  REV 1.0', px(-11.5), pz(-2.0));
+    g.globalAlpha = 1;
+
+    /* BNC caption, beside the connector */
+    g.save();
+    g.translate(px(9.6), pz(-17));
+    g.rotate(-Math.PI / 2);
+    g.textAlign = 'center';
+    g.font = F(1.9, 600);
+    g.fillText('BNC', 0, 0);
+    g.restore();
+
+    /* PH2.0 pin names + caption */
+    const names = ['VCC', 'GND', 'AOUT'];
+    g.font = F(1.35, 500);
+    for (let i = 0; i < 3; i++) {
+      g.save();
+      g.translate(px((i - 1) * 2.54), pz(15.4));
+      g.rotate(-Math.PI / 2);
+      g.textAlign = 'center';
+      g.fillText(names[i], 0, 0);
+      g.restore();
+    }
+    g.save();
+    g.translate(px(10.2), pz(20.6));
+    g.rotate(-Math.PI / 2);
+    g.textAlign = 'center';
+    g.font = F(1.9, 600);
+    g.fillText('PH2.0-3P', 0, 0);
+    g.restore();
+
+    /* calibration note */
+    g.textAlign = 'left';
+    g.font = F(1.5, 500);
+    g.globalAlpha = 0.8;
+    g.fillText('CAL', px(-15.2), pz(4.2));
+    g.fillText('GAIN', px(4.6), pz(8.2));
+    g.globalAlpha = 1;
+
+    /* divider */
+    g.globalAlpha = 0.38;
+    g.lineWidth = 1.3;
+    g.beginPath(); g.moveTo(px(-16.6), pz(12.2)); g.lineTo(px(16.6), pz(12.2)); g.stroke();
+    g.globalAlpha = 1;
+
+    /* part designators */
+    g.font = F(1.6, 500);
+    g.globalAlpha = 0.78;
+    g.fillText('U2', px(5.4), pz(1.4));
+    g.fillText('C1', px(-13.3), pz(-4.6));
+    g.fillText('C2', px(8.4), pz(-7.2));
+    g.fillText('RV1', px(-13.6), pz(9.6));
+    g.fillText('D1', px(-14.4), pz(-0.4));
+    g.globalAlpha = 1;
+  };
+}
+
+const silkMat = new THREE.MeshStandardMaterial({
+  map: silkTexture(740, 1000, paintSilk()),
+  transparent: true, depthWrite: false, roughness: 0.55, metalness: 0,
+  polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
+});
+const silk = new THREE.Mesh(new THREE.PlaneGeometry(BW, BD), silkMat);
+silk.rotation.x = -Math.PI / 2;
+silk.position.y = TOP + 0.012;
+silk.renderOrder = 1;
+root.add(silk);
+
+/* mounting holes */
+{
+  const mat = new THREE.MeshStandardMaterial({ color: 0x07090c, roughness: 0.8, metalness: 0.2 });
+  const geo = new THREE.CylinderGeometry(1.3, 1.3, BH + 0.06, 18);
+  [[-15.2, -21.8], [15.2, -21.8], [-15.2, 21.8], [15.2, 21.8]].forEach(([x, z]) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, 0, z);
+    root.add(m);
+  });
+}
+
+const P = { y: TOP };
+
+/* ============================ 6. components ============================ */
+
+/* ---- 6.1 BNC socket ---- */
+function buildBNC() {
+  const g = new THREE.Group();
+
+  /* base flange */
+  const flange = shadowy(new THREE.Mesh(rbox(13.4, 1.4, 13.4, 0.35, 2), M.chrome()));
+  flange.position.y = 0.7 + P.y;
+  g.add(flange);
+
+  /* barrel */
+  const barrel = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.7, 7.2, 40), M.chrome()));
+  barrel.position.y = 4.6 + P.y;
+  g.add(barrel);
+
+  /* bayonet ring */
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(4.72, 0.5, 12, 44), M.chrome());
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 8.2 + P.y;
+  g.add(ring);
+
+  /* dielectric + centre pin */
+  const diel = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 3.0, 1.2, 28), new THREE.MeshStandardMaterial({ color: 0x1b1f26, roughness: 0.85 }));
+  diel.position.y = 8.28 + P.y;
+  g.add(diel);
+
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 2.4, 16), M.gold());
+  pin.position.y = 9.1 + P.y;
+  g.add(pin);
+
+  /* mounting studs */
+  const studGeo = new THREE.CylinderGeometry(0.65, 0.65, 1.6, 12);
+  const studs = new THREE.InstancedMesh(studGeo, M.chrome(), 4);
+  const mtx = new THREE.Matrix4();
+  [[-5.4, -5.4], [5.4, -5.4], [-5.4, 5.4], [5.4, 5.4]].forEach(([x, z], i) => {
+    mtx.makeTranslation(x, 1.0 + P.y, z);
+    studs.setMatrixAt(i, mtx);
+  });
+  studs.instanceMatrix.needsUpdate = true;
+  g.add(studs);
+
+  return g;
+}
+addPart(buildBNC(), [0, 0, -16.6], [0, 14, -4], { label: 'BNC Socket' });
+
+/* ---- 6.2 PH2.0-3P output ---- */
+function buildPH20() {
+  const g = new THREE.Group();
+
+  const body = shadowy(new THREE.Mesh(rbox(8.2, 5.6, 6.6, 0.35, 2), M.whitePlastic()));
+  body.position.y = 3.0 + P.y;
+  g.add(body);
+
+  /* keying latch on the outer face */
+  const notch = new THREE.Mesh(
+    rbox(3.0, 2.2, 1.2, 0.15, 2),
+    new THREE.MeshPhysicalMaterial({ color: 0xc6cbd2, roughness: 0.55, clearcoat: 0.2 })
+  );
+  notch.position.set(0, 2.4 + P.y, 3.7);
+  g.add(notch);
+
+  /* contact wells */
+  const wellGeo = new THREE.BoxGeometry(0.95, 1.7, 0.6);
+  const wellMat = new THREE.MeshStandardMaterial({ color: 0x0a0d11, roughness: 0.95 });
+  const wells = new THREE.InstancedMesh(wellGeo, wellMat, 3);
+  const mtx = new THREE.Matrix4();
+  [-2.54, 0, 2.54].forEach((x, i) => { mtx.makeTranslation(x, 3.0 + P.y, 3.55); wells.setMatrixAt(i, mtx); });
+  wells.instanceMatrix.needsUpdate = true;
+  g.add(wells);
+
+  /* pins exiting toward the board edge */
+  const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(0.55, 0.55, 3.0), M.gold(), 3);
+  [-2.54, 0, 2.54].forEach((x, i) => { mtx.makeTranslation(x, 0.75 + P.y, 4.4); pins.setMatrixAt(i, mtx); });
+  pins.instanceMatrix.needsUpdate = true;
+  g.add(pins);
+
+  return g;
+}
+
+addPart(buildPH20(), [0, 0, 20.4], [4, 12, 0], { label: 'PH2.0-3P Output' });
+
+/* ---- 6.3 calibration trimmer ---- */
+function buildPot() {
+  const g = new THREE.Group();
+
+  const body = shadowy(new THREE.Mesh(rbox(4.6, 2.6, 4.6, 0.22, 2), M.bluePot()));
+  body.position.y = 1.3 + P.y;
+  g.add(body);
+
+  const screw = new THREE.Mesh(new THREE.CylinderGeometry(1.95, 1.95, 1.1, 24), M.whitePlastic());
+  screw.position.y = 3.0 + P.y;
+  g.add(screw);
+
+  /* cross slot */
+  const slot = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 0.42), new THREE.MeshStandardMaterial({ color: 0x2a3038, roughness: 0.9 }));
+  slot.position.y = 3.56 + P.y;
+  g.add(slot);
+  const slot2 = slot.clone();
+  slot2.rotation.y = Math.PI / 2;
+  g.add(slot2);
+
+  return g;
+}
+addPart(buildPot(), [-10.4, 0, 7.4], [0, 10, 0], { label: 'Calibration Pot' });
+
+/* ---- 6.4 buffer op-amp (SOT-23-5) ---- */
+function buildOpAmp() {
+  const g = new THREE.Group();
+
+  const body = shadowy(new THREE.Mesh(rbox(3.2, 1.3, 1.8, 0.12, 2), M.chip()));
+  body.position.y = 0.65 + P.y;
+  g.add(body);
+
+  const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.35, 0.4, 0.9), M.silver(), 5);
+  const mtx = new THREE.Matrix4();
+  [-1.3, -0.65, 0, 0.65, 1.3].forEach((x, i) => {
+    mtx.makeTranslation(x, 0.25 + P.y, i < 3 ? 1.25 : -1.25);
+    legs.setMatrixAt(i, mtx);
+  });
+  legs.instanceMatrix.needsUpdate = true;
+  g.add(legs);
+
+  return g;
+}
+addPart(buildOpAmp(), [3.4, 0, 1.2], [0, 8, 0], { label: 'Buffer IC' });
+
+/* ---- 6.5 power LED ---- */
+function buildLED() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 2.4, 20), M.ledRed());
+  body.position.y = 1.2 + P.y;
+  body.castShadow = true;
+  g.add(body);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(1.5, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.ledRed());
+  dome.position.y = 2.4 + P.y;
+  g.add(dome);
+  return g;
+}
+addPart(buildLED(), [-13.4, 0, -0.6], [0, 7, 0], { label: 'Power LED' });
+
+/* ---- 6.6 electrolytic capacitors ---- */
+function buildCap(radius, height) {
+  const g = new THREE.Group();
+
+  const can = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, height, 30), M.silver()));
+  can.position.y = height / 2 + P.y;
+  g.add(can);
+
+  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(radius + 0.02, radius + 0.02, height * 0.42, 30, 1, true), new THREE.MeshPhysicalMaterial({ color: 0x2c4b74, roughness: 0.58, metalness: 0.12, side: THREE.DoubleSide }));
+  sleeve.position.y = height * 0.30 + P.y;
+  g.add(sleeve);
+
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(radius - 0.15, radius - 0.15, 0.16, 30), new THREE.MeshStandardMaterial({ color: 0x11151b, roughness: 0.55, metalness: 0.4 }));
+  top.position.y = height + P.y;
+  g.add(top);
+
+  /* vent cross */
+  const ventA = new THREE.Mesh(new THREE.BoxGeometry(radius * 1.3, 0.06, 0.28), new THREE.MeshStandardMaterial({ color: 0x05070a, roughness: 0.9 }));
+  ventA.position.y = height + 0.1 + P.y;
+  g.add(ventA);
+  const ventB = ventA.clone();
+  ventB.rotation.y = Math.PI / 2;
+  g.add(ventB);
+
+  return g;
+}
+addPart(buildCap(2.8, 6.4), [8.6, 0, -7.0], [0, 9, 0], { label: 'Electrolytic Cap' });
+addPart(buildCap(2.3, 5.2), [-13.6, 0, -12.2], [0, 8, 0], { label: '' });
+
+/* ---- 6.7 SMD passives ---- */
+function buildSMD() {
+  const g = new THREE.Group();
+
+  let seed = 771309;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+
+  const spots = [];
+  let guard = 0;
+  while (spots.length < 26 && guard++ < 600) {
+    const x = -15 + rnd() * 30;
+    const z = -14 + rnd() * 30;
+    if (x > -4.5 && x < 4.5 && z > -22 && z < -11) continue;   /* BNC */
+    if (x > -6 && x < 6 && z > 14 && z < 23) continue;         /* PH2.0 */
+    if (x > -13 && x < -7.6 && z > 4.4 && z < 10.4) continue;  /* trimmer */
+    if (x > 1.4 && x < 5.4 && z > -0.2 && z < 2.6) continue;   /* op-amp */
+    if (x > 5.2 && x < 12 && z > -10.4 && z < -3.6) continue;  /* cap C2 */
+    if (x > -16.4 && x < -10.8 && z > -15 && z < -9.4) continue;
+    if (x > -12.5 && x < 3.5 && z > -7.2 && z < -0.8) continue; /* title */
+    spots.push([x, z]);
+  }
+
+  const geo = new THREE.BoxGeometry(1.6, 0.6, 0.9);
+  const inst = new THREE.InstancedMesh(geo, M.chip(), spots.length);
+  const mtx = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const s = new THREE.Vector3(1, 1, 1);
+  spots.forEach(([x, z], i) => {
+    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() > 0.5 ? 0 : Math.PI / 2);
+    mtx.compose(new THREE.Vector3(x, 0.30 + P.y, z), q, s);
+    inst.setMatrixAt(i, mtx);
+  });
+  inst.instanceMatrix.needsUpdate = true;
+  inst.castShadow = true;
+  g.add(inst);
+
+  const capInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 0.66, 1.1), M.ceramic(), 8);
+  for (let i = 0; i < 8; i++) {
+    const [x, z] = spots[(i * 3 + 2) % spots.length] || [0, 0];
+    mtx.makeTranslation(x + 1.7, 0.33 + P.y, z);
+    capInst.setMatrixAt(i, mtx);
+  }
+  capInst.instanceMatrix.needsUpdate = true;
+  g.add(capInst);
+
+  return g;
+}
+addPart(buildSMD(), [0, 0, 0], [0, 5.5, 0], { label: 'SMD Passives', internal: true });
+
+/* ============================ 7. labels renderer ============================ */
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.setSize(innerWidth, innerHeight);
+const labelDom = labelRenderer.domElement;
+labelDom.style.position = 'absolute';
+labelDom.style.top = '0';
+labelDom.style.left = '0';
+labelDom.style.pointerEvents = 'none';
+document.getElementById('labels').appendChild(labelDom);
+
+/* ============================ 8. post processing ============================ */
+const composer = new EffectComposer(renderer);
+composer.setPixelRatio(DPR);
+composer.setSize(innerWidth, innerHeight);
+composer.addPass(new RenderPass(scene, camera));
+
+if (!isMobile) {
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.22, 0.4, 0.85));
+}
+composer.addPass(new SMAAPass(innerWidth * DPR, innerHeight * DPR));
+composer.addPass(new OutputPass());
+
+/* ============================ 9. interaction ============================ */
+const pointer = new THREE.Vector2(-10, -10);
+const raycaster = new THREE.Raycaster();
+let hovered = null;
+
+addEventListener('pointermove', e => {
+  pointer.x = (e.clientX / innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / innerHeight) * 2 + 1;
+});
+addEventListener('pointerleave', () => pointer.set(-10, -10));
+
+function setHover(part) {
+  if (part === hovered) return;
+  if (hovered) {
+    hovered.el?.classList.remove('hot');
+    hovered.mats.forEach(({ m, base, lit }) => { if (!lit) m.emissive.copy(base); });
+  }
+  hovered = part;
+  if (hovered) {
+    hovered.el?.classList.add('hot');
+    hovered.mats.forEach(({ m, lit }) => { if (!lit) { m.emissive.setHex(0x2a4a78); m.emissiveIntensity = 0.30; } });
+  }
+  document.body.style.cursor = hovered ? 'pointer' : '';
+}
+
+let targetT = 0;
+let currentT = 0;
+let mode = 'single';
+
+const slider = document.getElementById('explode');
+const pct = document.getElementById('pct');
+const wrap = document.getElementById('sliderWrap');
+const seg = document.getElementById('seg');
+
+slider.addEventListener('input', () => {
+  if (mode === 'single') return;
+  targetT = Number(slider.value) / 100;
+});
+
+function applyMode(next) {
+  mode = next;
+  [...seg.querySelectorAll('button')].forEach(b => b.classList.toggle('on', b.dataset.mode === next));
+  if (next === 'single') {
+    targetT = 0;
+    slider.disabled = true;
+    slider.value = '0';
+    wrap.classList.add('disabled');
+  } else {
+    slider.disabled = false;
+    wrap.classList.remove('disabled');
+    targetT = Number(slider.value) / 100;
+  }
+}
+seg.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b && b.dataset.mode !== mode) applyMode(b.dataset.mode);
+});
+applyMode('single');
+
+document.getElementById('reset').addEventListener('click', () => {
+  controls.reset();
+  controls.target.set(0, 3.5, 0);
+});
+
+const spinBtn = document.getElementById('spin');
+spinBtn.addEventListener('click', () => {
+  controls.autoRotate = !controls.autoRotate;
+  spinBtn.classList.toggle('on', controls.autoRotate);
+});
+
+/* ============================ 10. loop ============================ */
+const clock = new THREE.Clock();
+let paused = false;
+document.addEventListener('visibilitychange', () => { paused = document.hidden; });
+
+function frame() {
+  requestAnimationFrame(frame);
+  if (paused) return;
+
+  const dt = Math.min(clock.getDelta(), 0.05);
+  currentT += (targetT - currentT) * Math.min(1, dt * 9);
+  if (Math.abs(targetT - currentT) < 0.0005) currentT = targetT;
+
+  updateExplode(currentT);
+  pct.textContent = Math.round(currentT * 100) + '%';
+
+  raycaster.setFromCamera(pointer, camera);
+  const hit = raycaster.intersectObjects(pickables, false)[0];
+  setHover(hit ? hit.object.userData.part : null);
+
+  for (const p of parts) {
+    if (!p.el) continue;
+    const revealed = currentT > Math.max(0.06, p.minT);
+    const show = revealed || hovered === p;
+    p.el.style.opacity = show ? '1' : '0';
+    p.el.style.visibility = show ? 'visible' : 'hidden';
+  }
+
+  controls.update();
+  composer.render();
+  labelRenderer.render(scene, camera);
+
+  if (!window.__DIAG.ready) {
+    window.__DIAG.ready = true;
+    window.__DIAG.parts = parts.length;
+    document.getElementById('boot').classList.add('gone');
+    setTimeout(() => document.getElementById('boot').remove(), 900);
+  }
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(DPR);
+  renderer.setSize(innerWidth, innerHeight);
+  composer.setPixelRatio(DPR);
+  composer.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+});
+
+window.__APP = {
+  scene, camera, controls, parts,
+  get t() { return currentT; },
+  get mode() { return mode; },
+  setCamera(p, target) { camera.position.set(p[0], p[1], p[2]); if (target) controls.target.set(target[0], target[1], target[2]); controls.update(); }
+};
+
+frame();
+</script>
+</body>
+</html>

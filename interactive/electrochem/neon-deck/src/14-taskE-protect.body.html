@@ -1,0 +1,60 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 E · 锈从哪来</span>
+  <span class="hud-mid">电化学保护</span>
+  <span>P<span class="num">14</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK E / P14</span>
+    <h2>与其等着锈，不如让它"替铁挨刀"</h2>
+  </div>
+  <p class="taskbar-line">目标：给三处钢结构选保护方案。要做的判断：牺牲阳极和外加电流，各自适合什么场景。</p>
+</section>
+
+<div class="cols-2u p14">
+  <div class="card">
+    <h3 class="p14-q">选一处结构，看推荐方案</h3>
+    <div class="p14-scenes">
+      <button class="btn mono" type="button" data-scene="hull">船体水下钢板</button>
+      <button class="btn mono" type="button" data-scene="pipe">地下输油管道</button>
+      <button class="btn mono" type="button" data-scene="cooler">海水冷却器</button>
+    </div>
+    <h4 class="p14-name mono" id="name">船体水下钢板</h4>
+    <p class="eq mono" id="plan">方案&nbsp; 涂层 + 牺牲阳极（锌块）</p>
+    <p class="eq mono" id="why">依据&nbsp; Zn 比 Fe 活泼，作负极被腐蚀，Fe 作正极被保护</p>
+    <p class="p14-note mono" id="note">锌块要定期更换；涂层先隔开大部分海水，锌块只负责补漏。</p>
+  </div>
+
+  <div class="p14-side">
+    <div class="card">
+      <h3>两种方法</h3>
+      <p><b>牺牲阳极法</b>：接一块更活泼的金属（Zn、Al、Mg），让它作负极先被腐蚀。不需要外部电源，适合分散、难维护的部位。</p>
+      <p><b>外加电流法</b>：把被保护金属接电源负极，另设惰性电极作阳极。保护电流可调，适合长距离、大面积的管道与储罐。</p>
+    </div>
+    <div class="card">
+      <h3>共同点</h3>
+      <p>两者都是让被保护的铁<b>作正极（阴极）</b>，只发生得电子的还原反应，从而不被氧化。区别只在"谁来当负极"。</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P14</b> · 电化学保护</span>
+  <span class="mono">让铁作阴极 · 牺牲阳极给电 / 外加电流供电</span>
+</footer>
+
+<style>
+.p14{grid-template-columns:1.1fr .9fr;align-items:start}
+.p14-q{font-size:14.5px;margin-bottom:10px}
+.p14-scenes{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.p14-scenes .btn{flex:1;min-width:120px;text-align:center}
+.p14-scenes .btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
+  box-shadow:0 0 12px rgba(250,204,21,.16)}
+.p14-name{margin:0 0 8px;font-size:12px;letter-spacing:.1em;color:var(--ink)}
+.p14-card .eq,.p14 .eq{font-size:11.5px;padding:5px 9px;margin-bottom:7px}
+.p14-note{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink-3);margin:8px 0 0}
+.p14-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p14-side .card p{font-size:12.5px;line-height:1.72}
+.p14-side b{color:var(--ink);font-weight:500}
+</style>

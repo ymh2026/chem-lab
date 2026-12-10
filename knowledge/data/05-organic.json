@@ -1,0 +1,458 @@
+[
+  {
+    "id": "organic.hydrocarbon",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "烃",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "烃的分类与通式", "en": "Classification and general formulas of hydrocarbons" },
+    "summary": {
+      "zh": "烃只含碳氢，按碳骨架分为链烃与环烃，按不饱和度分为烷、烯、炔、芳香烃，各有通式。",
+      "en": "Hydrocarbons contain only carbon and hydrogen; by skeleton they are chain or cyclic, by unsaturation alkane, alkene, alkyne or aromatic, each with a general formula."
+    },
+    "keyPoints": {
+      "zh": [
+        "烷烃 CₙH₂ₙ₊₂、单烯烃 CₙH₂ₙ、单炔烃 CₙH₂ₙ₋₂、苯的同系物 CₙH₂ₙ₋₆。",
+        "同系物是结构相似、相差若干个 CH₂ 的化合物，化学性质相似。",
+        "不饱和度 Ω = (2C + 2 − H)/2，可用于推断结构。"
+      ],
+      "en": [
+        "Alkanes CₙH₂ₙ₊₂, monoalkenes CₙH₂ₙ, monoalkynes CₙH₂ₙ₋₂, benzene homologues CₙH₂ₙ₋₆.",
+        "Homologues share similar structure and differ by CH₂ units, with similar chemical properties.",
+        "Degree of unsaturation Ω = (2C + 2 − H)/2 helps deduce structures."
+      ]
+    },
+    "formulas": ["Ω = (2C + 2 − H)/2"],
+    "misconceptions": {
+      "zh": [
+        "认为通式适用于所有同分异构体——环状与多不饱和结构会偏离。",
+        "把「同系物」与「同分异构体」混淆——前者是系列关系，后者是分子式相同。"
+      ],
+      "en": [
+        "Applying a general formula to every isomer: rings and multiple unsaturations deviate.",
+        "Confusing homologues with isomers: the former is a series, the latter share a molecular formula."
+      ]
+    },
+    "related": ["organic.alkane", "organic.alkene", "organic.isomerism"],
+    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "tags": ["烃", "通式", "不饱和度"]
+  },
+  {
+    "id": "organic.alkane",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "烃",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "烷烃", "en": "Alkanes" },
+    "summary": {
+      "zh": "饱和链烃，碳原子 sp³ 杂化，主要发生取代反应与燃烧，化学性质稳定。",
+      "en": "Saturated chain hydrocarbons with sp³ carbons; they mainly undergo substitution and combustion and are chemically stable."
+    },
+    "keyPoints": {
+      "zh": [
+        "光照下与卤素发生自由基取代，产物为混合物，难以停在单一取代。",
+        "燃烧完全生成 CO₂ 和 H₂O；氧气不足生成 CO 与炭黑。",
+        "同分异构体数目随碳数迅速增加，命名用系统命名法（选主链、编号最小）。"
+      ],
+      "en": [
+        "Under light, alkanes undergo free-radical substitution with halogens, giving mixtures rather than a single product.",
+        "Complete combustion gives CO₂ and H₂O; insufficient oxygen gives CO and soot.",
+        "Isomer counts grow rapidly with carbon number; IUPAC naming selects the longest chain and lowest locants."
+      ]
+    },
+    "formulas": ["CH₄ + Cl₂ → CH₃Cl + HCl (光照)"],
+    "misconceptions": {
+      "zh": [
+        "认为取代反应只生成一氯甲烷——实际会继续取代生成多氯代物。",
+        "把「烷烃稳定」理解为「不反应」——在光照、高温下仍可反应。"
+      ],
+      "en": [
+        "Expecting only CH₃Cl from methane chlorination: further substitution occurs.",
+        "Reading 'stable' as 'unreactive': alkanes still react under light or high temperature."
+      ]
+    },
+    "related": ["organic.hydrocarbon", "organic.isomerism", "reaction.activation-energy"],
+    "visual": { "kind": "molecule", "ref": "ch4", "lab": "3d/molecular-lab" },
+    "tags": ["烷烃", "取代", "自由基"]
+  },
+  {
+    "id": "organic.alkene",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "烃",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "烯烃", "en": "Alkenes" },
+    "summary": {
+      "zh": "含 C=C 双键，sp² 杂化，易发生加成、加聚与氧化反应，能发生顺反异构。",
+      "en": "Containing a C=C double bond with sp² carbons, alkenes readily undergo addition, addition polymerisation and oxidation, and can show cis–trans isomerism."
+    },
+    "keyPoints": {
+      "zh": [
+        "加成：与 H₂、X₂、HX、H₂O 反应，双键打开。",
+        "加聚：n CH₂=CH₂ → [—CH₂—CH₂—]ₙ。",
+        "检验烯烃：使溴水或酸性 KMnO₄ 溶液褪色。"
+      ],
+      "en": [
+        "Addition with H₂, X₂, HX and H₂O opens the double bond.",
+        "Addition polymerisation: n CH₂=CH₂ → [—CH₂—CH₂—]ₙ.",
+        "Test with bromine water or acidified KMnO₄, both decolourised."
+      ]
+    },
+    "formulas": ["CH₂=CH₂ + Br₂ → CH₂BrCH₂Br"],
+    "misconceptions": {
+      "zh": [
+        "用溴水检验烯烃时忽略烷烃也能萃取溴——应看水层是否褪色而非有机层变色。",
+        "认为所有烯烃都有顺反异构——双键同一碳上连相同基团时无顺反异构。"
+      ],
+      "en": [
+        "Ignoring that alkanes can extract bromine: check whether the aqueous layer decolourises.",
+        "Assuming all alkenes show cis–trans isomerism: identical groups on one carbon preclude it."
+      ]
+    },
+    "related": ["organic.alkyne", "organic.polymer", "structure.hybridization"],
+    "visual": { "kind": "molecule", "ref": "c2h4", "lab": "3d/molecular-lab" },
+    "tags": ["烯烃", "加成", "加聚"]
+  },
+  {
+    "id": "organic.alkyne",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "烃",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "炔烃", "en": "Alkynes" },
+    "summary": {
+      "zh": "含 C≡C 三键，sp 杂化，直线构型，可发生加成与加聚；乙炔是重要化工原料。",
+      "en": "Containing a C≡C triple bond with sp carbons and a linear geometry, alkynes undergo addition and polymerisation; ethyne is a key feedstock."
+    },
+    "keyPoints": {
+      "zh": [
+        "1 mol 乙炔最多与 2 mol Br₂ 加成，可分步停在烯烃阶段。",
+        "乙炔实验室制法：CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑。",
+        "端炔的酸性：HC≡CH 可与 NaNH₂ 反应生成炔钠。"
+      ],
+      "en": [
+        "1 mol of ethyne adds up to 2 mol of Br₂, stopping at the alkene stage if controlled.",
+        "Lab preparation: CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑.",
+        "Terminal alkynes are weakly acidic: HC≡CH reacts with NaNH₂ to give sodium acetylide."
+      ]
+    },
+    "formulas": ["CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑"],
+    "misconceptions": {
+      "zh": [
+        "认为三键加成一次就饱和——需要两步加成。",
+        "忽略乙炔的爆炸性——与空气混合遇火极易爆炸，制备需控速。"
+      ],
+      "en": [
+        "Thinking one addition saturates a triple bond: two steps are needed.",
+        "Ignoring ethyne's explosiveness: air mixtures ignite easily, so generation must be controlled."
+      ]
+    },
+    "related": ["organic.alkene", "structure.hybridization", "elements.carbon"],
+    "visual": { "kind": "molecule", "ref": "c2h2", "lab": "3d/molecular-lab" },
+    "tags": ["炔烃", "三键", "乙炔"]
+  },
+  {
+    "id": "organic.aromatic",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "芳香烃",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "芳香烃与苯", "en": "Aromatic hydrocarbons and benzene" },
+    "summary": {
+      "zh": "苯是平面正六边形、大 π 键离域结构，化学性质介于单双键之间，易取代、难加成、难氧化。",
+      "en": "Benzene is planar and hexagonal with a delocalised pi system; its chemistry lies between single and double bonds, favouring substitution over addition or oxidation."
+    },
+    "keyPoints": {
+      "zh": [
+        "苯的六个碳等价，键长介于 C—C 与 C=C 之间，不是单双键交替。",
+        "典型反应：溴代（FeBr₃ 催化）、硝化（浓硝酸/浓硫酸，50–60 ℃）、磺化。",
+        "苯环使侧链 α-H 活泼，甲苯可被 KMnO₄ 氧化为苯甲酸。"
+      ],
+      "en": [
+        "All six carbons are equivalent with bond lengths between C–C and C=C; it is not alternating single and double bonds.",
+        "Typical reactions: bromination (FeBr₃), nitration (conc. HNO₃/H₂SO₄, 50–60 °C) and sulfonation.",
+        "The ring activates benzylic hydrogens, so toluene is oxidised to benzoic acid by KMnO₄."
+      ]
+    },
+    "formulas": ["C₆H₆ + Br₂ → C₆H₅Br + HBr (FeBr₃)"],
+    "misconceptions": {
+      "zh": [
+        "认为苯能使酸性 KMnO₄ 褪色——苯环本身不被氧化，甲苯才会。",
+        "把苯的加成写成必然发生——苯难加成，需剧烈条件。"
+      ],
+      "en": [
+        "Expecting benzene to decolourise acidified KMnO₄: the ring resists oxidation, though toluene is oxidised.",
+        "Assuming addition is typical for benzene: it requires harsh conditions."
+      ]
+    },
+    "related": ["organic.hydrocarbon", "organic.isomerism", "structure.hybridization"],
+    "visual": { "kind": "molecule", "ref": "c6h6", "lab": "3d/molecular-lab" },
+    "tags": ["苯", "芳香性", "取代"]
+  },
+  {
+    "id": "organic.haloalkane",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "烃的衍生物",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "卤代烃", "en": "Haloalkanes" },
+    "summary": {
+      "zh": "C—X 键极性较强，易发生取代（水解、醇解）与消去反应，是重要的有机合成中间体。",
+      "en": "The polar C–X bond makes haloalkanes prone to substitution (hydrolysis, alcoholysis) and elimination, and they are key synthetic intermediates."
+    },
+    "keyPoints": {
+      "zh": [
+        "水解：R—X + NaOH(aq) → R—OH + NaX（加热）。",
+        "消去：R—CH₂—CH₂X + NaOH(醇) → R—CH=CH₂ + NaX + H₂O（加热）。",
+        "检验卤素：先加 NaOH 水解，再加稀硝酸酸化，最后加 AgNO₃ 看沉淀颜色。"
+      ],
+      "en": [
+        "Hydrolysis: R—X + NaOH(aq) → R—OH + NaX on heating.",
+        "Elimination: R—CH₂—CH₂X + NaOH(ethanol) → R—CH=CH₂ + NaX + H₂O on heating.",
+        "Halide test: hydrolyse with NaOH, acidify with dilute HNO₃, then add AgNO₃ and note the precipitate colour."
+      ]
+    },
+    "formulas": ["CH₃CH₂Br + NaOH → CH₃CH₂OH + NaBr"],
+    "misconceptions": {
+      "zh": [
+        "检验卤素时直接加 AgNO₃——必须先水解并酸化，否则 AgOH/Ag₂O 干扰。",
+        "把水溶液与醇溶液的消去/取代条件写反——水溶液主取代，醇溶液主消去。"
+      ],
+      "en": [
+        "Adding AgNO₃ directly: hydrolysis and acidification are needed first, otherwise AgOH interferes.",
+        "Swapping aqueous and alcoholic conditions: aqueous favours substitution, alcoholic favours elimination."
+      ]
+    },
+    "related": ["organic.alcohol", "organic.alkene", "reaction.ionic-equation"],
+    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "tags": ["卤代烃", "水解", "消去"]
+  },
+  {
+    "id": "organic.alcohol",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "烃的衍生物",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "醇", "en": "Alcohols" },
+    "summary": {
+      "zh": "含羟基 —OH，可发生取代、消去、氧化与酯化；羟基氢显弱酸性，与钠反应放出 H₂。",
+      "en": "Alcohols contain —OH and undergo substitution, elimination, oxidation and esterification; the hydroxyl hydrogen is weakly acidic and reacts with sodium to release H₂."
+    },
+    "keyPoints": {
+      "zh": [
+        "催化氧化：伯醇 → 醛，仲醇 → 酮，叔醇一般不被氧化。",
+        "消去制烯烃需浓硫酸、170 ℃；140 ℃ 时主要生成醚。",
+        "乙醇与钠反应比水缓和，说明乙醇羟基氢的活泼性弱于水。"
+      ],
+      "en": [
+        "Catalytic oxidation: primary alcohols → aldehydes, secondary → ketones, tertiary generally resist oxidation.",
+        "Elimination to alkenes needs concentrated H₂SO₄ at 170 °C; at 140 °C ethers dominate.",
+        "Ethanol reacts with sodium more gently than water, showing its O–H is less acidic than water."
+      ]
+    },
+    "formulas": ["2CH₃CH₂OH + 2Na → 2CH₃CH₂ONa + H₂↑"],
+    "misconceptions": {
+      "zh": [
+        "认为醇都能被氧化成醛——叔醇没有 α-H，通常不被氧化。",
+        "把消去温度记反——170 ℃ 消去，140 ℃ 成醚。"
+      ],
+      "en": [
+        "Expecting every alcohol to oxidise to an aldehyde: tertiary alcohols lack alpha-H and resist oxidation.",
+        "Swapping elimination temperatures: 170 °C for alkene, 140 °C for ether."
+      ]
+    },
+    "related": ["organic.aldehyde", "organic.ester", "organic.haloalkane"],
+    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "tags": ["醇", "催化氧化", "消去"]
+  },
+  {
+    "id": "organic.aldehyde",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "烃的衍生物",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "醛", "en": "Aldehydes" },
+    "summary": {
+      "zh": "含醛基 —CHO，既有氧化性又有还原性，可被银氨溶液或新制 Cu(OH)₂ 氧化。",
+      "en": "Aldehydes contain —CHO and are both oxidisable and reducible; they are oxidised by Tollens' reagent or freshly prepared Cu(OH)₂."
+    },
+    "keyPoints": {
+      "zh": [
+        "银镜反应：RCHO + 2Ag(NH₃)₂OH → RCOONH₄ + 2Ag↓ + 3NH₃ + H₂O。",
+        "与新制 Cu(OH)₂ 加热生成砖红色 Cu₂O 沉淀。",
+        "醛可被 H₂ 还原为醇，体现氧化性。"
+      ],
+      "en": [
+        "Tollens' test: RCHO + 2Ag(NH₃)₂OH → RCOONH₄ + 2Ag↓ + 3NH₃ + H₂O.",
+        "With freshly prepared Cu(OH)₂ on heating, a brick-red Cu₂O precipitate forms.",
+        "Aldehydes are reduced to alcohols by H₂, showing oxidising ability."
+      ]
+    },
+    "formulas": ["RCHO + 2Ag(NH₃)₂OH → RCOONH₄ + 2Ag↓ + 3NH₃ + H₂O"],
+    "misconceptions": {
+      "zh": [
+        "认为银镜反应是醛独有的——甲酸、甲酸盐、葡萄糖等也能发生。",
+        "把醛的还原性与「被还原」混为一谈——醛被氧化时表现还原性。"
+      ],
+      "en": [
+        "Thinking the silver mirror is unique to aldehydes: formic acid, formates and glucose also react.",
+        "Confusing 'reducing property' with 'being reduced': an aldehyde acts as a reducing agent when oxidised."
+      ]
+    },
+    "related": ["organic.alcohol", "organic.carboxylic", "organic.ester"],
+    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "tags": ["醛", "银镜反应", "氧化"]
+  },
+  {
+    "id": "organic.carboxylic",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "烃的衍生物",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "羧酸", "en": "Carboxylic acids" },
+    "summary": {
+      "zh": "含羧基 —COOH，显酸性但弱于强酸，可发生酯化；羧基中羟基氢电离，碳氧双键不被加成。",
+      "en": "Carboxylic acids contain —COOH, are acidic though weaker than strong acids, and undergo esterification; the hydroxyl H ionises while the C=O resists addition."
+    },
+    "keyPoints": {
+      "zh": [
+        "酸性：甲酸 > 乙酸 > 碳酸，故乙酸能与 Na₂CO₃ 反应放出 CO₂。",
+        "酯化：酸脱羟基、醇脱氢，浓硫酸催化并吸水。",
+        "羧基不能被 H₂ 加成，但可被强还原剂（LiAlH₄）还原为醇。"
+      ],
+      "en": [
+        "Acidity: formic > acetic > carbonic, so acetic acid releases CO₂ from Na₂CO₃.",
+        "Esterification: the acid loses —OH and the alcohol loses H, catalysed by concentrated H₂SO₄ which also removes water.",
+        "The carboxyl C=O resists H₂ addition but is reduced to an alcohol by strong reductants such as LiAlH₄."
+      ]
+    },
+    "formulas": ["CH₃COOH + CH₃CH₂OH ⇌ CH₃COOCH₂CH₃ + H₂O"],
+    "misconceptions": {
+      "zh": [
+        "认为羧酸能使石蕊变红就一定是强酸——羧酸是弱酸。",
+        "把酯化当成不可逆——酯化是可逆反应，需除水或过量醇推动。"
+      ],
+      "en": [
+        "Treating carboxylic acids as strong because they turn litmus red: they are weak acids.",
+        "Treating esterification as irreversible: it is reversible and driven by water removal or excess alcohol."
+      ]
+    },
+    "related": ["organic.ester", "reaction.ionization", "organic.aldehyde"],
+    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "tags": ["羧酸", "酸性", "酯化"]
+  },
+  {
+    "id": "organic.ester",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "烃的衍生物",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "酯与酯化反应", "en": "Esters and esterification" },
+    "summary": {
+      "zh": "羧酸与醇在浓硫酸催化下生成酯和水；酯可水解（酸性或碱性），碱性水解不可逆。",
+      "en": "Carboxylic acids and alcohols form esters and water with concentrated H₂SO₄; esters hydrolyse under acid or base, and base hydrolysis is irreversible."
+    },
+    "keyPoints": {
+      "zh": [
+        "酯化反应用「酸脱羟基、醇脱氢」标记氧原子来源。",
+        "酯的碱性水解生成羧酸盐和醇，反应彻底。",
+        "酯类多有果香，是食品香精与溶剂的重要来源。"
+      ],
+      "en": [
+        "Esterification follows 'acid loses OH, alcohol loses H', tracing the oxygen atom.",
+        "Base hydrolysis gives a carboxylate salt and an alcohol and goes to completion.",
+        "Many esters are fruity and serve as flavourings and solvents."
+      ]
+    },
+    "formulas": ["RCOOR' + NaOH → RCOONa + R'OH"],
+    "misconceptions": {
+      "zh": [
+        "认为酯化时醇脱羟基——是酸脱羟基、醇脱氢。",
+        "把酯的酸性水解与碱性水解等同——碱性水解不可逆。"
+      ],
+      "en": [
+        "Thinking the alcohol loses OH: the acid loses OH and the alcohol loses H.",
+        "Treating acid and base hydrolysis as equivalent: base hydrolysis is irreversible."
+      ]
+    },
+    "related": ["organic.carboxylic", "organic.alcohol", "lab.distillation"],
+    "visual": { "kind": "molecule", "ref": "", "lab": "3d/molecular-lab" },
+    "tags": ["酯", "酯化", "水解"]
+  },
+  {
+    "id": "organic.isomerism",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "同分异构",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "同分异构现象", "en": "Isomerism" },
+    "summary": {
+      "zh": "分子式相同而结构不同：碳骨架异构、位置异构、官能团异构，以及顺反、对映等立体异构。",
+      "en": "Same molecular formula, different structure: chain, positional and functional-group isomers, plus stereoisomers such as cis–trans and enantiomers."
+    },
+    "keyPoints": {
+      "zh": [
+        "书写同分异构体要按「碳链由长到短、支链由整到散、位置由中到边」有序枚举。",
+        "C₄H₁₀ 有 2 种，C₅H₁₂ 有 3 种，C₆H₁₄ 有 5 种。",
+        "官能团异构：醇与醚、醛与酮、羧酸与酯分子式可相同。"
+      ],
+      "en": [
+        "Enumerate systematically: longest chain first, then branch positions from centre to edge.",
+        "C₄H₁₀ has 2 isomers, C₅H₁₂ has 3, C₆H₁₄ has 5.",
+        "Functional-group isomers: alcohols/ethers, aldehydes/ketones, carboxylic acids/esters."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "漏写或重复写同分异构体——需按固定顺序枚举并去重。",
+        "认为分子式相同性质就相同——异构体性质可能差异很大。"
+      ],
+      "en": [
+        "Missing or duplicating isomers: enumerate in a fixed order and deduplicate.",
+        "Assuming identical formulas mean identical properties: isomers can differ greatly."
+      ]
+    },
+    "related": ["organic.hydrocarbon", "organic.aromatic", "organic.alkene"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["同分异构", "枚举", "立体异构"]
+  },
+  {
+    "id": "organic.polymer",
+    "subject": "chemistry",
+    "domain": "有机化学",
+    "subdomain": "高分子",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "高分子与聚合反应", "en": "Polymers and polymerisation" },
+    "summary": {
+      "zh": "加聚反应由含双键单体加成聚合，缩聚反应由双官能团单体脱去小分子聚合。",
+      "en": "Addition polymerisation links unsaturated monomers without by-products; condensation polymerisation joins bifunctional monomers with loss of small molecules."
+    },
+    "keyPoints": {
+      "zh": [
+        "加聚：聚乙烯、聚丙烯、聚苯乙烯、聚氯乙烯，链节与单体组成相同。",
+        "缩聚：涤纶（酯）、尼龙（酰胺）、酚醛树脂，伴随 H₂O 或 HCl 脱去。",
+        "高分子没有固定相对分子质量，只有平均聚合度。"
+      ],
+      "en": [
+        "Addition: polyethylene, polypropylene, polystyrene, PVC; the repeat unit has the same composition as the monomer.",
+        "Condensation: polyester (PET), nylon (polyamide), phenol-formaldehyde, with loss of H₂O or HCl.",
+        "Polymers have no single molar mass, only an average degree of polymerisation."
+      ]
+    },
+    "formulas": ["n CH₂=CH₂ → [—CH₂—CH₂—]ₙ"],
+    "misconceptions": {
+      "zh": [
+        "把缩聚也写成「只有加成」——缩聚会脱去小分子。",
+        "认为高分子是纯净物——聚合度不同，是混合物。"
+      ],
+      "en": [
+        "Describing condensation as pure addition: small molecules are eliminated.",
+        "Treating a polymer as a pure substance: varying chain lengths make it a mixture."
+      ]
+    },
+    "related": ["organic.alkene", "organic.ester", "structure.covalent-bond"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["高分子", "加聚", "缩聚"]
+  }
+]

@@ -1,0 +1,100 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 B · 让电流走起来</span>
+  <span class="hud-mid">原电池的三个条件</span>
+  <span>P<span class="num">05</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK B / P05</span>
+    <h2>缺一个条件，电流就停——到底缺哪个？</h2>
+  </div>
+  <p class="taskbar-line">目标：把「能发电」拆成可逐条检查的三件事。要做的判断：断开哪一处会立刻让电压表归零，为什么。</p>
+</section>
+
+<div class="cols-2u p05">
+  <figure class="fig p05-fig">
+    <svg class="p05-svg" viewBox="0 0 480 360" role="img" aria-label="原电池三条件示意：导线、盐桥、两种不同金属电极">
+      <!-- 溶液 -->
+      <path class="p05-sol" d="M52 150 V286 Q52 298 64 298 H166 Q178 298 178 286 V150 Z"/>
+      <path class="p05-sol cu" d="M302 150 V286 Q302 298 314 298 H416 Q428 298 428 286 V150 Z"/>
+      <!-- 烧杯轮廓 -->
+      <g class="p05-beaker">
+        <path class="vis" d="M44 134 V286 Q44 306 64 306 H166 Q186 306 186 286 V134"/>
+        <path class="vis" d="M294 134 V286 Q294 306 314 306 H416 Q436 306 436 286 V134"/>
+      </g>
+      <!-- 导线（含断点标记） -->
+      <path class="p05-wire" d="M115 134 V76 H365 V134"/>
+      <path class="p05-wire-flow" d="M115 134 V76 H365 V134"/>
+      <g class="p05-gap-wire"><circle cx="240" cy="76" r="7"/><path d="M233 69 L247 83 M247 69 L233 83"/></g>
+      <!-- 盐桥（含断点标记） -->
+      <path class="p05-bridge" d="M115 226 Q115 118 240 118 Q365 118 365 226"/>
+      <g class="p05-gap-bridge"><circle cx="240" cy="118" r="7"/><path d="M233 111 L247 125 M247 111 L233 125"/></g>
+      <!-- 电极 -->
+      <rect class="p05-plate zn" x="104" y="134" width="22" height="150" fill="#2b2a28"/>
+      <rect class="p05-plate p05-cu-plate" x="354" y="134" width="22" height="150" fill="#3a2a20"/>
+      <text class="p05-lb mono" x="115" y="300" text-anchor="middle">Zn</text>
+      <text class="p05-lb mono" x="365" y="300" text-anchor="middle" data-cu-label="Cu">Cu</text>
+      <!-- 电压表 -->
+      <rect class="p05-meter" x="218" y="54" width="44" height="44" rx="4" fill="#1b1917"/>
+      <rect class="p05-screen" x="226" y="64" width="28" height="12"/>
+      <text class="p05-lb mono" x="240" y="132" text-anchor="middle" font-size="9">V</text>
+      <!-- 状态 -->
+      <text class="p05-state mono" x="240" y="340" text-anchor="middle">回路闭合 · 有电流</text>
+    </svg>
+    <figcaption class="fig-cap">
+      <b>三条件检查台</b>
+      <span>点右侧任意一条把它拆掉</span>
+    </figcaption>
+  </figure>
+
+  <div class="p05-side">
+    <div class="card">
+      <h3>构成原电池的三个条件</h3>
+      <div id="conds"></div>
+      <p class="p05-note mono" id="verdict">三条都在位：外电路闭合、离子能走、两极不同。</p>
+    </div>
+    <div class="card p05-cmp">
+      <h3>拆掉之后</h3>
+      <p id="why">此时电子仍想从锌流向铜，但电荷无法在溶液侧平衡，反应被迫停下。</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P05</b> · 原电池三条件</span>
+  <span class="mono">外电路闭合 · 电解质溶液（或盐桥）· 两个活泼性不同的电极</span>
+</footer>
+
+<style>
+.p05-svg{width:100%;height:auto;max-height:min(44vh,392px);display:block}
+.p05-beaker .vis{fill:none;stroke:var(--accent);stroke-width:1;opacity:.85;
+  filter:drop-shadow(0 0 6px rgba(250,204,21,.3))}
+.p05-sol{fill:rgba(120,150,170,.10);stroke:none}
+.p05-sol.cu{fill:rgba(30,90,190,.20)}
+.p05-wire{fill:none;stroke:#6b6b6b;stroke-width:1.6}
+.p05-wire-flow{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:2 14;opacity:0;
+  transition:opacity .2s}
+.p05-svg.live .p05-wire-flow{opacity:.95;animation:p05dash 1.05s linear infinite}
+@keyframes p05dash{to{stroke-dashoffset:-32}}
+.p05-bridge{fill:none;stroke:#a8a29e;stroke-width:1.2}
+.p05-plate{stroke:#a8a29e;stroke-width:1}
+.p05-meter{stroke:#a8a29e;stroke-width:1}
+.p05-screen{fill:rgba(250,204,21,.85);filter:drop-shadow(0 0 5px rgba(250,204,21,.5))}
+.p05-lb{font-size:9.5px;fill:var(--ink-3);letter-spacing:.1em}
+.p05-state{font-size:10px;letter-spacing:.16em;fill:var(--accent)}
+.p05-gap-wire,.p05-gap-bridge{display:none}
+.p05-gap-wire circle,.p05-gap-bridge circle{fill:#0a0a0a;stroke:#c9a227;stroke-width:1}
+.p05-gap-wire path,.p05-gap-bridge path{stroke:#c9a227;stroke-width:1.4}
+.p05-svg.no-wire .p05-gap-wire{display:block}
+.p05-svg.no-wire .p05-wire{stroke-dasharray:5 6;opacity:.35}
+.p05-svg.no-bridge .p05-gap-bridge{display:block}
+.p05-svg.no-bridge .p05-bridge{opacity:.28;stroke-dasharray:6 9}
+/* 两极同种金属：把铜板改成与锌板同色、标签也改 */
+.p05-svg.same .p05-cu-plate{fill:#2b2a28}
+.p05-svg.same .p05-lb[data-cu-label]{fill:#52525b}
+.p05-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p05-cmp{padding:11px 14px}
+.p05-note{font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink-3);margin:10px 0 0}
+.p05-note[data-state="off"]{color:#c9a227}
+</style>

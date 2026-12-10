@@ -1,0 +1,84 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务地图 · 交付物时间线</span>
+  <span class="hud-mid">六份记录</span>
+  <span>P<span class="num">02</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="lead-row">
+  <div>
+    <p class="kicker">Task map · 从船尾到船首</p>
+    <h2>六份交付物，一条时间线</h2>
+  </div>
+  <p class="note">本页不列知识点，也没有公式<br>知识点在你做到那一步时才出现</p>
+</section>
+
+<div class="map-figure">
+  <svg class="map-svg" viewBox="0 0 1120 320" role="img" aria-label="船体剖面任务时间线，A 到 F 六个节点">
+    <text class="tag" x="140" y="126">STERN 船尾</text>
+    <text class="tag" x="1046" y="126" text-anchor="end">BOW 船首</text>
+
+    <path class="hull" d="M 150,140 L 966,140 C 1010,142 1046,156 1062,172 L 1032,222 C 1018,236 996,246 972,246 L 178,246 C 156,246 142,232 140,212 L 136,158 C 136,146 142,140 150,140 Z"/>
+
+    <!-- 舱壁 -->
+    <line class="frame" x1="186" y1="146" x2="186" y2="240"/>
+    <line class="frame" x1="338" y1="146" x2="338" y2="240"/>
+    <line class="frame" x1="490" y1="146" x2="490" y2="240"/>
+    <line class="frame" x1="642" y1="146" x2="642" y2="240"/>
+    <line class="frame" x1="794" y1="146" x2="794" y2="240"/>
+    <line class="frame" x1="946" y1="146" x2="946" y2="240"/>
+
+    <!-- 时间轴（龙骨线） -->
+    <line class="axis" x1="150" y1="193" x2="1020" y2="193"/>
+    <path class="axis" d="M 1020,193 L 1006,187 M 1020,193 L 1006,199" fill="none"/>
+    <line class="tick" x1="186" y1="246" x2="186" y2="254"/>
+    <line class="tick" x1="338" y1="246" x2="338" y2="254"/>
+    <line class="tick" x1="490" y1="246" x2="490" y2="254"/>
+    <line class="tick" x1="642" y1="246" x2="642" y2="254"/>
+    <line class="tick" x1="794" y1="246" x2="794" y2="254"/>
+    <line class="tick" x1="946" y1="246" x2="946" y2="254"/>
+
+    <g class="node" data-node="A" tabindex="0" role="button" aria-label="任务A 拆开一节电池">
+      <circle class="disc" cx="186" cy="193" r="16"/>
+      <text class="letter" x="186" y="193">A</text>
+      <text class="nm" x="186" y="284">拆电池</text>
+      <text class="pg" x="186" y="300">P03</text>
+    </g>
+    <g class="node" data-node="B" tabindex="0" role="button" aria-label="任务B 让电流走起来">
+      <circle class="disc" cx="338" cy="193" r="16"/>
+      <text class="letter" x="338" y="193">B</text>
+      <text class="nm" x="338" y="284">让电流走起来</text>
+      <text class="pg" x="338" y="300">P04–P06</text>
+    </g>
+    <g class="node" data-node="C" tabindex="0" role="button" aria-label="任务C 把铜镀上去">
+      <circle class="disc" cx="490" cy="193" r="16"/>
+      <text class="letter" x="490" y="193">C</text>
+      <text class="nm" x="490" y="284">镀铜</text>
+      <text class="pg" x="490" y="300">P07–P09</text>
+    </g>
+    <g class="node" data-node="D" tabindex="0" role="button" aria-label="任务D 拆开海水">
+      <circle class="disc" cx="642" cy="193" r="16"/>
+      <text class="letter" x="642" y="193">D</text>
+      <text class="nm" x="642" y="284">拆海水</text>
+      <text class="pg" x="642" y="300">P10–P11</text>
+    </g>
+    <g class="node" data-node="E" tabindex="0" role="button" aria-label="任务E 船体为什么烂了">
+      <circle class="disc" cx="794" cy="193" r="16"/>
+      <text class="letter" x="794" y="193">E</text>
+      <text class="nm" x="794" y="284">锈从哪来</text>
+      <text class="pg" x="794" y="300">P12–P14</text>
+    </g>
+    <g class="node" data-node="F" tabindex="0" role="button" aria-label="任务F 防腐方案竞标">
+      <circle class="disc" cx="946" cy="193" r="16"/>
+      <text class="letter" x="946" y="193">F</text>
+      <text class="nm" x="946" y="284">竞标方案</text>
+      <text class="pg" x="946" y="300">P15–P19</text>
+    </g>
+  </svg>
+  <p class="map-cap">点击任一节点 // 每个节点只回答三件事：目标、交付物、要做的判断 · 也可直接按 A–F</p>
+</div>
+
+<section class="detail" id="card" aria-live="polite"></section>
+
+<footer class="foot">
+  <b>P02 / 19</b> · 任务地图 · 6 份交付物 · 页序 A→F 不可跳 · 知识点按需出现
+</footer>

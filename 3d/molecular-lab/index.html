@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>高中化学 3D 分子与晶体 · 交互实验台</title>
+<script src="vendor/3Dmol-min.js"></script>
+<style>
+  :root {
+    --bg: #0b0f18;
+    --panel: #131a27;
+    --panel-2: #1b2434;
+    --line: #263248;
+    --text: #e6edf7;
+    --muted: #8b9bb4;
+    --accent: #4ea1ff;
+    --accent-2: #35d0a5;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+    display: grid;
+    grid-template-columns: 268px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "brand brand" "side stage";
+    height: 100vh;
+    overflow: hidden;
+  }
+  /* ---- 顶栏 ---- */
+  .brand {
+    grid-area: brand;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: linear-gradient(90deg, #101827, #0e1622);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand h1 { font-size: 15px; margin: 0; font-weight: 600; letter-spacing: .5px; }
+  .brand .tag {
+    font-size: 11px; color: var(--accent-2);
+    border: 1px solid rgba(53,208,165,.35);
+    background: rgba(53,208,165,.08);
+    padding: 2px 8px; border-radius: 99px;
+  }
+  .brand .spacer { flex: 1; }
+  .brand .hint { font-size: 11.5px; color: var(--muted); }
+
+  /* ---- 侧栏 ---- */
+  aside {
+    grid-area: side;
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+    padding: 10px 10px 24px;
+  }
+  aside::-webkit-scrollbar { width: 8px; }
+  aside::-webkit-scrollbar-thumb { background: #2a364d; border-radius: 8px; }
+  .grp { margin: 14px 0 6px; font-size: 11px; color: var(--muted); letter-spacing: 2px; }
+  .item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border-radius: 8px; cursor: pointer;
+    font-size: 13.5px; border: 1px solid transparent; margin-bottom: 2px;
+  }
+  .item:hover { background: var(--panel-2); }
+  .item.active {
+    background: rgba(78,161,255,.13);
+    border-color: rgba(78,161,255,.45);
+    color: #cfe4ff;
+  }
+  .item .f { font-size: 11px; color: var(--muted); font-family: Consolas, monospace; }
+  .item.active .f { color: #8fc2ff; }
+
+  /* ---- 舞台 ---- */
+  main { grid-area: stage; position: relative; display: flex; flex-direction: column; min-width: 0; }
+  #viewer { flex: 1; position: relative; background: radial-gradient(circle at 50% 40%, #16202f, #0b0f18 70%); }
+  #viewer canvas { display: block; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel);
+  }
+  .btn {
+    font: inherit; font-size: 12.5px; color: var(--text);
+    background: var(--panel-2); border: 1px solid var(--line);
+    padding: 6px 12px; border-radius: 7px; cursor: pointer;
+    transition: .12s;
+  }
+  .btn:hover { border-color: #3a4c6b; }
+  .btn.on { background: rgba(78,161,255,.18); border-color: rgba(78,161,255,.6); color: #cfe4ff; }
+  .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+
+  .info {
+    position: absolute; left: 16px; bottom: 16px; max-width: 420px;
+    background: rgba(19,26,39,.92); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px; backdrop-filter: blur(6px);
+  }
+  .info h2 { margin: 0 0 4px; font-size: 15px; }
+  .info .meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-family: Consolas, monospace; }
+  .info .note { font-size: 12.5px; line-height: 1.6; color: #c2cfe1; }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; }
+  @media (max-width: 860px) {
+    body { grid-template-columns: 1fr; grid-template-areas: "brand" "stage" "side"; grid-template-rows: auto 1fr auto; }
+    aside { max-height: 30vh; border-right: none; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <h1>高中化学 3D 分子与晶体 · 交互实验台</h1>
+    <span class="tag" id="engineTag">3Dmol.js</span>
+    <span class="spacer"></span>
+    <span class="hint">拖动旋转 · 滚轮缩放 · 右键平移</span>
+  </div>
+
+  <aside>
+    <div class="grp">无机分子</div>
+    <div id="list-inorganic"></div>
+    <div class="grp">有机分子</div>
+    <div id="list-organic"></div>
+    <div class="grp">晶体结构</div>
+    <div id="list-crystal"></div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <button class="btn" data-style="ballstick">球棍模型</button>
+      <button class="btn" data-style="stick">棍状</button>
+      <button class="btn" data-style="sphere">空间填充</button>
+      <button class="btn" data-style="line">线框</button>
+      <span class="sep"></span>
+      <button class="btn" id="btnSpin">自动旋转</button>
+      <button class="btn" id="btnLabel">元素标签</button>
+      <button class="btn" id="btnCell">晶胞框</button>
+      <button class="btn" id="btnBig">扩展 2×2×2</button>
+      <span class="sep"></span>
+      <button class="btn" id="btnReset">重置视角</button>
+    </div>
+    <div id="viewer"><div class="loading" id="loading">正在加载结构…</div></div>
+    <div class="info" id="info" style="display:none">
+      <h2 id="iName">—</h2>
+      <div class="meta" id="iMeta">—</div>
+      <div class="note" id="iNote"></div>
+    </div>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+
+  const viewerEl = document.getElementById("viewer");
+  const loadingEl = document.getElementById("loading");
+  const infoEl = document.getElementById("info");
+  let viewer = null;
+  let manifest = null;
+  let current = null;       // 当前条目
+  let currentStyle = "ballstick";
+  let spinning = false;
+  let showLabel = false;
+  let showCell = true;
+  let useBig = false;
+
+  const STYLES = {
+    ballstick: { stick: { radius: 0.13 }, sphere: { scale: 0.26 } },
+    stick:     { stick: { radius: 0.16 } },
+    sphere:    { sphere: { scale: 1.0 } },
+    line:      { line: { linewidth: 2.0 } }
+  };
+
+  // 晶体按「球堆积」呈现：不画化学键，避免把离子晶体误读成分子
+  const CRYSTAL_STYLES = {
+    ballstick: { sphere: { scale: 0.55 } },
+    stick:     { sphere: { scale: 0.55 } },
+    sphere:    { sphere: { scale: 1.0 } },
+    line:      { line: { linewidth: 2.0 } }
+  };
+
+  function styleFor(entry) {
+    if (entry && entry.group === "晶体") {
+      if (entry.bonded) {
+        // 共价/分子晶体：必须显示化学键，否则看不出骨架
+        return currentStyle === "line"
+          ? { line: { linewidth: 2.0 } }
+          : { stick: { radius: 0.10 }, sphere: { scale: 0.20 } };
+      }
+      return CRYSTAL_STYLES[currentStyle];
+    }
+    return STYLES[currentStyle];
+  }
+
+  // 晶体按离子/原子半径区分大小（单位 Å），避免 Na⁺ 与 Cl⁻ 看起来一样大
+  const CRYSTAL_RADII = { Na: 1.02, Cl: 1.81, C: 0.77, Cu: 1.28, O: 1.40 };
+
+  function applyCrystalRadii(entry) {
+    if (!entry || entry.group !== "晶体" || entry.bonded || currentStyle === "line") return;
+    const els = new Set(viewer.selectedAtoms({}).map(function (a) { return a.elem; }));
+    els.forEach(function (el) {
+      const r = CRYSTAL_RADII[el];
+      if (r) viewer.setStyle({ elem: el }, { sphere: { radius: r, scale: 1.0 } });
+    });
+  }
+
+  function ensureViewer() {
+    if (viewer) return viewer;
+    viewer = $3Dmol.createViewer(viewerEl, {
+      backgroundColor: "rgba(0,0,0,0)",
+      antialias: true,
+      preserveDrawingBuffer: true
+    });
+    window.__chemViewer = viewer;   // 便于调试与截图验证
+    return viewer;
+  }
+
+  function applyStyle() {
+    if (!viewer) return;
+    viewer.setStyle({}, styleFor(current));
+    applyCrystalRadii(current);
+    if (showLabel && current && current.group !== "晶体") {
+      const atoms = viewer.selectedAtoms({});
+      atoms.forEach(function (a, i) {
+        viewer.addLabel(a.elem, {
+          position: a, fontSize: 11, fontColor: "#e6edf7",
+          backgroundColor: "rgba(20,28,42,.75)", backgroundOpacity: 0.85, borderThickness: 0
+        });
+      });
+    }
+    viewer.render();
+  }
+
+  function renderEntry(entry) {
+    current = entry;
+    ensureViewer();
+    viewer.removeAllLabels();
+    viewer.removeAllShapes();
+    viewer.removeAllSurfaces();
+    viewer.clear();
+    loadingEl.style.display = "block";
+    loadingEl.textContent = "正在加载 " + entry.name + " …";
+
+    // 共价/分子晶体用带显式键表的 SDF；离子/金属晶体用 CIF 球堆积
+    const isCrystal = entry.group === "晶体";
+    const sdfFile = isCrystal && entry.bonded ? (useBig && entry.sdfBig ? entry.sdfBig : entry.sdf) : null;
+    const srcFile = sdfFile || (isCrystal && useBig && entry.bigFile ? entry.bigFile : entry.file);
+    fetch(srcFile).then(function (r) { return r.text(); }).then(function (text) {
+      const fmt = sdfFile ? "sdf" : (isCrystal ? "cif" : "sdf");
+      const model = viewer.addModel(text, fmt);
+      viewer.setStyle({}, styleFor(entry));
+      applyCrystalRadii(entry);
+
+      if (showLabel && entry.group !== "晶体") {
+        viewer.selectedAtoms({}).forEach(function (a) {
+          viewer.addLabel(a.elem, {
+            position: a, fontSize: 11, fontColor: "#e6edf7",
+            backgroundColor: "rgba(20,28,42,.75)", backgroundOpacity: 0.85, borderThickness: 0
+          });
+        });
+      }
+      if (showCell && entry.group === "晶体") {
+        try { viewer.addUnitCell(model); } catch (e) { /* 无晶胞信息时忽略 */ }
+      }
+      viewer.zoomTo();
+      if (entry.group === "晶体" && !entry.bonded) {
+        // 离子/金属晶体：斜视角能同时看到三条棱，避免正对某轴看成「一条条链」
+        viewer.rotate(22, "x", 0);
+        viewer.rotate(-32, "y", 0);
+        viewer.zoom(0.82);
+      } else if (entry.slug === "graphite") {
+        // 石墨要「侧着看」才能看出层与层是分开的
+        viewer.rotate(62, "x", 0);
+        viewer.rotate(-16, "y", 0);
+        viewer.zoom(0.9);
+      }
+      viewer.render();
+      loadingEl.style.display = "none";
+
+      document.getElementById("iName").textContent = entry.name;
+      const bits = [entry.formula];
+      if (entry.atoms) bits.push(entry.atoms + " 个原子");
+      if (entry.group === "晶体" && entry.kind) bits.push(entry.kind);
+      if (entry.group === "晶体" && entry.cell) bits.push("a=" + entry.cell[0] + " Å");
+      document.getElementById("iMeta").textContent = bits.join(" · ");
+      document.getElementById("iNote").textContent = entry.note || "";
+      infoEl.style.display = "block";
+
+      document.querySelectorAll(".item").forEach(function (el) {
+        el.classList.toggle("active", el.dataset.slug === entry.slug);
+      });
+    }).catch(function (err) {
+      loadingEl.textContent = "加载失败：" + err.message;
+    });
+  }
+
+  function makeItem(entry) {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.dataset.slug = entry.slug;
+    div.innerHTML = '<span>' + entry.name + '</span><span class="f">' + entry.formula + '</span>';
+    div.addEventListener("click", function () { renderEntry(entry); });
+    return div;
+  }
+
+  function boot() {
+    fetch("manifest.json").then(function (r) { return r.json(); }).then(function (m) {
+      manifest = m;
+      const inorg = (m.molecules || []).filter(function (x) { return x.group === "无机"; });
+      const org   = (m.molecules || []).filter(function (x) { return x.group === "有机"; });
+      const cry   = (m.crystals || []);
+
+      const li = document.getElementById("list-inorganic");
+      const lo = document.getElementById("list-organic");
+      const lc = document.getElementById("list-crystal");
+      inorg.forEach(function (e) { li.appendChild(makeItem(e)); });
+      org.forEach(function (e) { lo.appendChild(makeItem(e)); });
+      cry.forEach(function (e) { lc.appendChild(makeItem(e)); });
+
+      document.getElementById("engineTag").textContent =
+        "3Dmol " + ($3Dmol ? $3Dmol.version || "3.0.0" : "?");
+
+      const first = (m.molecules || [])[0] || cry[0];
+      if (first) renderEntry(first);
+      else loadingEl.textContent = "没有可用结构";
+    }).catch(function (err) {
+      loadingEl.textContent = "清单读取失败：" + err.message;
+    });
+  }
+
+  // ---- 工具栏 ----
+  document.querySelectorAll("[data-style]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentStyle = btn.dataset.style;
+      document.querySelectorAll("[data-style]").forEach(function (b) {
+        b.classList.toggle("on", b === btn);
+      });
+      applyStyle();
+    });
+  });
+  document.querySelector('[data-style="ballstick"]').classList.add("on");
+  document.getElementById("btnCell").classList.add("on");
+
+  document.getElementById("btnSpin").addEventListener("click", function () {
+    spinning = !spinning;
+    this.classList.toggle("on", spinning);
+    if (!viewer) return;
+    spinning ? viewer.spin("y") : viewer.spin(false);
+  });
+
+  document.getElementById("btnLabel").addEventListener("click", function () {
+    showLabel = !showLabel;
+    this.classList.toggle("on", showLabel);
+    if (current) renderEntry(current);
+  });
+
+  document.getElementById("btnCell").addEventListener("click", function () {
+    showCell = !showCell;
+    this.classList.toggle("on", showCell);
+    if (current) renderEntry(current);
+  });
+
+  document.getElementById("btnBig").addEventListener("click", function () {
+    useBig = !useBig;
+    this.classList.toggle("on", useBig);
+    if (current) renderEntry(current);
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function () {
+    if (!viewer) return;
+    viewer.zoomTo();
+    viewer.render();
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

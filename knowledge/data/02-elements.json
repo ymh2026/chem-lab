@@ -1,0 +1,458 @@
+[
+  {
+    "id": "elements.halogen",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "卤族元素",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "卤素性质的递变", "en": "Trends in halogen properties" },
+    "summary": {
+      "zh": "从 F 到 I，原子半径增大、氧化性减弱、氢化物稳定性下降、氢卤酸酸性增强。",
+      "en": "From F to I, atomic radius increases, oxidising power decreases, hydrogen halides become less stable and hydrohalic acids stronger."
+    },
+    "keyPoints": {
+      "zh": [
+        "氧化性：F₂ > Cl₂ > Br₂ > I₂，因此前者的卤素单质能把后者从卤化物中置换出来。",
+        "氢化物稳定性：HF > HCl > HBr > HI；水溶液酸性：HF < HCl < HBr < HI（与稳定性相反）。",
+        "AgX 沉淀颜色：AgCl 白、AgBr 淡黄、AgI 黄，可用于鉴别卤离子。"
+      ],
+      "en": [
+        "Oxidising power: F₂ > Cl₂ > Br₂ > I₂, so a halogen displaces the halide of any element below it.",
+        "Hydride stability HF > HCl > HBr > HI, but aqueous acidity HF < HCl < HBr < HI (opposite trend).",
+        "AgX precipitate colours: AgCl white, AgBr pale yellow, AgI yellow, used to identify halides."
+      ]
+    },
+    "formulas": ["Cl₂ + 2NaBr → 2NaCl + Br₂"],
+    "misconceptions": {
+      "zh": [
+        "把氢化物稳定性与氢卤酸酸性混为一谈——两者趋势相反。",
+        "认为 HF 是强酸——它是弱酸，因 H—F 键能大且氢键强。"
+      ],
+      "en": [
+        "Confusing hydride stability with hydrohalic acid strength: the trends run opposite.",
+        "Treating HF as a strong acid: it is weak because of the strong H–F bond and hydrogen bonding."
+      ]
+    },
+    "related": ["elements.chlorine", "structure.periodic-trend", "reaction.ionic-equation"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["卤素", "氧化性", "置换"]
+  },
+  {
+    "id": "elements.chlorine",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "卤族元素",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "氯及其化合物", "en": "Chlorine and its compounds" },
+    "summary": {
+      "zh": "氯气黄绿色、强氧化性，与水、碱反应生成盐酸与次氯酸盐，是消毒与漂白的化学基础。",
+      "en": "Chlorine is a yellow-green strong oxidiser; with water and alkali it forms hydrochloric acid and hypochlorite, the basis of disinfection and bleaching."
+    },
+    "keyPoints": {
+      "zh": [
+        "Cl₂ + H₂O ⇌ HCl + HClO，HClO 见光分解：2HClO → 2HCl + O₂↑。",
+        "Cl₂ + 2NaOH → NaCl + NaClO + H₂O，工业制漂白液；与石灰乳制漂白粉。",
+        "实验室用 MnO₂ 与浓盐酸加热制氯气，需除 HCl（饱和食盐水）、干燥（浓硫酸）、尾气吸收（NaOH）。"
+      ],
+      "en": [
+        "Cl₂ + H₂O ⇌ HCl + HClO; HClO decomposes in light: 2HClO → 2HCl + O₂↑.",
+        "Cl₂ + 2NaOH → NaCl + NaClO + H₂O gives bleaching solution; with lime milk it gives bleaching powder.",
+        "In the lab, MnO₂ with concentrated HCl on heating gives Cl₂; remove HCl with saturated brine, dry with concentrated H₂SO₄, absorb tail gas with NaOH."
+      ]
+    },
+    "formulas": ["MnO₂ + 4HCl(浓) → MnCl₂ + Cl₂↑ + 2H₂O"],
+    "misconceptions": {
+      "zh": [
+        "把漂白性归给 Cl₂ 本身——实际起漂白作用的是 HClO 或 ClO⁻。",
+        "认为干燥的氯气能漂白——干燥 Cl₂ 不能，必须有水生成 HClO。"
+      ],
+      "en": [
+        "Attributing bleaching to Cl₂ itself: HClO or ClO⁻ does the bleaching.",
+        "Expecting dry chlorine to bleach: water is required to form HClO."
+      ]
+    },
+    "related": ["elements.halogen", "elements.gas-prep", "lab.apparatus"],
+    "visual": { "kind": "apparatus", "ref": "cl2", "lab": "viz/cl2" },
+    "tags": ["氯气", "漂白", "次氯酸"]
+  },
+  {
+    "id": "elements.sulfur",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "氧族元素",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "硫及其化合物", "en": "Sulfur and its compounds" },
+    "summary": {
+      "zh": "SO₂ 既有还原性又有氧化性，是形成酸雨的主要前体；浓硫酸具有吸水性、脱水性与强氧化性。",
+      "en": "SO₂ is both reducing and oxidising and is a major acid-rain precursor; concentrated sulfuric acid is hygroscopic, dehydrating and strongly oxidising."
+    },
+    "keyPoints": {
+      "zh": [
+        "SO₂ + H₂O ⇌ H₂SO₃（弱酸、可逆）；SO₂ 可使品红褪色，加热恢复。",
+        "2SO₂ + O₂ ⇌ 2SO₃ 是接触法制硫酸的关键一步，用 V₂O₅ 催化。",
+        "浓硫酸与 Cu 加热反应生成 SO₂，体现强氧化性；常温下使 Fe、Al 钝化。"
+      ],
+      "en": [
+        "SO₂ + H₂O ⇌ H₂SO₃ (weak, reversible); SO₂ decolourises magenta dye and the colour returns on heating.",
+        "2SO₂ + O₂ ⇌ 2SO₃ is the key step in contact-process sulfuric acid, catalysed by V₂O₅.",
+        "Hot concentrated H₂SO₄ with Cu gives SO₂ (strong oxidation); at room temperature it passivates Fe and Al."
+      ]
+    },
+    "formulas": ["Cu + 2H₂SO₄(浓) → CuSO₄ + SO₂↑ + 2H₂O"],
+    "misconceptions": {
+      "zh": [
+        "把 SO₂ 的漂白与 HClO 混为一谈——SO₂ 是化合漂白、可逆，HClO 是氧化漂白、不可逆。",
+        "认为稀硫酸也有强氧化性——稀硫酸的氧化性来自 H⁺，不是 S。"
+      ],
+      "en": [
+        "Confusing SO₂ bleaching with HClO: SO₂ bleaching is reversible combination, HClO is irreversible oxidation.",
+        "Assuming dilute H₂SO₄ is strongly oxidising: its oxidising power comes from H⁺, not sulfur."
+      ]
+    },
+    "related": ["reaction.redox", "reaction.equilibrium", "lab.error-analysis"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["硫", "二氧化硫", "浓硫酸"]
+  },
+  {
+    "id": "elements.nitrogen",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "氮族元素",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "氮及其化合物", "en": "Nitrogen and its compounds" },
+    "summary": {
+      "zh": "N₂ 键能极大而稳定；NH₃ 是弱碱与重要化工原料；硝酸具有强氧化性，浓、稀产物不同。",
+      "en": "N₂ is inert due to its huge bond energy; NH₃ is a weak base and key feedstock; nitric acid is strongly oxidising with different products when concentrated or dilute."
+    },
+    "keyPoints": {
+      "zh": [
+        "N₂ + 3H₂ ⇌ 2NH₃（哈伯法），高温高压铁催化，是可逆放热反应。",
+        "NH₃ 与水形成一水合氨，NH₃·H₂O ⇌ NH₄⁺ + OH⁻，使溶液显碱性。",
+        "Cu 与浓硝酸生成 NO₂，与稀硝酸生成 NO；硝酸见光或受热分解。"
+      ],
+      "en": [
+        "N₂ + 3H₂ ⇌ 2NH₃ (Haber process), high pressure and temperature over iron, reversible and exothermic.",
+        "NH₃ with water forms NH₃·H₂O ⇌ NH₄⁺ + OH⁻, giving an alkaline solution.",
+        "Cu with concentrated HNO₃ gives NO₂, with dilute HNO₃ gives NO; HNO₃ decomposes in light or on heating."
+      ]
+    },
+    "formulas": ["4NH₃ + 5O₂ → 4NO + 6H₂O (催化氧化)"],
+    "misconceptions": {
+      "zh": [
+        "认为 N₂ 很活泼——它是双原子分子中最稳定的之一，原因是 N≡N 键能极高。",
+        "把浓硝酸与稀硝酸的产物写反——浓→NO₂，稀→NO。"
+      ],
+      "en": [
+        "Thinking N₂ is reactive: it is among the most inert diatomics because of its very high N≡N bond energy.",
+        "Swapping the products of concentrated and dilute HNO₃: concentrated → NO₂, dilute → NO."
+      ]
+    },
+    "related": ["elements.gas-prep", "reaction.equilibrium", "reaction.le-chatelier"],
+    "visual": { "kind": "molecule", "ref": "nh3", "lab": "3d/molecular-lab" },
+    "tags": ["氮", "氨", "硝酸"]
+  },
+  {
+    "id": "elements.iron",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "过渡金属",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "铁及其化合物", "en": "Iron and its compounds" },
+    "summary": {
+      "zh": "铁有 +2、+3 两种常见价态，Fe²⁺ 易被氧化为 Fe³⁺，Fe³⁺ 遇 SCN⁻ 显血红色。",
+      "en": "Iron shows +2 and +3 states; Fe²⁺ is easily oxidised to Fe³⁺, and Fe³⁺ gives a blood-red colour with SCN⁻."
+    },
+    "keyPoints": {
+      "zh": [
+        "Fe + 2FeCl₃ → 3FeCl₂，说明 Fe³⁺ 能氧化 Fe。",
+        "Fe²⁺ 还原性：2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻；检验 Fe²⁺ 先加 KSCN 不变红，再加氯水变红。",
+        "Fe³⁺ 水解显酸性，配制溶液需加盐酸抑制水解。"
+      ],
+      "en": [
+        "Fe + 2FeCl₃ → 3FeCl₂ shows Fe³⁺ can oxidise Fe.",
+        "Fe²⁺ is reducing: 2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻; test Fe²⁺ by adding KSCN (no red) then chlorine water (turns red).",
+        "Fe³⁺ hydrolyses to give an acidic solution; add HCl when preparing solutions to suppress hydrolysis."
+      ]
+    },
+    "formulas": ["Fe³⁺ + 3SCN⁻ ⇌ Fe(SCN)₃ (血红色)"],
+    "misconceptions": {
+      "zh": [
+        "认为 Fe³⁺ 与 KSCN 生成沉淀——生成的是可溶性配合物，溶液变红而非沉淀。",
+        "把 Fe₃O₄ 当成 Fe₂O₃·FeO 的简单混合物——它是具有反尖晶石结构的单一化合物。"
+      ],
+      "en": [
+        "Expecting a precipitate from Fe³⁺ and SCN⁻: a soluble complex forms, turning the solution red.",
+        "Treating Fe₃O₄ as a simple Fe₂O₃·FeO mixture: it is a single compound with an inverse spinel structure."
+      ]
+    },
+    "related": ["reaction.redox", "electro.corrosion", "elements.metal-activity"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["铁", "Fe2+", "Fe3+", "检验"]
+  },
+  {
+    "id": "elements.aluminum",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "主族金属",
+    "levels": ["高中", "A-Level", "IB"],
+    "title": { "zh": "铝及其化合物", "en": "Aluminium and its compounds" },
+    "summary": {
+      "zh": "铝是两性金属，Al₂O₃ 与 Al(OH)₃ 既能与酸又能与强碱反应，是两性物质的典型代表。",
+      "en": "Aluminium is amphoteric: Al₂O₃ and Al(OH)₃ react with both acids and strong bases, the classic amphoteric examples."
+    },
+    "keyPoints": {
+      "zh": [
+        "Al₂O₃ + 6H⁺ → 2Al³⁺ + 3H₂O；Al₂O₃ + 2OH⁻ + 3H₂O → 2[Al(OH)₄]⁻。",
+        "Al(OH)₃ 是弱电解质，既能溶于强酸也能溶于强碱，可用来区分 Al³⁺ 与 Mg²⁺。",
+        "铝表面致密氧化膜使其耐腐蚀；铝热反应 2Al + Fe₂O₃ → Al₂O₃ + 2Fe 可用于焊接。"
+      ],
+      "en": [
+        "Al₂O₃ + 6H⁺ → 2Al³⁺ + 3H₂O; Al₂O₃ + 2OH⁻ + 3H₂O → 2[Al(OH)₄]⁻.",
+        "Al(OH)₃ is a weak electrolyte soluble in both strong acid and strong base, used to distinguish Al³⁺ from Mg²⁺.",
+        "A dense oxide film protects aluminium; the thermite reaction 2Al + Fe₂O₃ → Al₂O₃ + 2Fe is used in welding."
+      ]
+    },
+    "formulas": ["Al³⁺ + 3NH₃·H₂O → Al(OH)₃↓ + 3NH₄⁺"],
+    "misconceptions": {
+      "zh": [
+        "认为铝不与碱反应——铝能与强碱溶液反应放出 H₂。",
+        "用 NaOH 沉淀 Al³⁺ 来制备 Al(OH)₃——过量碱会使其溶解，应改用氨水。"
+      ],
+      "en": [
+        "Thinking aluminium does not react with alkali: it reacts with strong base to release H₂.",
+        "Precipitating Al³⁺ with NaOH: excess base dissolves the precipitate; use ammonia instead."
+      ]
+    },
+    "related": ["reaction.ionic-equation", "elements.metal-activity", "electro.plating"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["铝", "两性", "铝热反应"]
+  },
+  {
+    "id": "elements.sodium",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "碱金属",
+    "levels": ["初中", "高中", "A-Level", "IB"],
+    "title": { "zh": "钠及其化合物", "en": "Sodium and its compounds" },
+    "summary": {
+      "zh": "钠极活泼，与水剧烈反应生成 NaOH 与 H₂；Na₂O₂ 是强氧化剂，与水和 CO₂ 反应放出 O₂。",
+      "en": "Sodium is highly reactive, reacting vigorously with water to give NaOH and H₂; Na₂O₂ is a strong oxidiser that releases O₂ with water or CO₂."
+    },
+    "keyPoints": {
+      "zh": [
+        "2Na + 2H₂O → 2NaOH + H₂↑，浮、熔、游、响、红是经典现象。",
+        "2Na₂O₂ + 2H₂O → 4NaOH + O₂↑；2Na₂O₂ + 2CO₂ → 2Na₂CO₃ + O₂。",
+        "Na₂CO₃ 与 NaHCO₃：后者溶解度小、热稳定性差、与酸反应更快。"
+      ],
+      "en": [
+        "2Na + 2H₂O → 2NaOH + H₂↑ with the classic float, melt, move, fizz, red phenomena.",
+        "2Na₂O₂ + 2H₂O → 4NaOH + O₂↑; 2Na₂O₂ + 2CO₂ → 2Na₂CO₃ + O₂.",
+        "Na₂CO₃ vs NaHCO₃: the latter is less soluble, thermally less stable and reacts faster with acid."
+      ]
+    },
+    "formulas": ["2Na + O₂ → Na₂O₂ (点燃)"],
+    "misconceptions": {
+      "zh": [
+        "认为钠与盐溶液能置换出金属——钠先与水反应，不能直接置换出 Cu 等。",
+        "把 Na₂O₂ 当成碱性氧化物——它是过氧化物，不是碱性氧化物。"
+      ],
+      "en": [
+        "Expecting sodium to displace metals from salt solutions: sodium reacts with water first.",
+        "Treating Na₂O₂ as a basic oxide: it is a peroxide, not a basic oxide."
+      ]
+    },
+    "related": ["elements.metal-activity", "elements.gas-prep", "reaction.ionic-equation"],
+    "visual": { "kind": "diagram", "ref": "", "lab": "" },
+    "tags": ["钠", "过氧化钠", "碳酸钠"]
+  },
+  {
+    "id": "elements.carbon",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "碳族元素",
+    "levels": ["初中", "高中", "A-Level", "IB"],
+    "title": { "zh": "碳及其化合物", "en": "Carbon and its compounds" },
+    "summary": {
+      "zh": "碳的同素异形体（金刚石、石墨、C₆₀）结构不同导致性质迥异；CO₂ 与 CO 的氧化性、毒性差异显著。",
+      "en": "Carbon allotropes (diamond, graphite, C₆₀) differ in structure and therefore properties; CO₂ and CO differ markedly in oxidising power and toxicity."
+    },
+    "keyPoints": {
+      "zh": [
+        "金刚石为 sp³ 三维网状、石墨为 sp² 层状、C₆₀ 为分子晶体，熔点与导电性依次不同。",
+        "CO₂ + C → 2CO（高温），CO 有还原性与毒性，能还原金属氧化物。",
+        "CO₂ 与澄清石灰水变浑浊，过量 CO₂ 又使沉淀溶解生成 Ca(HCO₃)₂。"
+      ],
+      "en": [
+        "Diamond is an sp³ 3D network, graphite has sp² layers, C₆₀ is molecular; melting points and conductivity differ accordingly.",
+        "CO₂ + C → 2CO at high temperature; CO is reducing and toxic and reduces metal oxides.",
+        "CO₂ turns limewater milky; excess CO₂ dissolves the precipitate as Ca(HCO₃)₂."
+      ]
+    },
+    "formulas": ["CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O"],
+    "misconceptions": {
+      "zh": [
+        "认为 CO₂ 与 CO 都能被石灰水吸收——CO 不与石灰水反应。",
+        "把石墨导电归因于「碳是导体」——关键是层内离域 π 电子。"
+      ],
+      "en": [
+        "Assuming both CO₂ and CO are absorbed by limewater: CO does not react.",
+        "Attributing graphite conductivity to carbon itself: delocalised pi electrons within layers are responsible."
+      ]
+    },
+    "related": ["structure.crystal-types", "reaction.redox", "lab.gas-collection"],
+    "visual": { "kind": "crystal", "ref": "graphite", "lab": "3d/molecular-lab" },
+    "tags": ["碳", "同素异形体", "CO2"]
+  },
+  {
+    "id": "elements.silicon",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "碳族元素",
+    "levels": ["高中", "A-Level"],
+    "title": { "zh": "硅及其化合物", "en": "Silicon and its compounds" },
+    "summary": {
+      "zh": "晶体硅是半导体，SiO₂ 是共价晶体，硅酸盐是玻璃、水泥、陶瓷的基础。",
+      "en": "Crystalline silicon is a semiconductor, SiO₂ is a covalent-network solid, and silicates underpin glass, cement and ceramics."
+    },
+    "keyPoints": {
+      "zh": [
+        "SiO₂ + 4HF → SiF₄↑ + 2H₂O，氢氟酸可雕刻玻璃。",
+        "SiO₂ + 2NaOH → Na₂SiO₃ + H₂O，故盛碱液的试剂瓶不能用玻璃塞。",
+        "高温下 SiO₂ + Na₂CO₃ → Na₂SiO₃ + CO₂↑ 是制玻璃的主要反应。"
+      ],
+      "en": [
+        "SiO₂ + 4HF → SiF₄↑ + 2H₂O, so HF etches glass.",
+        "SiO₂ + 2NaOH → Na₂SiO₃ + H₂O, so glass stoppers should not be used with alkaline solutions.",
+        "SiO₂ + Na₂CO₃ → Na₂SiO₃ + CO₂↑ at high temperature is a key glass-making reaction."
+      ]
+    },
+    "formulas": ["SiO₂ + Na₂CO₃ → Na₂SiO₃ + CO₂↑"],
+    "misconceptions": {
+      "zh": [
+        "认为 SiO₂ 是分子晶体——它是共价晶体，熔点很高。",
+        "把「硅胶」与「晶体硅」混为一谈——硅胶是多孔 SiO₂，不是单质。"
+      ],
+      "en": [
+        "Treating SiO₂ as molecular: it is a covalent-network solid with a very high melting point.",
+        "Confusing silica gel with crystalline silicon: silica gel is porous SiO₂, not the element."
+      ]
+    },
+    "related": ["structure.crystal-types", "elements.carbon"],
+    "visual": { "kind": "crystal", "ref": "", "lab": "3d/molecular-lab" },
+    "tags": ["硅", "二氧化硅", "硅酸盐"]
+  },
+  {
+    "id": "elements.metal-activity",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "金属通性",
+    "levels": ["初中", "高中", "A-Level", "IB"],
+    "title": { "zh": "金属活动性顺序", "en": "Metal activity series" },
+    "summary": {
+      "zh": "K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au 的排序，决定金属能否置换、能否与酸反应。",
+      "en": "The series K Ca Na Mg Al Zn Fe Sn Pb (H) Cu Hg Ag Pt Au determines whether a metal displaces another or reacts with acid."
+    },
+    "keyPoints": {
+      "zh": [
+        "排在前面的金属能把后面的金属从其盐溶液中置换出来。",
+        "排在氢前面的金属能与稀酸反应放出 H₂，排在后面的不能。",
+        "活动性越强，越容易被氧化，也越难被还原冶炼。"
+      ],
+      "en": [
+        "A metal earlier in the series displaces a later one from its salt solution.",
+        "Metals before hydrogen react with dilute acid to release H₂; those after do not.",
+        "More active metals oxidise more readily and are harder to reduce in smelting."
+      ]
+    },
+    "formulas": ["Zn + CuSO₄ → ZnSO₄ + Cu"],
+    "misconceptions": {
+      "zh": [
+        "认为排在前面的金属一定能置换出后面的金属——极活泼金属（K、Ca、Na）先与水反应。",
+        "把活动性与「金属性」完全等同——活动性侧重反应倾向，金属性还涉及电负性等。"
+      ],
+      "en": [
+        "Assuming any earlier metal displaces a later one: very active metals (K, Ca, Na) react with water first.",
+        "Equating activity with metallic character: activity concerns reaction tendency, metallic character also involves electronegativity."
+      ]
+    },
+    "related": ["elements.iron", "electro.galvanic", "reaction.redox"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["金属活动性", "置换", "冶炼"]
+  },
+  {
+    "id": "elements.flame-test",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "元素检验",
+    "levels": ["高中", "A-Level"],
+    "title": { "zh": "焰色试验", "en": "Flame tests" },
+    "summary": {
+      "zh": "某些金属或其化合物在火焰中灼烧呈现特征颜色，用于定性检验，属于物理变化。",
+      "en": "Certain metals or their compounds give characteristic flame colours when heated, used for qualitative identification; this is a physical change."
+    },
+    "keyPoints": {
+      "zh": [
+        "Na 黄色、K 紫色（须透过蓝色钴玻璃滤去钠光）、Ca 砖红、Ba 黄绿、Cu 绿。",
+        "焰色试验是原子发射光谱的宏观表现，不是化学变化。",
+        "用铂丝或洁净铁丝蘸取试样，在无色火焰上灼烧，观察颜色。"
+      ],
+      "en": [
+        "Na yellow, K purple (viewed through blue cobalt glass to filter Na light), Ca brick red, Ba yellow-green, Cu green.",
+        "The flame test is a macroscopic atomic emission, not a chemical change.",
+        "Use a platinum or clean iron wire, dip in the sample, heat in a colourless flame and observe."
+      ]
+    },
+    "formulas": [],
+    "misconceptions": {
+      "zh": [
+        "认为焰色试验是化学变化——没有新物质生成，是电子跃迁发光。",
+        "观察钾的焰色时不加钴玻璃，导致钠的黄光掩盖紫色。"
+      ],
+      "en": [
+        "Calling the flame test a chemical change: no new substance forms; it is electron-transition emission.",
+        "Observing potassium without cobalt glass, so sodium yellow masks the purple."
+      ]
+    },
+    "related": ["structure.spectra", "lab.safety", "elements.sodium"],
+    "visual": { "kind": "chart", "ref": "", "lab": "" },
+    "tags": ["焰色", "检验", "光谱"]
+  },
+  {
+    "id": "elements.gas-prep",
+    "subject": "chemistry",
+    "domain": "元素化合物",
+    "subdomain": "气体制备",
+    "levels": ["高中", "A-Level"],
+    "title": { "zh": "常见气体的实验室制备", "en": "Laboratory preparation of common gases" },
+    "summary": {
+      "zh": "O₂、H₂、CO₂、Cl₂、NH₃、SO₂ 等气体的制备，需按反应物状态与条件选择发生装置，再选收集与尾气处理。",
+      "en": "Preparing O₂, H₂, CO₂, Cl₂, NH₃ and SO₂ requires choosing the generator by reactant state and conditions, then collection and tail-gas treatment."
+    },
+    "keyPoints": {
+      "zh": [
+        "固固加热（O₂、NH₃）用大试管略向下倾斜；固液不加热（H₂、CO₂）用启普发生器或锥形瓶。",
+        "收集：密度大于空气用向上排空气法，小于空气用向下排空气法，难溶或不易溶于水用排水法。",
+        "尾气处理：Cl₂、SO₂ 用 NaOH 吸收；NH₃ 用稀硫酸吸收并防倒吸。"
+      ],
+      "en": [
+        "Solid–solid heating (O₂, NH₃) uses a slightly downward-tilted test tube; solid–liquid without heating (H₂, CO₂) uses a Kipp generator or conical flask.",
+        "Collection: upward displacement for gases denser than air, downward for lighter, water displacement for sparingly soluble gases.",
+        "Tail gas: absorb Cl₂ and SO₂ with NaOH; absorb NH₃ with dilute H₂SO₄ and prevent suck-back."
+      ]
+    },
+    "formulas": ["2KClO₃ → 2KCl + 3O₂↑ (MnO₂, Δ)"],
+    "misconceptions": {
+      "zh": [
+        "收集 NH₃ 用排水法——NH₃ 极易溶于水，必须用向下排空气法。",
+        "制 Cl₂ 时不除 HCl 直接干燥——应先用饱和食盐水除 HCl，再用浓硫酸干燥。"
+      ],
+      "en": [
+        "Collecting NH₃ by water displacement: it is extremely soluble, so downward air displacement is required.",
+        "Drying Cl₂ without removing HCl first: wash with saturated brine, then dry with concentrated H₂SO₄."
+      ]
+    },
+    "related": ["elements.chlorine", "elements.nitrogen", "lab.apparatus", "lab.gas-collection"],
+    "visual": { "kind": "apparatus", "ref": "cl2", "lab": "viz/cl2" },
+    "tags": ["气体制备", "收集", "尾气"]
+  }
+]

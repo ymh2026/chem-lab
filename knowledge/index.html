@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>化学全球知识库 · Chem Lab</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #1b2430;
+    --muted: #5b6b80;
+    --line: #dfe6f0;
+    --accent: #2f6fed;
+    --accent-soft: #e8f0ff;
+    --warn: #d97706;
+    --warn-soft: #fff5e6;
+    --ok: #0f8a5f;
+    --ok-soft: #e6f6ef;
+    --violet: #7c4dff;
+    --violet-soft: #f0eaff;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.65 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  header.top {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    align-items: flex-end; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: .3px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 0; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 14px; text-align: center;
+    box-shadow: 0 2px 0 var(--line);
+  }
+  .stat b { display: block; font-size: 20px; line-height: 1.2; }
+  .stat span { font-size: 12px; color: var(--muted); }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px;
+    box-shadow: 0 3px 0 var(--line); margin-bottom: 18px;
+  }
+  .searchrow { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type="search"] {
+    flex: 1 1 280px; min-width: 0;
+    font: inherit; padding: 11px 14px;
+    border: 1.5px solid var(--line); border-radius: 10px;
+    background: #fbfdff; color: var(--ink); outline: none;
+  }
+  input[type="search"]:focus { border-color: var(--accent); background: #fff; }
+  .btn {
+    font: inherit; padding: 10px 14px; cursor: pointer;
+    border: 1.5px solid var(--line); border-radius: 10px;
+    background: #fbfdff; color: var(--ink);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    font: inherit; font-size: 13px; cursor: pointer;
+    padding: 5px 12px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--muted);
+  }
+  .chip[aria-pressed="true"] {
+    border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  }
+  .chip .n { opacity: .65; margin-left: 4px; font-size: 12px; }
+
+  .resultbar { color: var(--muted); font-size: 13px; margin: 0 0 12px 2px; }
+
+  .list { display: grid; gap: 12px; }
+
+  article.card {
+    background: var(--card); border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius); padding: 14px 16px;
+    box-shadow: 0 2px 0 var(--line);
+    scroll-margin-top: 16px;
+  }
+  article.card.open { box-shadow: 0 2px 0 var(--accent); }
+  .cardhead { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .cardhead h2 { font-size: 16.5px; margin: 0; font-weight: 650; }
+  .cardhead .en { color: var(--muted); font-size: 13px; }
+  .metaline { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 0; }
+  .tag {
+    font-size: 11.5px; padding: 2px 8px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .tag.dom { background: var(--violet-soft); color: var(--violet); }
+  .tag.lv { background: var(--ok-soft); color: var(--ok); }
+  .summary { margin: 9px 0 0; }
+  .summary .zh { margin: 0; }
+  .summary .en { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+
+  .more {
+    margin-top: 10px; font-size: 13px; cursor: pointer;
+    background: none; border: 0; padding: 0; color: var(--accent);
+  }
+  .detail { display: none; margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
+  article.open .detail { display: block; }
+  .detail h3 {
+    font-size: 12.5px; text-transform: uppercase; letter-spacing: .6px;
+    color: var(--muted); margin: 14px 0 6px;
+  }
+  .detail h3:first-child { margin-top: 0; }
+  .detail ul { margin: 0; padding-left: 20px; }
+  .detail li { margin: 3px 0; }
+  .detail li .en { color: var(--muted); font-size: 13px; }
+  .formula {
+    display: inline-block; margin: 2px 6px 2px 0;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 13px; background: #f4f7fc; border: 1px solid var(--line);
+    border-radius: 6px; padding: 3px 8px;
+  }
+  .mis li { color: #7a4c00; }
+  .rel a { margin-right: 12px; }
+  .visrow { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .visrow code { background: #f4f7fc; padding: 1px 5px; border-radius: 4px; }
+
+  .empty {
+    background: var(--card); border: 1px dashed var(--line);
+    border-radius: var(--radius); padding: 34px; text-align: center; color: var(--muted);
+  }
+  footer { margin-top: 34px; color: var(--muted); font-size: 12.5px; text-align: center; }
+  .badge {
+    display: inline-block; font-size: 11.5px; padding: 2px 8px;
+    border-radius: 6px; background: var(--warn-soft); color: var(--warn);
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 20px 14px 48px; }
+    h1 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>化学全球知识库</h1>
+      <p class="sub">双语知识点 · 要点 · 公式 · 常见误区 · 关联可视化。<a href="../index.html">← 返回门户</a></p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">–</b><span>知识点</span></div>
+      <div class="stat"><b id="statDom">–</b><span>一级分类</span></div>
+      <div class="stat"><b id="statShown">–</b><span>当前结果</span></div>
+    </div>
+  </header>
+
+  <div class="panel">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="搜索知识点：氧化还原、pH、Ksp、酯化、滴定…（中英文均可）" autocomplete="off">
+      <button class="btn" id="reset" type="button">清空</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <p class="resultbar" id="resultbar"></p>
+  <div class="list" id="list"></div>
+  <div class="empty" id="empty" hidden>没有匹配的知识点，换一个关键词试试。</div>
+
+  <footer>
+    数据源：<code>knowledge/data/*.json</code> · 由 <code>knowledge/build.mjs</code> 生成 <code>all.js</code><br>
+    内容许可 CC BY 4.0，代码许可 MIT
+  </footer>
+</div>
+
+<script src="all.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var KB = window.CHEM_KB || [];
+  var DOMAINS = [];
+  var seen = Object.create(null);
+  KB.forEach(function (e) {
+    if (!seen[e.domain]) { seen[e.domain] = 0; DOMAINS.push(e.domain); }
+    seen[e.domain] += 1;
+  });
+  DOMAINS.sort(function (a, b) { return seen[b] - seen[a]; });
+
+  var byId = Object.create(null);
+  KB.forEach(function (e) { byId[e.id] = e; });
+
+  // 预建检索文本，避免每次输入都重复拼接
+  KB.forEach(function (e) {
+    e._hay = [
+      e.id, e.domain, e.subdomain, e.title.zh, e.title.en,
+      e.summary.zh, e.summary.en,
+      e.keyPoints.zh.join(' '), e.keyPoints.en.join(' '),
+      (e.formulas || []).join(' '),
+      (e.misconceptions.zh || []).join(' '),
+      (e.tags || []).join(' '),
+      (e.levels || []).join(' ')
+    ].join(' ').toLowerCase();
+  });
+
+  var state = { q: '', domain: null };
+
+  var elQ = document.getElementById('q');
+  var elChips = document.getElementById('chips');
+  var elList = document.getElementById('list');
+  var elEmpty = document.getElementById('empty');
+  var elBar = document.getElementById('resultbar');
+  var elTotal = document.getElementById('statTotal');
+  var elDom = document.getElementById('statDom');
+  var elShown = document.getElementById('statShown');
+
+  elTotal.textContent = KB.length;
+  elDom.textContent = DOMAINS.length;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function buildChips() {
+    var frag = document.createDocumentFragment();
+    var all = document.createElement('button');
+    all.className = 'chip';
+    all.type = 'button';
+    all.dataset.domain = '';
+    all.setAttribute('aria-pressed', 'true');
+    all.innerHTML = '全部<span class="n">' + KB.length + '</span>';
+    frag.appendChild(all);
+    DOMAINS.forEach(function (d) {
+      var b = document.createElement('button');
+      b.className = 'chip';
+      b.type = 'button';
+      b.dataset.domain = d;
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = esc(d) + '<span class="n">' + seen[d] + '</span>';
+      frag.appendChild(b);
+    });
+    elChips.appendChild(frag);
+    elChips.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.chip');
+      if (!btn) return;
+      state.domain = btn.dataset.domain || null;
+      Array.prototype.forEach.call(elChips.children, function (c) {
+        c.setAttribute('aria-pressed', String(c === btn));
+      });
+      render();
+    });
+  }
+
+  function match(e) {
+    if (state.domain && e.domain !== state.domain) return false;
+    if (!state.q) return true;
+    var terms = state.q.split(/\s+/).filter(Boolean);
+    for (var i = 0; i < terms.length; i++) {
+      if (e._hay.indexOf(terms[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function relLinks(list) {
+    if (!list || !list.length) return '';
+    return '<h3>关联</h3><div class="rel">' + list.map(function (id) {
+      var t = byId[id];
+      var label = t ? t.title.zh : id;
+      return '<a href="#' + esc(id) + '" data-goto="' + esc(id) + '">' + esc(label) + '</a>';
+    }).join('') + '</div>';
+  }
+
+  function visualLine(v) {
+    if (!v || v.kind === 'none') return '';
+    var bits = ['类型：' + esc(v.kind)];
+    if (v.ref) bits.push('素材：<code>' + esc(v.ref) + '</code>');
+    if (v.lab) bits.push('交互：<a href="../' + esc(v.lab) + '/">' + esc(v.lab) + '</a>');
+    return '<div class="visrow">' + bits.join(' · ') + '</div>';
+  }
+
+  function card(e) {
+    var tags = (e.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+    var lv = (e.levels || []).map(function (t) { return '<span class="tag lv">' + esc(t) + '</span>'; }).join('');
+    var formulas = (e.formulas || []).length
+      ? '<h3>关键式子</h3>' + e.formulas.map(function (f) { return '<span class="formula">' + esc(f) + '</span>'; }).join('')
+      : '';
+    var kpZh = e.keyPoints.zh.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
+    var kpEn = e.keyPoints.en.map(function (p) { return '<li class="en">' + esc(p) + '</li>'; }).join('');
+    var misZh = (e.misconceptions.zh || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
+
+    return '<article class="card" id="' + esc(e.id) + '">' +
+      '<div class="cardhead">' +
+        '<h2>' + esc(e.title.zh) + '</h2>' +
+        '<span class="en">' + esc(e.title.en) + '</span>' +
+      '</div>' +
+      '<div class="metaline">' +
+        '<span class="tag dom">' + esc(e.domain) + ' · ' + esc(e.subdomain) + '</span>' + lv + tags +
+      '</div>' +
+      '<div class="summary"><p class="zh">' + esc(e.summary.zh) + '</p>' +
+        '<p class="en">' + esc(e.summary.en) + '</p></div>' +
+      '<button class="more" type="button">展开要点与误区 ▾</button>' +
+      '<div class="detail">' +
+        '<h3>要点（中文）</h3><ul>' + kpZh + '</ul>' +
+        '<h3>Key points</h3><ul>' + kpEn + '</ul>' +
+        formulas +
+        (misZh ? '<h3>常见误区</h3><ul class="mis">' + misZh + '</ul>' : '') +
+        relLinks(e.related) +
+        visualLine(e.visual) +
+        '<div class="visrow"><span class="badge">' + esc(e.id) + '</span></div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    var hits = KB.filter(match);
+    elShown.textContent = hits.length;
+    elBar.textContent = state.q || state.domain
+      ? '匹配 ' + hits.length + ' 个知识点' + (state.domain ? '（' + state.domain + '）' : '')
+      : '共 ' + hits.length + ' 个知识点，点击卡片展开要点。';
+
+    if (hits.length === 0) {
+      elList.innerHTML = '';
+      elEmpty.hidden = false;
+      return;
+    }
+    elEmpty.hidden = true;
+    elList.innerHTML = hits.map(card).join('');
+  }
+
+  elList.addEventListener('click', function (ev) {
+    var more = ev.target.closest('.more');
+    if (more) {
+      var art = more.closest('article');
+      art.classList.toggle('open');
+      more.textContent = art.classList.contains('open') ? '收起 ▴' : '展开要点与误区 ▾';
+      return;
+    }
+    var goto = ev.target.closest('[data-goto]');
+    if (goto) {
+      ev.preventDefault();
+      var id = goto.getAttribute('data-goto');
+      var target = document.getElementById(id);
+      if (target) {
+        target.classList.add('open');
+        var btn = target.querySelector('.more');
+        if (btn) btn.textContent = '收起 ▴';
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  });
+
+  var timer = null;
+  elQ.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      state.q = elQ.value.trim().toLowerCase();
+      render();
+    }, 120);
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    elQ.value = '';
+    state.q = '';
+    state.domain = null;
+    Array.prototype.forEach.call(elChips.children, function (c, i) {
+      c.setAttribute('aria-pressed', String(i === 0));
+    });
+    render();
+    elQ.focus();
+  });
+
+  buildChips();
+  render();
+
+  // 支持 knowledge/index.html#reaction.redox 直达
+  if (location.hash.length > 1) {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var t = document.getElementById(id);
+    if (t) {
+      t.classList.add('open');
+      var b = t.querySelector('.more');
+      if (b) b.textContent = '收起 ▴';
+      t.scrollIntoView({ block: 'start' });
+    }
+  }
+})();
+</script>
+</body>
+</html>

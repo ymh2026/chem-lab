@@ -1,0 +1,51 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 D · 拆开海水</span>
+  <span class="hud-mid">放电顺序</span>
+  <span>P<span class="num">11</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK D / P11</span>
+    <h2>好几种离子都在场，谁先放电？</h2>
+  </div>
+  <p class="taskbar-line">目标：排出阳极的放电顺序。要做的判断：为什么"还原性越强越先失电子"，这条规则能推出什么。</p>
+</section>
+
+<div class="cols-2 p11">
+  <div class="card">
+    <h3 class="p11-q">把四种阴离子按「阳极放电先后」排好</h3>
+    <div id="sort"></div>
+    <p class="p11-tip mono">点左侧微粒依次入列；点已入列的可以撤回。</p>
+  </div>
+
+  <div class="p11-side">
+    <div class="card">
+      <h3>规则</h3>
+      <p>阳极发生<b>失电子</b>（氧化）。谁的<b>还原性更强</b>，谁就更容易被夺走电子，也就<b>越先放电</b>。</p>
+      <p class="eq mono">S²⁻ &gt; I⁻ &gt; Br⁻ &gt; Cl⁻ &gt; OH⁻ &gt; 含氧酸根</p>
+    </div>
+    <div class="card">
+      <h3>对阴极同样成立</h3>
+      <p>阴极是<b>得电子</b>（还原），氧化性越强越先析出：</p>
+      <p class="eq mono">Ag⁺ &gt; Cu²⁺ &gt; H⁺ &gt; Fe²⁺ &gt; Zn²⁺ &gt; Al³⁺</p>
+      <p class="p11-note mono">所以水溶液中 Al³⁺、Mg²⁺ 不会在阴极析出金属——先放氢。</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P11</b> · 放电顺序</span>
+  <span class="mono">阳极看还原性 · 阴极看氧化性 · 强者先放电</span>
+</footer>
+
+<style>
+.p11{grid-template-columns:1.15fr .85fr;align-items:start}
+.p11-q{font-size:14.5px;margin-bottom:4px}
+.p11-tip{font-family:var(--mono);font-size:10.5px;color:#4a4a4a;margin:10px 0 0;letter-spacing:.08em}
+.p11-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p11-side .card p{font-size:12.5px;line-height:1.72}
+.p11-side .eq{font-size:11.5px;padding:4px 9px}
+.p11-side b{color:var(--ink);font-weight:500}
+.p11-note{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);margin:8px 0 0;line-height:1.6}
+</style>

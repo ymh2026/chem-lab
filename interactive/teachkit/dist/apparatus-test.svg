@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="ap-svg-root" viewBox="0 0 800 600" width="800" xmlns="http://www.w3.org/2000/svg" height="600"><rect width="800" height="600" fill="#ffffff"/>
+  <defs>
+    <linearGradient id="glassSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".75"/>
+      <stop offset=".28" stop-color="#dff1ff" stop-opacity=".35"/>
+      <stop offset=".62" stop-color="#ffffff" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#cfe6f7" stop-opacity=".45"/>
+    </linearGradient>
+    <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff9a1f"/>
+      <stop offset=".55" stop-color="#ffc93c"/>
+      <stop offset="1" stop-color="#fff3b0" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd8f5" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#4fb6e4" stop-opacity=".95"/>
+    </linearGradient>
+  </defs><g class="part" data-id="p1" transform="translate(140,230) scale(1,1)">
+        <path d="M44 4 L44 30 L8 100 Q4 110 16 110 L88 110 Q100 110 96 100 L60 30 L60 4" fill="url(#glassSheen)" stroke="#9fb0c4" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M14 88 L11 98 Q8 106 17 106 L87 106 Q96 106 93 98 L90 88 Z" fill="url(#liquidGrad)" opacity=".8"/>
+        <line x1="44" y1="4" x2="60" y2="4" stroke="#9fb0c4" stroke-width="2.4"/></g><g class="part" data-id="p2" transform="translate(144,84) scale(1,1)">
+        <path d="M8 8 L76 8 L48 52 L48 146" fill="url(#glassSheen)" stroke="#9fb0c4" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M8 8 L76 8 L48 52 Z" fill="#eaf6ff" opacity=".5"/>
+        <line x1="8" y1="8" x2="76" y2="8" stroke="#9fb0c4" stroke-width="2.4"/></g><g class="part" data-id="p3" transform="translate(430,250) scale(1,1)">
+        <path d="M10 14 L10 84 Q10 90 16 90 L70 90 Q76 90 76 84 L76 14" fill="url(#glassSheen)" stroke="#9fb0c4" stroke-width="2.4" stroke-linejoin="round"/>
+        <rect x="6" y="6" width="74" height="9" rx="3" fill="#ffffff" stroke="#9fb0c4" stroke-width="2"/>
+        <line x1="10" y1="30" x2="76" y2="30" stroke="#9fb0c4" stroke-width="1.4" opacity=".55"/></g><path d="M196 254 L246.0 254.0 Q262 254 262.0 270.0 L262.0 284.0 Q262 300 278.0 300.0 L454.0 300.0 Q470 300 470.0 316.0 L470 336" fill="none" stroke="#c2cfdd" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M196 254 L246.0 254.0 Q262 254 262.0 270.0 L262.0 284.0 Q262 300 278.0 300.0 L454.0 300.0 Q470 300 470.0 316.0 L470 336" fill="none" stroke="#f7fbff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

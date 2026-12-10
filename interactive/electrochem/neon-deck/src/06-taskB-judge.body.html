@@ -1,0 +1,65 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 B · 让电流走起来</span>
+  <span class="hud-mid">装置判定</span>
+  <span>P<span class="num">06</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK B / P06</span>
+    <h2>四个装置，哪个能发电、而且锌是负极？</h2>
+  </div>
+  <p class="taskbar-line">目标：用三条件逐条筛。要做的判断：先排除不可能发电的，再确认负极是不是锌。</p>
+</section>
+
+<div class="cols-2u p06">
+  <div class="p06-main">
+    <div class="card">
+      <h3 class="p06-q">选出符合「能构成原电池 + 锌作负极」的装置</h3>
+      <div id="quiz"></div>
+    </div>
+    <div class="card p06-review">
+      <h3>三条件复盘</h3>
+      <ul class="p06-list mono">
+        <li><b>外电路</b>闭合——导线把两极连起来</li>
+        <li><b>内电路</b>通——溶液或盐桥让离子迁移</li>
+        <li><b>两极</b>活泼性不同——Zn 比 Cu 活泼，Zn 失电子</li>
+      </ul>
+    </div>
+  </div>
+
+  <aside class="p06-side">
+    <div class="card">
+      <h3>四个装置</h3>
+      <dl class="kv p06-kv">
+        <dt>甲</dt><dd>Zn 片 + Cu 片，插入稀硫酸，导线连接</dd>
+        <dt>乙</dt><dd>两块 Zn 片，插入稀硫酸，导线连接</dd>
+        <dt>丙</dt><dd>Zn 片插入 ZnSO₄、Cu 片插入 CuSO₄，两杯<b>不连通</b></dd>
+        <dt>丁</dt><dd>Fe 片插入 CuSO₄、Cu 片插入稀硫酸，导线连接</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>判读顺序</h3>
+      <p>先问「两极是否不同」→ 再问「离子能不能走」→ 最后看「谁更活泼、谁失电子」。<br>丁 也能发电，但负极是铁，不是锌。</p>
+    </div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P06</b> · 装置判定</span>
+  <span class="mono">能发电 ≠ 负极是锌 · 两极活泼性决定谁失电子</span>
+</footer>
+
+<style>
+.p06{grid-template-columns:1.3fr 1fr}
+.p06-main,.p06-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p06-q{font-size:14.5px;margin-bottom:10px}
+.p06-list{margin:0;padding-left:16px;font-size:11.5px;line-height:2;color:var(--ink-3)}
+.p06-list b{color:var(--ink-2);font-weight:500}
+.p06-review{padding:11px 14px}
+.p06-kv{font-size:11.5px;line-height:1.65}
+.p06-kv b{color:#c9a227;font-weight:500}
+@media (max-height:790px){
+  .p06-list{line-height:1.75;font-size:11px}
+}
+</style>

@@ -1,0 +1,89 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 C · 镀铜防护</span>
+  <span class="hud-mid">通电后发生了什么</span>
+  <span>P<span class="num">08</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK C / P08</span>
+    <h2>通电之后：铜是怎么"走"到铁件上去的？</h2>
+  </div>
+  <p class="taskbar-line">目标：把电解池里的四步串成一条链。要做的判断：溶液中 Cu²⁺ 浓度为什么基本不变。</p>
+</section>
+
+<div class="cols-2u p08">
+  <figure class="fig p08-fig">
+    <svg class="p08-svg" viewBox="0 0 480 340" role="img" aria-label="电镀过程分步示意：铜阳极溶解、铜离子迁移、阴极沉积、镀层增厚">
+      <path class="p08-sol" d="M70 150 V270 Q70 284 84 284 H396 Q410 284 410 270 V150 Z"/>
+      <path class="p08-beaker" d="M62 132 V270 Q62 292 84 292 H396 Q418 292 418 270 V132"/>
+      <path class="p08-wire" d="M120 132 V70 H360 V132"/>
+      <rect class="p08-anode" x="108" y="132" width="24" height="150" fill="#3a2a20"/>
+      <rect class="p08-cathode" x="348" y="132" width="24" height="150" fill="#2b2a28"/>
+      <rect class="p08-plate-film" x="348" y="132" width="24" height="0"/>
+      <text class="p08-lb mono" x="120" y="302" text-anchor="middle">Cu 阳极</text>
+      <text class="p08-lb mono" x="360" y="302" text-anchor="middle">铁件 阴极</text>
+      <!-- 电子流 -->
+      <path class="p08-es" d="M120 132 V70 H360 V132"/>
+      <!-- 离子流 + 溶解/沉积标记 -->
+      <g class="p08-stage s1">
+        <circle class="p08-dot" cx="132" cy="196" r="3.2"/>
+        <text class="p08-note mono" x="150" y="200">Cu − 2e⁻ = Cu²⁺</text>
+      </g>
+      <g class="p08-stage s2">
+        <path class="p08-arrow" d="M158 210 H330" marker-end="url(#p08ah)"/>
+        <text class="p08-note mono" x="244" y="232" text-anchor="middle">Cu²⁺ 向阴极迁移</text>
+      </g>
+      <g class="p08-stage s3">
+        <circle class="p08-dot" cx="356" cy="196" r="3.2"/>
+        <text class="p08-note mono" x="330" y="176" text-anchor="end">Cu²⁺ + 2e⁻ = Cu</text>
+      </g>
+      <g class="p08-stage s4">
+        <text class="p08-note mono" x="244" y="322" text-anchor="middle">镀层增厚 · 阳极变薄 · 浓度基本不变</text>
+      </g>
+      <defs>
+        <marker id="p08ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#facc15"/>
+        </marker>
+      </defs>
+    </svg>
+    <figcaption class="fig-cap"><b>分步图</b><span>阴极镀层随步骤加厚</span></figcaption>
+  </figure>
+
+  <div class="p08-side">
+    <div class="card">
+      <h3>四步</h3>
+      <div id="steps"></div>
+    </div>
+    <div class="card">
+      <h3>为什么浓度不变</h3>
+      <p>阳极每溶解 1 mol Cu 就放出 1 mol Cu²⁺，阴极每沉积 1 mol Cu 就消耗 1 mol Cu²⁺——进出相等，所以溶液中 Cu²⁺ 浓度基本稳定，镀液可以连续使用。</p>
+    </div>
+  </div>
+</div>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P08</b> · 电镀过程</span>
+  <span class="mono">阳极溶解 → 离子迁移 → 阴极沉积 → 镀层增厚</span>
+</footer>
+
+<style>
+.p08-svg{width:100%;height:auto;max-height:min(42vh,380px);display:block}
+.p08-sol{fill:rgba(30,90,190,.18);stroke:none}
+.p08-beaker{fill:none;stroke:var(--accent);stroke-width:1;opacity:.85;
+  filter:drop-shadow(0 0 6px rgba(250,204,21,.3))}
+.p08-wire{fill:none;stroke:#6b6b6b;stroke-width:1.6}
+.p08-anode,.p08-cathode{stroke:#a8a29e;stroke-width:1}
+.p08-plate-film{fill:#b4652e;opacity:.85;transition:height .35s ease,y .35s ease}
+.p08-es{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:2 13;opacity:.6;
+  animation:p08dash 1.2s linear infinite}
+@keyframes p08dash{to{stroke-dashoffset:-30}}
+.p08-dot{fill:var(--accent)}
+.p08-arrow{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 4;opacity:.75}
+.p08-lb{font-size:9.5px;fill:var(--ink-3);letter-spacing:.1em}
+.p08-note{font-size:10.5px;fill:var(--ink-2)}
+.p08-stage{opacity:.12;transition:opacity .3s}
+.p08-stage.on{opacity:1}
+.p08-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p08-side .card p{font-size:12.5px;line-height:1.72}
+</style>

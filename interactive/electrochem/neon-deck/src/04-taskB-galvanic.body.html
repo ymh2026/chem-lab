@@ -1,0 +1,203 @@
+<header class="hud">
+  <span><b>KEXUE-01</b> · 任务 B · 让电流走起来</span>
+  <span class="hud-mid">铜锌原电池</span>
+  <span>P<span class="num">04</span> / 19 <i class="dot">·</i> NEON-DRAFTING</span>
+</header>
+
+<section class="taskbar">
+  <div class="taskbar-top">
+    <span class="taskbar-id mono">TASK B / P04</span>
+    <h2>两块金属插进两种盐溶液，电流从哪一端出来？</h2>
+  </div>
+  <p class="taskbar-line">目标：给长风号的应急电源画出原电池的「外电路 + 内电路」。要做的判断：哪一极失电子、电子和电流方向为什么相反、盐桥拆了会怎样。</p>
+</section>
+
+<div class="split p04-split">
+  <!-- 左：Blender 渲染的装置锚点（实拍感，只作体积与材质参考，不当电路图用） -->
+  <figure class="p04-rig">
+    <div class="p04-render" id="rig" title="点击放大">
+      <img src="__ASSET:p04-cell.jpg__" alt="铜锌原电池装置渲染：两只烧杯、锌板与铜板、盐桥、电压表">
+    </div>
+    <figcaption>
+      <span class="p04-tag mono">RENDER · BLENDER 4.5 / CYCLES</span>
+      <span class="p04-cap mono">装置锚点：体积、材质与光位</span>
+    </figcaption>
+  </figure>
+
+  <!-- 右：原理层（SVG 剖面 + 交互热点） -->
+  <div class="p04-right">
+    <div class="p04-toolbar">
+      <span class="mono p04-k">点选部件 · 或按 <b>1</b> <b>2</b> <b>3</b> <b>4</b></span>
+      <span class="p04-btns">
+        <button id="flowBtn" class="p04-btn mono" type="button" aria-pressed="false">▶ 电子流向</button>
+        <button id="cutBtn" class="p04-btn mono" type="button" aria-pressed="false">✂ 断开盐桥</button>
+      </span>
+    </div>
+
+    <svg class="p04-svg" viewBox="0 0 520 400" role="img"
+         aria-label="铜锌原电池原理图：锌板、铜板、硫酸锌与硫酸铜溶液、盐桥、外电路电压表">
+      <!-- 图层1：溶液 -->
+      <g class="p04-sol">
+        <path d="M78 168 V330 Q78 342 90 342 H188 Q200 342 200 330 V168 Z"/>
+        <path class="cu" d="M320 168 V330 Q320 342 332 342 H430 Q442 342 442 330 V168 Z"/>
+        <text class="p04-lb mono" x="139" y="300" text-anchor="middle">ZnSO₄</text>
+        <text class="p04-lb mono" x="381" y="300" text-anchor="middle">CuSO₄</text>
+      </g>
+
+      <!-- 图层2：烧杯轮廓（霓虹描边） -->
+      <g class="p04-beaker">
+        <path class="vis" d="M70 150 V330 Q70 350 90 350 H190 Q210 350 210 330 V150"/>
+        <path class="vis" d="M312 150 V330 Q312 350 332 350 H432 Q452 350 452 330 V150"/>
+      </g>
+
+      <!-- 图层3：盐桥（内电路） -->
+      <g class="p04-part" data-part="bridge" tabindex="0" role="button" aria-label="盐桥">
+        <path class="vis p04-bridge" d="M139 250 Q139 128 281 128 Q423 128 423 250"/>
+        <!-- 离子迁移：左行阴离子 / 右行阳离子（仅流动时可见） -->
+        <path class="p04-ion p04-ion-an" d="M139 250 Q139 128 281 128 Q423 128 423 250"/>
+        <path class="p04-ion p04-ion-cat" d="M139 250 Q139 128 281 128 Q423 128 423 250"/>
+      </g>
+
+      <!-- 图层4：外电路（导线整体一条，仪表盖在上面 → 视觉上穿过仪表） -->
+      <path class="p04-wire" d="M139 150 V92 H423 V150"/>
+      <path class="p04-es" d="M139 150 V92 H423 V150"/>
+
+      <!-- 图层5：电流方向（与电子相反） -->
+      <g class="p04-iarrow">
+        <path d="M300 74 H176" marker-end="url(#ah)"/>
+        <text class="p04-lb mono" x="238" y="66" text-anchor="middle">I</text>
+      </g>
+      <g class="p04-eflow-arrow">
+        <path d="M176 110 H300" marker-end="url(#ah2)"/>
+        <text class="p04-lb mono acc" x="238" y="126" text-anchor="middle">e⁻</text>
+      </g>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#737373"/>
+        </marker>
+        <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#facc15"/>
+        </marker>
+      </defs>
+
+      <!-- 图层6：电极 -->
+      <g class="p04-part" data-part="zn" tabindex="0" role="button" aria-label="锌电极 负极">
+        <rect class="vis p04-plate" x="128" y="150" width="22" height="150" fill="#2b2a28"/>
+        <text class="p04-lb mono" x="139" y="322" text-anchor="middle">Zn</text>
+      </g>
+      <g class="p04-part" data-part="cu" tabindex="0" role="button" aria-label="铜电极 正极">
+        <rect class="vis p04-plate" x="412" y="150" width="22" height="150" fill="#3a2a20"/>
+        <text class="p04-lb mono" x="423" y="322" text-anchor="middle">Cu</text>
+      </g>
+
+      <!-- 图层7：仪表 -->
+      <g class="p04-part" data-part="wire" tabindex="0" role="button" aria-label="外电路与电压表">
+        <rect class="vis p04-meter" x="258" y="70" width="46" height="44" rx="4" fill="#1b1917"/>
+        <rect class="p04-screen" x="266" y="80" width="30" height="12"/>
+        <text class="p04-lb mono" x="281" y="132" text-anchor="middle" font-size="9">V</text>
+      </g>
+
+      <!-- 极性与电子标注 -->
+      <text class="p04-tag2 mono" x="139" y="140" text-anchor="middle">−</text>
+      <text class="p04-tag2 mono acc" x="423" y="140" text-anchor="middle">+</text>
+      <text class="p04-tag2 mono dim" x="139" y="368" text-anchor="middle">负极 · 氧化</text>
+      <text class="p04-tag2 mono dim" x="423" y="368" text-anchor="middle">正极 · 还原</text>
+    </svg>
+
+    <div class="p04-eqs">
+      <p class="eq mono">负极（Zn）&nbsp; Zn − 2e<sup>−</sup> = Zn<sup>2+</sup></p>
+      <p class="eq mono">正极（Cu）&nbsp; Cu<sup>2+</sup> + 2e<sup>−</sup> = Cu</p>
+      <p class="eq mono">总反应&nbsp;&nbsp;&nbsp;&nbsp; Zn + Cu<sup>2+</sup> = Zn<sup>2+</sup> + Cu</p>
+    </div>
+  </div>
+</div>
+
+<!-- 读数条：点选后给出该部件的原理与判断 -->
+<section class="readout" id="readout" data-state="idle">
+  <div class="readout-head">
+    <span class="mono code" id="roCode">IDLE</span>
+    <span class="mono" id="roHint">未选中部件 · 点图或按 1–4</span>
+  </div>
+  <p class="readout-body" id="roBody">左侧是渲染出的装置外观，右侧是它的电路含义。选一个部件，看它在这条回路里负责什么。</p>
+</section>
+
+<footer class="foot">
+  <span>KEXUE-01 / <b>P04</b> · 铜锌原电池</span>
+  <span class="mono">外电路：电子 e⁻ 由 Zn → Cu；电流 I 由 Cu → Zn</span>
+</footer>
+
+<style>
+/* ---- P04 局部样式（页面级，不改全局令牌）---- */
+.p04-split{grid-template-columns:minmax(280px,.86fr) minmax(400px,1.14fr);align-items:start}
+.p04-rig{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.p04-render{position:relative;height:min(42vh,400px);overflow:hidden;border:1px solid var(--line);
+  background:#0a0a0a;box-shadow:0 0 0 1px rgba(250,204,21,.10) inset,0 0 26px rgba(250,204,21,.07);
+  display:flex;align-items:center;justify-content:center;cursor:zoom-in;transition:border-color .2s}
+.p04-render:hover{border-color:rgba(250,204,21,.45)}
+.p04-render img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.p04-render.zoom{cursor:zoom-out}
+.p04-render.zoom img{transform:scale(1.55)}
+.p04-rig figcaption{display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+  font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+.p04-tag{color:var(--accent);opacity:.85}
+.p04-right{display:flex;flex-direction:column;gap:10px;min-width:0}
+.p04-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.p04-k{font-size:10px;letter-spacing:.12em;color:var(--ink-3)}
+.p04-k b{color:var(--accent);font-weight:600}
+.p04-btn{font-size:10px;letter-spacing:.14em;padding:5px 11px;background:#0f0f0f;
+  border:1px solid var(--line-2);color:var(--ink-2);border-radius:2px;cursor:pointer;
+  transition:all .18s}
+.p04-btn:hover{border-color:rgba(250,204,21,.5);color:var(--ink)}
+.p04-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);
+  box-shadow:0 0 12px rgba(250,204,21,.18)}
+.p04-btns{display:flex;gap:8px}
+/* 断开盐桥：内电路断 → 外电路无电流 */
+.p04-svg.bridge-off .p04-bridge{stroke-dasharray:7 11;opacity:.3}
+.p04-svg.bridge-off .p04-ion,.p04-svg.bridge-off .p04-es{opacity:0!important;animation:none!important}
+.p04-svg.bridge-off .p04-eflow-arrow{opacity:.18}
+.p04-svg.bridge-off .p04-screen{fill:rgba(115,115,115,.55);filter:none}
+.p04-svg{width:100%;height:auto;max-height:min(42vh,400px);display:block}
+/* 装置轮廓：1px 霓虹描边 + 柔和光晕 */
+.p04-beaker .vis{fill:none;stroke:var(--accent);stroke-width:1;opacity:.85;
+  filter:drop-shadow(0 0 6px rgba(250,204,21,.32))}
+.p04-sol path{fill:rgba(120,150,170,.10);stroke:none}
+.p04-sol path.cu{fill:rgba(30,90,190,.20)}
+.p04-lb{font-size:9.5px;fill:var(--ink-3);letter-spacing:.1em}
+.p04-lb.acc{fill:var(--accent)}
+.p04-tag2{font-size:11px;fill:var(--ink-2)}
+.p04-tag2.acc{fill:var(--accent)}
+.p04-tag2.dim{fill:var(--ink-3);font-size:9px;letter-spacing:.14em}
+.p04-part{cursor:pointer}
+.p04-part .vis{transition:all .18s}
+.p04-part:hover .vis{filter:drop-shadow(0 0 8px rgba(250,204,21,.5))}
+.p04-part.on .vis{stroke:var(--accent);stroke-width:1.6;
+  filter:drop-shadow(0 0 10px rgba(250,204,21,.65))}
+.p04-plate{stroke:#a8a29e;stroke-width:1}
+.p04-bridge{fill:none;stroke:#a8a29e;stroke-width:1}
+.p04-meter{stroke:#a8a29e;stroke-width:1}
+.p04-screen{fill:rgba(250,204,21,.85);filter:drop-shadow(0 0 5px rgba(250,204,21,.55))}
+.p04-wire{fill:none;stroke:#6b6b6b;stroke-width:1.6}
+/* 电子流（虚线滚动） */
+.p04-es{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:2 14;
+  opacity:0;transition:opacity .25s}
+.p04-svg.flowing .p04-es{opacity:.95;animation:p04dash 1.05s linear infinite}
+@keyframes p04dash{to{stroke-dashoffset:-32}}
+.p04-ion{fill:none;stroke-width:1.4;stroke-dasharray:1.5 12;opacity:0;transition:opacity .25s}
+.p04-ion-an{stroke:#8fb8c9}
+.p04-ion-cat{stroke:#e8c46a}
+.p04-svg.flowing .p04-ion{opacity:.9}
+.p04-svg.flowing .p04-ion-an{animation:p04dash 1.8s linear infinite}
+.p04-svg.flowing .p04-ion-cat{animation:p04dash 1.8s linear infinite reverse}
+.p04-svg.flowing .p04-eflow-arrow{opacity:1}
+.p04-eflow-arrow,.p04-iarrow{opacity:.55;transition:opacity .25s}
+.p04-eqs{display:grid;gap:4px}
+.p04-eqs .eq{margin:0;font-size:11px;padding:3px 9px}
+/* 低高度紧凑档：与全局 @media (max-height:790px) 对齐，避免小屏溢出 */
+@media (max-height:790px){
+  .p04-render{height:min(37vh,300px)}
+  .p04-svg{max-height:min(37vh,300px)}
+  .p04-eqs .eq{font-size:10.5px;padding:2px 8px}
+  .p04-rig figcaption{font-size:9px}
+}
+@media (max-width:1400px){.p04-split{grid-template-columns:minmax(240px,.7fr) minmax(360px,1.3fr)}}
+</style>

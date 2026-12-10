@@ -1,0 +1,33 @@
+name: Validate knowledge base
+
+on:
+  push:
+    paths:
+      - 'knowledge/**'
+  pull_request:
+    paths:
+      - 'knowledge/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check points.json
+        run: |
+          python - <<'PY'
+          import json, sys
+          d = json.load(open('knowledge/data/points.json', encoding='utf-8'))
+          pts = d['points']
+          ids = [p['id'] for p in pts]
+          assert len(ids) == len(set(ids)), 'duplicate id'
+          for p in pts:
+              assert p['title'].get('zh') and p['title'].get('en'), p['id']
+              assert p['summary'].get('zh') and p['summary'].get('en'), p['id']
+              for r in p.get('related', []):
+                  assert r in ids, f"{p['id']} -> missing related {r}"
+          print('OK', len(ids), 'points')
+          PY
